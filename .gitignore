@@ -13,6 +13,7 @@ dist/
 .env
 .streamlit/secrets.toml
 .claude/settings.local.json
+CLAUDE.local.md
 
 # Editors and systems
 .vscode/
