@@ -1,0 +1,12 @@
+# Text files use LF on Linux and Windows.
+* text=auto eol=lf
+
+# Never convert raw data: its SHA-256 hashes are checked.
+data/raw/*.csv -text
+
+# Tableau and other binary files.
+*.twbx binary
+*.hyper binary
+*.joblib binary
+*.png binary
+*.pdf binary

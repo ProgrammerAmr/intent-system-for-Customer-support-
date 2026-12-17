@@ -1,0 +1,50 @@
+# Status
+
+Read this first in every session. It shows what is finished, what comes next, and which files to read.
+
+**Next session:** S1. Setup and raw data
+**State:** waiting for its plan. No project code exists yet.
+
+## Sessions
+
+States: `Not started`, `Planning`, `Approved`, `In review`, `Merged`.
+
+| Session | State | Needs | Read before planning (in `docs/contract/`) |
+| --- | --- | --- | --- |
+| S1. Setup and raw data | Not started | Nothing | 04: work order steps 1-2, files, hashes, tests; 02: packages and repository; 05 |
+| S2. Audit and preparation | Not started | S1 merged | 04: all; 02: versions of the text, test data policy |
+| S3. Mapping and text rules | Not started | S2 merged | 03: all; 02: methods and definitions, decisions |
+| S4. Exploration | Not started | S3 merged, owner's labels done | 02: questions, methods, test data policy |
+| S5. Tableau tables | Not started | S4 merged | 02: Tableau workbook |
+| S6. Data report | Not started | S5 merged, dashboards built by the owner | 02: all; 04: expected outputs |
+| S7. Thin NLP version | Not started | S2 merged | 01: inputs and outputs, data and ML plan, architecture |
+| S8. Experiments | Not started | S7 merged | 01: data and ML plan, evaluation |
+| S9. Decision policy | Not started | S8 merged | 01: teams, decision policy, evaluation |
+| S10. Full app | Not started | S9 merged | 01: inputs and outputs, screens, decision policy |
+| S11. Frozen test and release | Not started | S1 to S10 merged | 01: evaluation, limitations; 02: test data policy |
+
+What each session delivers and leaves out is in [05-build-plan.md](contract/05-build-plan.md).
+
+**Parallel work:** one session at a time until S2 is merged. After that, at most two, one from S3-S6 and one from S7-S10. Never run two sessions that change `banking_data`.
+
+## Waiting on the owner
+
+- [ ] Data Analysis submission deadline
+- [ ] NLP submission deadline
+- [ ] NLP instructor allows NLTK and scikit-learn
+- [ ] Both instructors know the courses share a dataset and repository
+- [ ] Each course's policy on AI coding tools
+
+None of these blocks planning S1.
+
+## Decision log
+
+Add one row for each approved decision that changes or settles the contract.
+
+| Date | Session | Decision | Reason |
+| --- | --- | --- | --- |
+| 2026-12-17 | Setup | The contract was added to the repository as the reference | Every session starts from the same agreements |
+
+## Updating this file
+
+Each session updates its own row, the "Next session" lines and the decision log in its pull request. Mark a session `Merged` in the pull request itself, because the change only reaches `main` when the owner merges it.

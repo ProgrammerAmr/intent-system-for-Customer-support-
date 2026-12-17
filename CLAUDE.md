@@ -1,0 +1,67 @@
+# Working in this repository
+
+Two linked deliverables share one prepared dataset, Banking77:
+
+1. **Data Analysis project:** an independent university analysis, shown in Tableau.
+2. **Smart Support Triage:** a classical-ML app that suggests a support team and flags uncertain messages for a person.
+
+## Start here
+
+1. Read [docs/STATUS.md](docs/STATUS.md) for the next session and the files it needs.
+2. Read those files in [docs/contract/](docs/contract/README.md).
+3. Post a plan and wait. Write no code until the owner replies "approved".
+
+Work on one session only. If the task conflicts with the contract, explain the conflict and stop.
+
+## Plan format
+
+- Goal, in one or two sentences
+- Files to add or change, and what each is for
+- Decisions, each with the alternative and the trade-off
+- Tests
+- What is left out
+- Conflicts with the contract, or open questions
+
+## Data rules
+
+- Never edit files in `data/raw/`. Never type generated files by hand.
+- Before S11, never print, quote or analyse test messages. Counts and automatic overlap detection are allowed.
+- Choose models, rules and thresholds with training data only. Use the test set once, in S11.
+- Fit anything that learns from text, such as TF-IDF, inside cross-validation folds.
+- Never change code to match a preliminary number. Report both numbers and find the cause.
+- Message counts per intent reflect how the dataset was built. Never call them customer demand.
+
+## Code rules
+
+- `analysis` and `triage` may import `banking_data`. They never import each other.
+- Python packages live in `src/`. The top-level `analysis/` folder holds notebooks, the report and Tableau files; do not add `__init__.py` to it.
+- Cleaning logic lives in `src/banking_data`, never in notebooks.
+- Everything runs on Linux and Windows: use `pathlib`, UTF-8 and Python commands, not shell scripts.
+- Prefer simple code the owner can explain. Docstrings say why, not only what.
+- Ask before adding a dependency. No LLMs, deep learning, database or API server.
+
+## Git
+
+- Branch from `main`, named `s1-setup`, `s2-audit` and so on.
+- One draft pull request per session. Never merge, force-push or commit to `main`.
+- Keep the change reviewable. If it grows too large, propose a split.
+
+## Before saying done
+
+1. Run all tests and paste the summary line.
+2. Update `docs/STATUS.md`.
+3. Report: what changed, files to review in order, commands to run, known limits, and three questions the owner should be able to answer.
+
+If something is missing or blocked, say exactly what and stop. Do not guess, mock data or invent results.
+
+## Left to the owner
+
+Labelling samples, approving the category mapping, building the Tableau dashboards, and merging.
+
+## Language
+
+Talk to the owner in Egyptian Arabic with English technical terms, explaining why before how. Write code, comments, commits and documents in English.
+
+## Commands
+
+None yet. S1 adds the setup and test commands here.
