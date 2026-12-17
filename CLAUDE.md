@@ -40,6 +40,16 @@ Work on one session only. If the task conflicts with the contract, explain the c
 - Prefer simple code the owner can explain. Docstrings say why, not only what.
 - Ask before adding a dependency. No LLMs, deep learning, database or API server.
 
+## Python environment
+
+- Use the project's existing virtual environment. It lives outside the repository, and its path differs on each computer.
+- On the owner's computer, the path is in `CLAUDE.local.md`, which Git ignores. If that file is missing on a local computer, ask for the path. Do not create another environment there.
+- Call that environment's Python by its full path, because activation does not carry over between commands: `<venv>/bin/python -m pip install ...` on Linux, `<venv>\Scripts\python.exe -m pip install ...` on Windows.
+- Never install into the system Python, and never use `sudo pip` or `--break-system-packages`.
+- In a cloud session, create a temporary environment outside the repository.
+- Add every approved dependency to the project's pinned dependency file in the same change.
+- Never write a personal path into a committed file.
+
 ## Git
 
 - Branch from `main`, named `s1-setup`, `s2-audit` and so on.
