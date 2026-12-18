@@ -29,6 +29,7 @@ Read this first in every session. It shows what is finished, what comes next, an
 - `text_analysis` keeps "don't" as one word. A typed "dont" stays a different word (113 uses against 2,249).
 - The owner fills copies of `analysis/samples/` into `analysis/labels/` and commits them, so S4 can reproduce the scores. Code never writes there.
 - A change to a time rule or `text_analysis` makes the time labels stale. Mapping labels are scored from the label file, so editing `categories.csv` is safe.
+- An approved mapping change goes in one commit: `categories.csv`, the same rows in `03`, the counts in `test_mapping_counts`, and the samples rebuilt by `analysis.build`. Tests fail until all four agree; do not loosen them.
 - Time counts are 207 / 260 / 388, below the contract's preliminary 287 / 274 / 439. The cause is not found: the contract's exploratory code is not in the repo. Do not change rules to match.
 - S3b and S7 both add scikit-learn (1.10.0 approved for S3b): whoever merges second rebases `requirements.txt`.
 - Until S5 is merged, a pull request needs a passing GitHub "tests" check on both Windows and Ubuntu (`.github/workflows/tests.yml`).
