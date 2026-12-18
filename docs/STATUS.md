@@ -25,7 +25,7 @@ Read this first in every session. It shows what is finished, what comes next, an
 - Check the raw files with `<venv>/bin/python -m banking_data.source`. It prints counts only.
 - Python is 3.12. Only `requirements.txt` holds versions. It was frozen on Linux, so Windows-only helpers such as `colorama` are not pinned.
 - `data/prepared/` is committed. Tests fail if it is stale: rerun `banking_data.audit` and `prepare`.
-- `matching_key` is frozen (pinned by a test). S3 text rules change `text_analysis` only.
+- `matching_key` is frozen (pinned by a test). S3 text rules change `text_analysis` only. Rerun the notebook after `banking_data` changes (command in `CLAUDE.md`).
 - Leak tests skip cells that are exactly an intent label: a label can share a key with a test message.
 - `text_analysis` turns "don't" into "don t"; S3 decides whether to change that.
 
@@ -80,6 +80,8 @@ Add one row for each approved decision that changes or settles the contract.
 | 2026-12-18 | S2 | Rows removed for matching test have blank text in `removed_rows.csv` | Test messages are never written; overrides the column list in 04 |
 | 2026-12-18 | S2 | `data/prepared/` is committed, with drift tests | Windows needs no Python step, and data changes show in pull requests |
 | 2026-12-18 | S2 | `text_display` turns all whitespace, line breaks included, into one space | One line per message |
+| 2026-12-18 | S2 | The kept copy is the lowest `message_id`; `matched_row` holds the test id, the other conflicting row, or the kept row | Each removal can be traced |
+| 2026-12-18 | S2 | `matching_key` is frozen by a test; `text_analysis` may change in S3 | S3 text rules must not change which rows are removed |
 | 2026-12-18 | S2 | `ipykernel==7.4.0` and `nbclient==0.11.0` approved; the notebook is committed with outputs | Run the notebook and show the evidence on GitHub |
 
 ## Updating this file

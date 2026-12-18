@@ -74,7 +74,7 @@ The key finds repeats of wording only. Two messages that mean the same in differ
 - **Decision:** remove them from training. The test set stays as published.
 - **Trade-off:** 25 fewer training examples.
 - **Rows affected:** 25.
-- **Effect:** the test score cannot be raised by messages the model has already seen. In `removed_rows.csv` these rows have no text, because the text is a copy of a test message; `message_id` leads back to the raw file.
+- **Effect:** the test score cannot be raised by exact matches of messages the model has already seen. In `removed_rows.csv` these rows have no text, because the text is a copy of a test message; `message_id` leads back to the raw file.
 
 ### Repeated messages with conflicting labels
 
@@ -109,6 +109,6 @@ Steps 2 and 3 cannot be swapped. Keeping the first copy first would leave one ro
 
 ### Limits
 
-- Only exact key matches are found. Near-repeats remain, within training and between training and test.
+- Only exact key matches are found. Near-repeats may remain, within training and between training and test; this was not measured.
 - Labels are not checked beyond the conflicting pair.
 - While the audit was planned, the punctuation characters that appear only in the test file were listed once. That is more than the test data policy allows. No message was shown, and no rule was chosen from it.

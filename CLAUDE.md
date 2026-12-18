@@ -110,6 +110,13 @@ rebuilt files whenever the code that makes them changes:
 <python> -m banking_data.prepare
 ```
 
+Rerun the audit notebook after `banking_data` changes. No test checks that its
+outputs are current:
+
+```text
+<python> -c "import nbformat; from nbclient import NotebookClient as C; p='analysis/notebooks/01_audit.ipynb'; nb=nbformat.read(p, 4); C(nb, record_timing=False).execute(); nbformat.write(nb, p)"
+```
+
 After an approved dependency change, rebuild the pins and save the output to
 `requirements.txt` as UTF-8:
 
