@@ -23,6 +23,7 @@ from analysis.labels import (
     read_labels,
     read_mapping_labels,
     score_mapping,
+    score_rule,
     score_time,
 )
 from analysis.log_odds import (
@@ -35,10 +36,12 @@ from analysis.log_odds import (
 from analysis.samples import (
     MAPPING_FILE,
     PAIRS_FILE,
+    RULE_FILES,
     SAMPLES_DIR,
     TIME_FILE,
     band,
     mapping_sample,
+    rule_sample,
     time_sample,
     write_samples,
 )
@@ -164,7 +167,7 @@ def test_two_builds_give_identical_files(prepared, categories, tmp_path):
     # A different row order must not change the draw.
     write_samples(prepared.iloc[::-1], categories.iloc[::-1], tmp_path / "second")
 
-    for name in (MAPPING_FILE, TIME_FILE):
+    for name in (MAPPING_FILE, TIME_FILE, *RULE_FILES):
         first = (tmp_path / "first" / name).read_bytes()
         assert first == (tmp_path / "second" / name).read_bytes(), name
         assert first.startswith(b"\xef\xbb\xbf"), name
@@ -185,6 +188,13 @@ def test_sample_sizes(prepared, categories, tmp_path):
     assert time["group"].value_counts().to_dict() == {"matched": 50, "unmatched": 50}
     assert ((time["kinds"] != "") == (time["group"] == "matched")).all()
     assert (mapping["label"] == "").all() and (time["label"] == "").all()
+    for file, name in RULE_FILES.items():
+        sample = samples[file]
+        assert len(sample) == 20 and sample["message_id"].is_unique
+        assert set(sample["group"]) == {name}
+        assert sample["found"].str.fullmatch(r"\[.+\]").all()
+        assert sample["question"].str.startswith("Yes = ").all()
+        assert (sample["label"] == "").all()
 
 
 # Labels.
@@ -306,6 +316,32 @@ def test_time_target_on_50_matches(correct, accepted):
     )
 
     assert score_time(labelled).accepted is accepted
+
+
+@pytest.mark.parametrize("correct, accepted", [(18, True), (17, False)])
+def test_rule_labels_are_scored_and_stale_ones_rejected(correct, accepted, tmp_path):
+    frame = pd.DataFrame(
+        {
+            "message_id": [f"m-{number:02}" for number in range(25)],
+            "text_display": "It cost 12.50",
+            "text_analysis": "it cost 12 50",
+        }
+    )
+    sample = rule_sample(frame, "money")
+    path = fill(
+        sample, tmp_path / "money.csv", ["yes"] * correct + ["no"] * (20 - correct)
+    )
+
+    labelled, progress = read_labels(path, sample, "found")
+    score = score_rule(labelled)
+
+    assert progress.complete
+    assert set(sample["found"]) == {"[12.50]"}
+    assert (score.correct, score.total, score.accepted) == (correct, 20, accepted)
+    assert len(score.wrong) == 20 - correct
+    # A spreadsheet that rewrote the matched text answers another question.
+    with pytest.raises(LabelError, match="old question"):
+        read_labels(path, sample.assign(found="[12.5]"), "found")
 
 
 # Mapping labels after the mapping is edited. Everything is made by hand: 77
@@ -489,6 +525,8 @@ def test_broken_mapping_file_does_not_hide_the_time_report(tmp_path, capsys):
     assert stop.value.code == 1
     assert "mapping review: ERROR" in printed
     assert "time rules: not labelled yet" in printed
+    assert "negation rule: not labelled yet" in printed
+    assert "money rule: not labelled yet" in printed
 
 
 # Log-odds.

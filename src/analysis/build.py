@@ -16,6 +16,7 @@ from analysis.labels import (
     read_labels,
     read_mapping_labels,
     score_mapping,
+    score_rule,
     score_time,
 )
 from analysis.log_odds import compare_settings, intent_terms, settings_intents
@@ -23,6 +24,7 @@ from analysis.samples import (
     MAPPING_FILE,
     PAIRS_FILE,
     ROOT,
+    RULE_FILES,
     SAMPLES_DIR,
     TIME_FILE,
     pair_sample,
@@ -110,15 +112,33 @@ def time_report(path: Path, sample: pd.DataFrame) -> list[str]:
     return lines
 
 
+def rule_report(path: Path, sample: pd.DataFrame, name: str) -> list[str]:
+    """Score one skim sample, whose labels must match the current rule."""
+    labelled, progress = read_labels(path, sample, "found")
+    lines = [f"{name} rule: {progress}"]
+    if progress.complete:
+        score = score_rule(labelled)
+        verdict = "accept" if score.accepted else "do not accept"
+        lines.append(
+            f"  correct matches: {score.correct} of {score.total} "
+            f"({score.share:.0%}), {verdict} (target 90%)"
+        )
+        lines.extend(
+            f"    {row.message_id}: {row.note}" for row in score.wrong.itertuples()
+        )
+    return lines
+
+
 def label_report(
     samples: dict,
     prepared: pd.DataFrame,
     categories: pd.DataFrame,
     labels_dir: Path = LABELS_DIR,
 ) -> tuple[list[str], bool]:
-    """Describe both label files; False means at least one cannot be trusted.
+    """Describe the label files; False means at least one cannot be trusted.
 
-    Each file is reported on its own, so an error in one never hides the other.
+    Each file is reported on its own, so an error in one never hides another.
+    A skim sample is reported only if it is given: notebook 02 passes none.
     """
     reports = {
         "mapping review": lambda: mapping_report(
@@ -126,6 +146,12 @@ def label_report(
         ),
         "time rules": lambda: time_report(labels_dir / TIME_FILE, samples[TIME_FILE]),
     }
+    for file, name in RULE_FILES.items():
+        if file not in samples:
+            continue
+        reports[f"{name} rule"] = lambda file=file, name=name: rule_report(
+            labels_dir / file, samples[file], name
+        )
     lines, trusted = [], True
     for title, report in reports.items():
         try:
