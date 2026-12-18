@@ -8,8 +8,7 @@ Read this first in every session. It shows what is finished, what comes next, an
 ## Project summary
 
 **Where we are**
-- S1 added the package folders, the raw Banking77 files and a hash-checked loader, with tests.
-- S2 added the audit and the prepared training set: 9,948 messages, 77 intents.
+- S1 and S2 added the hash-checked raw loader, the audit and the prepared training set: 9,948 messages, 77 intents.
 - S3 added the draft mapping, time rules, log-odds, word-overlap similarity and labelled samples; the mapping is approved.
 - S4a defined the rules and pass rules for the six questions. No results, conclusions, model or app yet.
 
@@ -23,20 +22,15 @@ Read this first in every session. It shows what is finished, what comes next, an
 - S4a Definitions: `src/analysis/questions.py`, `tests/test_questions.py`, `analysis/samples/negation_rule.csv` and `money_rule.csv`.
 
 **Things a new session must know**
-- Raw columns are only `text` and `category`. Values are read as strings and nothing becomes NaN (`load_raw` in `source.py`). Expected SHA-256 hashes live in `EXPECTED_SHA256` in `source.py` and in `data/raw/SOURCE.md`. Raw files keep CRLF line endings.
+- Raw columns are only `text` and `category`. Values are read as strings and nothing becomes NaN (`load_raw` in `source.py`). Expected SHA-256 hashes live in `EXPECTED_SHA256` in `source.py` and in `data/raw/SOURCE.md`. Raw files keep CRLF line endings. Leak tests skip cells that are exactly an intent label: a label can share a key with a test message.
 - Python is 3.12. Only `requirements.txt` holds versions (S3b added scikit-learn: an older S7 branch rebases it). It was frozen on Linux, so Windows-only helpers such as `colorama` are not pinned.
 - `data/prepared/` is committed. Tests fail if it is stale: rerun `banking_data.audit` and `prepare`. `matching_key` is frozen (pinned by a test). Text rules for word counts change `text_analysis` only. Rerun the notebooks after `banking_data` or `analysis` changes (command in `CLAUDE.md`).
-- Leak tests skip cells that are exactly an intent label: a label can share a key with a test message.
 - `text_analysis` keeps "don't" as one word. A typed "dont" stays a different word (113 uses against 2,249).
 - The owner fills copies of `analysis/samples/` into `analysis/labels/` and commits them, so scores can be reproduced. Code never writes there.
-- `questions.py` was committed before any result (validation check 1). Do not change a rule or pass rule after seeing a number.
-- `negation_by_name` flags 17 intents, 14 of them in Failure or delay, so Q1 without them keeps 9 of 23 Failure intents.
-- A change to `negation_found` or `money_found` makes the skim labels stale.
-- A change to a time rule or `text_analysis` makes the time labels stale. Mapping labels are scored from the label file, so editing `categories.csv` is safe.
+- `questions.py` was committed before any result (check 1): change no rule or pass rule after seeing a number. Without the intents `negation_by_name` flags, Q1 keeps 9 of 23 Failure intents.
+- A change to a time rule or `text_analysis` makes the time labels stale, and one to `negation_found` or `money_found` the skim labels. Mapping labels are scored from the label file, so editing `categories.csv` is safe.
 - An approved mapping change goes in one commit: `categories.csv`, the same rows in `03`, the counts in `test_mapping_counts`, and the samples rebuilt by `analysis.build`. Tests fail until all four agree; do not loosen them.
-- Time counts are 207 / 260 / 388, below the contract's preliminary 287 / 274 / 439. The cause is not found: the contract's exploratory code is not in the repo. Do not change rules to match.
-- `analysis.build` also writes `analysis/outputs/`. Splitting apostrophes reproduces the contract's similarity counts, so lower counts come from that rule.
-- No test checks notebook outputs: notebook 02 stayed stale after the S3 labels until S4a reran it.
+- Time counts are 207 / 260 / 388, below the contract's preliminary 287 / 274 / 439. The cause is not found: the contract's exploratory code is not in the repo. Do not change rules to match. `analysis.build` also writes `analysis/outputs/`. Splitting apostrophes reproduces the contract's similarity counts, so lower counts come from that rule.
 - S6's report must state the sample sizes (50 + 50 time rows, 10 per Check intent), that the 61 Draft intents were not re-read, and that the labels were drafted by a tool and then reviewed and corrected by the owner (never "hand labels"). On time rules: 50 of 50 matches were correct. Most of the 8 "missed" messages are outside the three kinds; train-01045 ("when can I expect") is a real gap in the timing-question rule.
 - Until S5 is merged, a pull request needs a passing GitHub "tests" check on both Windows and Ubuntu (`.github/workflows/tests.yml`).
 
