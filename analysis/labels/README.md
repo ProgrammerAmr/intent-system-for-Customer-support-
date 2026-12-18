@@ -2,6 +2,8 @@
 
 Only the owner writes label files here. Code reads them and never changes them. Commit them, so the scores can be reproduced.
 
+Editing `categories.csv` after labelling is expected and safe: the mapping score uses the category written in your label file, and the build lists what you changed.
+
 ## How to label (Excel on Windows)
 
 1. Open a file from `analysis/samples/`.

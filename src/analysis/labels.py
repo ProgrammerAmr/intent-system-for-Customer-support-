@@ -2,6 +2,11 @@
 
 This module only reads. It never fills in a label, and it gives no score until
 every row has one: a share from half a sample would look like a result.
+
+The two label files are checked differently. A time label judges what a rule
+found, so it dies when the rule changes. A mapping label judges "does this
+message fit this category", and changing the mapping is the point of the review,
+so it is read from the label file alone and stays valid as evidence.
 """
 
 from pathlib import Path
@@ -9,6 +14,8 @@ from typing import NamedTuple
 
 import pandas as pd
 
+from analysis.categories import CATEGORY_RULES, STATUSES
+from analysis.samples import PER_CHECK_INTENT, PER_INTENT
 from analysis.time_rules import KINDS
 
 ANSWERS = ("yes", "no")
@@ -28,7 +35,7 @@ class Progress(NamedTuple):
 
     @property
     def complete(self) -> bool:
-        return self.done == self.total
+        return self.total > 0 and self.done == self.total
 
     def __str__(self) -> str:
         if self.done == 0:
@@ -55,20 +62,35 @@ class TimeScore(NamedTuple):
         return self.share >= TIME_TARGET
 
 
-def _read(path: Path) -> pd.DataFrame:
+def _read(path: Path, needed: set[str]) -> pd.DataFrame:
     """Read a file saved by Excel: a byte order mark, CRLF and ";" are all fine."""
     try:
         with path.open(encoding="utf-8-sig") as file:
             header = file.readline()
         # Excel separates with ";" on computers where "," is the decimal mark.
         separator = ";" if ";" in header and "," not in header else ","
-        return pd.read_csv(
+        filled = pd.read_csv(
             path, sep=separator, encoding="utf-8-sig", dtype=str, keep_default_na=False
         )
     except UnicodeDecodeError:
         raise LabelError(
             f'{path.name} is not UTF-8. In Excel, save it as "CSV UTF-8".'
         ) from None
+    except (pd.errors.EmptyDataError, pd.errors.ParserError) as error:
+        raise LabelError(f"{path.name} is not a readable CSV file: {error}") from None
+    missing = needed - set(filled.columns)
+    if missing:
+        raise LabelError(f"{path.name} has no column {sorted(missing)}")
+    return filled
+
+
+def _answers(filled: pd.DataFrame, name: str) -> pd.Series:
+    """Return the labels as "yes", "no" or "", whatever case Excel left them in."""
+    labels = filled["label"].str.strip().str.lower()
+    wrong = sorted(set(labels) - {*ANSWERS, ""})
+    if wrong:
+        raise LabelError(f"{name}: labels must be yes or no, not {wrong}")
+    return labels
 
 
 def read_labels(
@@ -76,17 +98,14 @@ def read_labels(
 ) -> tuple[pd.DataFrame, Progress]:
     """Return the sample with the owner's labels and notes added.
 
-    ``shown`` is the column the owner judged (the category or the kinds). If it
-    no longer equals the current sample, the old labels answer an old question.
+    ``shown`` is the column the owner judged. If it no longer equals the current
+    sample, the old labels answer an old question.
     """
     result = sample.copy()
     if not path.exists():
         return result, Progress(0, len(result))
 
-    filled = _read(path)
-    missing = {"message_id", "label", "note", shown} - set(filled.columns)
-    if missing:
-        raise LabelError(f"{path.name} has no column {sorted(missing)}")
+    filled = _read(path, {"message_id", "label", "note", shown})
     if sorted(filled["message_id"]) != sorted(result["message_id"]):
         raise LabelError(
             f"{path.name} does not hold the same messages as the current sample"
@@ -100,14 +119,93 @@ def read_labels(
             "so those labels answer an old question"
         )
 
-    labels = filled["label"].str.strip().str.lower()
-    wrong = sorted(set(labels) - {*ANSWERS, ""})
-    if wrong:
-        raise LabelError(f"{path.name}: labels must be yes or no, not {wrong}")
-
+    labels = _answers(filled, path.name)
     result["label"] = labels.to_numpy()
     result["note"] = filled["note"].to_numpy()
     return result, Progress(int((labels != "").sum()), len(result))
+
+
+def _check_mapping_rows(
+    filled: pd.DataFrame, prepared: pd.DataFrame, name: str
+) -> None:
+    """Refuse a file that lost, repeated or mixed up rows.
+
+    The current sample cannot be the reference, because it changes with the
+    mapping. The file's own status says how many rows each intent needs.
+    """
+    if not filled["message_id"].is_unique:
+        raise LabelError(f"{name}: a message_id appears twice")
+
+    real = prepared.set_index("message_id")["intent"]
+    unknown = sorted(set(filled["message_id"]) - set(real.index))
+    if unknown:
+        raise LabelError(f"{name}: unknown message_id {unknown[:3]}")
+    differs = filled["intent"].to_numpy() != real.loc[filled["message_id"]].to_numpy()
+    if differs.any():
+        raise LabelError(
+            f"{name}: the intent differs from the prepared data on "
+            f"{int(differs.sum())} rows, first {filled['message_id'][differs].iloc[0]}"
+        )
+
+    for column, known in (("category", CATEGORY_RULES), ("status", STATUSES)):
+        unknown = sorted(set(filled[column]) - set(known))
+        if unknown:
+            raise LabelError(f"{name}: unknown {column} {unknown}")
+
+    available = real.value_counts()
+    absent = sorted(set(available.index) - set(filled["intent"]))
+    if absent:
+        raise LabelError(f"{name}: no rows for {len(absent)} intents, first {absent[0]}")
+    for intent, rows in filled.groupby("intent"):
+        if rows["category"].nunique() > 1 or rows["status"].nunique() > 1:
+            raise LabelError(f"{name}: {intent} has two categories or statuses")
+        size = PER_CHECK_INTENT if rows["status"].iloc[0] == "Check" else PER_INTENT
+        expected = min(size, available[intent])
+        if len(rows) != expected:
+            raise LabelError(
+                f"{name}: {intent} has {len(rows)} rows, expected {expected}"
+            )
+
+
+def read_mapping_labels(
+    path: Path, prepared: pd.DataFrame
+) -> tuple[pd.DataFrame, Progress]:
+    """Return the mapping label file, checked against the prepared data only.
+
+    The category and status in the file are what the owner judged, so they are
+    kept even after ``categories.csv`` has moved on.
+    """
+    columns = ["message_id", "intent", "category", "status", "label"]
+    if not path.exists():
+        return pd.DataFrame(columns=columns), Progress(0, 0)
+
+    filled = _read(path, set(columns))
+    _check_mapping_rows(filled, prepared, path.name)
+    labels = _answers(filled, path.name)
+    result = filled[columns].assign(label=labels)
+    return result, Progress(int((labels != "").sum()), len(result))
+
+
+def mapping_changes(labelled: pd.DataFrame, categories: pd.DataFrame) -> list[str]:
+    """Say which intents were moved or re-marked since they were labelled."""
+    current = categories.set_index("intent")
+    changes = []
+    for old in labelled.drop_duplicates("intent").sort_values("intent").itertuples():
+        if old.intent not in current.index:
+            changes.append(f"{old.intent}: no longer in categories.csv")
+            continue
+        new = current.loc[old.intent]
+        parts = [
+            f"{column} {before} -> {after}"
+            for column, before, after in (
+                ("category", old.category, new["category"]),
+                ("status", old.status, new["status"]),
+            )
+            if before != after
+        ]
+        if parts:
+            changes.append(f"{old.intent}: {'; '.join(parts)}")
+    return changes
 
 
 def score_time(labelled: pd.DataFrame) -> TimeScore:
@@ -133,7 +231,9 @@ def score_mapping(labelled: pd.DataFrame) -> pd.DataFrame:
 
     An intent below 70% is flagged for the owner; nothing is changed here.
     """
-    fits = labelled.assign(fits=labelled["label"] == "yes")
+    fits = labelled.assign(fits=labelled["label"] == "yes").sort_values(
+        ["category", "intent"]
+    )
     scores = (
         fits.groupby(["category", "intent", "status"], sort=False)["fits"]
         .agg(fits="sum", read="count")

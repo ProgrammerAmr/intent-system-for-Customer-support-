@@ -28,7 +28,7 @@ Read this first in every session. It shows what is finished, what comes next, an
 - Leak tests skip cells that are exactly an intent label: a label can share a key with a test message.
 - `text_analysis` keeps "don't" as one word. A typed "dont" stays a different word (113 uses against 2,249).
 - The owner fills copies of `analysis/samples/` into `analysis/labels/` and commits them, so S4 can reproduce the scores. Code never writes there.
-- A change to a time rule, a category, a status or `text_analysis` makes filled labels stale, and `python -m analysis.build` stops. Label everything before editing `categories.csv`; keeping the scores after a mapping change is still to be decided (S3b).
+- A change to a time rule or `text_analysis` makes the time labels stale. Mapping labels are scored from the label file, so editing `categories.csv` is safe.
 - Time counts are 207 / 260 / 388, below the contract's preliminary 287 / 274 / 439. The cause is not found: the contract's exploratory code is not in the repo. Do not change rules to match.
 - S3b and S7 both add scikit-learn (1.10.0 approved for S3b): whoever merges second rebases `requirements.txt`.
 - Until S5 is merged, a pull request needs a passing GitHub "tests" check on both Windows and Ubuntu (`.github/workflows/tests.yml`).
@@ -97,6 +97,7 @@ Add one row for each approved decision that changes or settles the contract.
 | 2026-12-18 | S3 | The time sample is one pool of 100 matched and 100 unmatched | Follows the contract |
 | 2026-12-18 | S3 | Similarity fits TF-IDF on all prepared training messages; the fit-inside-folds rule is for held-out evaluation | A descriptive measure has no held-out data |
 | 2026-12-18 | S3 | `scikit-learn==1.10.0` approved for S3b | TF-IDF and cosine similarity |
+| 2026-12-18 | S3 | Mapping labels are scored against the category and status saved in the label file | The score is evidence for the mapping decision and must survive the edit it leads to |
 
 ## Updating this file
 

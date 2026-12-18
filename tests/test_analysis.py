@@ -9,17 +9,25 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
+from analysis.build import label_report, main
 from analysis.categories import (
     CATEGORIES_PATH,
     CategoryError,
     load_categories,
 )
 from analysis.contractions import contraction_counts
-from analysis.labels import LabelError, read_labels, score_mapping, score_time
+from analysis.labels import (
+    LabelError,
+    read_labels,
+    read_mapping_labels,
+    score_mapping,
+    score_time,
+)
 from analysis.samples import (
     MAPPING_FILE,
     SAMPLES_DIR,
     TIME_FILE,
+    mapping_sample,
     time_sample,
     write_samples,
 )
@@ -149,13 +157,14 @@ def test_two_builds_give_identical_files(prepared, categories, tmp_path):
 
 
 def test_sample_sizes(prepared, categories, tmp_path):
+    check = int((categories["status"] == "Check").sum())
     samples = write_samples(prepared, categories, tmp_path)
     mapping, time = samples[MAPPING_FILE], samples[TIME_FILE]
 
     sizes = mapping.groupby(["status", "intent"]).size()
     assert set(sizes["Draft"]) == {10}
     assert set(sizes["Check"]) == {20}
-    assert len(mapping) == 930
+    assert len(mapping) == 10 * len(categories) + 10 * check
     assert time["group"].value_counts().to_dict() == {"matched": 100, "unmatched": 100}
     assert ((time["kinds"] != "") == (time["group"] == "matched")).all()
     assert (mapping["label"] == "").all() and (time["label"] == "").all()
@@ -265,3 +274,150 @@ def test_mapping_score_flags_intents_below_70_percent():
 
     assert scores["share"].to_dict() == {"a": 0.7, "b": 0.6}
     assert scores["below_target"].to_dict() == {"a": False, "b": True}
+
+
+# Mapping labels after the mapping is edited. Everything is made by hand: 77
+# invented intents with 25 invented messages each.
+
+
+@pytest.fixture
+def toy(tmp_path):
+    intents = [f"intent-{number:02}" for number in range(77)]
+    prepared = pd.DataFrame(
+        [
+            {
+                "message_id": f"{intent}-{number:02}",
+                "text_display": f"message {number}",
+                "text_analysis": f"message {number}",
+                "intent": intent,
+            }
+            for intent in intents
+            for number in range(25)
+        ]
+    )
+    table = pd.DataFrame(
+        {
+            "intent": intents,
+            "category": "Security",
+            "reason": "made up",
+            "status": ["Check"] + ["Draft"] * 76,
+        }
+    )
+    table.to_csv(tmp_path / "categories.csv", index=False)
+    return prepared, load_categories(tmp_path / "categories.csv")
+
+
+def labelled_mapping(toy) -> pd.DataFrame:
+    """A fully labelled file: intent-01 fits 6 of 10, every other one fits."""
+    filled = mapping_sample(*toy).assign(label="yes")
+    misses = filled.index[filled["intent"] == "intent-01"][:4]
+    filled.loc[misses, "label"] = "no"
+    return filled
+
+
+def edited(categories, tmp_path, intent, column, value) -> pd.DataFrame:
+    table = categories.copy()
+    table.loc[table["intent"] == intent, column] = value
+    table.to_csv(tmp_path / "edited.csv", index=False)
+    return load_categories(tmp_path / "edited.csv")
+
+
+def report(toy, categories, tmp_path) -> tuple[str, bool]:
+    prepared = toy[0]
+    samples = {
+        MAPPING_FILE: mapping_sample(prepared, categories),
+        TIME_FILE: time_sample(prepared),
+    }
+    lines, trusted = label_report(samples, prepared, categories, tmp_path)
+    return "\n".join(lines), trusted
+
+
+def test_category_change_keeps_the_old_score(toy, tmp_path):
+    labelled_mapping(toy).to_csv(tmp_path / MAPPING_FILE, index=False)
+    changed = edited(toy[1], tmp_path, "intent-01", "category", "Fees & amounts")
+
+    text, trusted = report(toy, changed, tmp_path)
+
+    assert trusted
+    assert "intent-01 (Security): 6 of 10" in text
+    assert "intent-01: category Security -> Fees & amounts" in text
+
+
+@pytest.mark.parametrize(
+    "intent, old, new", [("intent-00", "Check", "Draft"), ("intent-01", "Draft", "Check")]
+)
+def test_status_change_keeps_the_score(intent, old, new, toy, tmp_path):
+    labelled_mapping(toy).to_csv(tmp_path / MAPPING_FILE, index=False)
+    changed = edited(toy[1], tmp_path, intent, "status", new)
+    before = set(mapping_sample(*toy)["message_id"])
+    after = set(mapping_sample(toy[0], changed)["message_id"])
+
+    text, trusted = report(toy, changed, tmp_path)
+
+    assert before != after  # the reason the current sample cannot be the check
+    assert trusted
+    assert "intents below 70%: 1" in text
+    assert f"{intent}: status {old} -> {new}" in text
+
+
+def test_renamed_intent_is_listed_not_a_crash(toy, tmp_path):
+    labelled_mapping(toy).to_csv(tmp_path / MAPPING_FILE, index=False)
+    changed = edited(toy[1], tmp_path, "intent-02", "intent", "intent-typo")
+
+    text, trusted = report(toy, changed, tmp_path)
+
+    assert trusted
+    assert "intent-02: no longer in categories.csv" in text
+
+
+def test_mapping_file_from_excel(toy, tmp_path):
+    path = tmp_path / MAPPING_FILE
+    labelled_mapping(toy).to_csv(
+        path, index=False, encoding="utf-8-sig", lineterminator="\r\n", sep=";"
+    )
+
+    labelled, progress = read_mapping_labels(path, toy[0])
+
+    assert progress.complete
+    assert int((labelled["label"] == "no").sum()) == 4
+
+
+def replace_first(frame, column, value):
+    frame = frame.copy()
+    frame.loc[frame.index[0], column] = value
+    return frame
+
+
+@pytest.mark.parametrize(
+    "change, message",
+    [
+        (lambda f: replace_first(f, "message_id", "nobody"), "unknown message_id"),
+        (lambda f: replace_first(f, "intent", "intent-05"), "intent differs"),
+        (lambda f: replace_first(f, "label", "maybe"), "yes or no"),
+        (lambda f: replace_first(f, "category", "Securty"), "unknown category"),
+        (lambda f: replace_first(f, "category", "Fees & amounts"), "two categories"),
+        (lambda f: f.iloc[1:], "expected 20"),
+        (lambda f: f[f["intent"] != "intent-03"], "no rows for 1 intents"),
+        (lambda f: pd.concat([f, f.iloc[:1]]), "appears twice"),
+    ],
+)
+def test_broken_mapping_files_are_rejected(change, message, toy, tmp_path):
+    path = tmp_path / MAPPING_FILE
+    change(labelled_mapping(toy)).to_csv(path, index=False)
+
+    with pytest.raises(LabelError, match=message):
+        read_mapping_labels(path, toy[0])
+
+
+def test_broken_mapping_file_does_not_hide_the_time_report(tmp_path, capsys):
+    labels = tmp_path / "labels"
+    labels.mkdir()
+    (labels / MAPPING_FILE).write_text("", encoding="utf-8")
+
+    with pytest.raises(SystemExit) as stop:
+        main(labels_dir=labels, samples_dir=tmp_path / "samples")
+
+    printed = capsys.readouterr().out
+    assert stop.value.code == 1
+    assert "mapping review: ERROR" in printed
+    assert "time rules: not labelled yet" in printed
