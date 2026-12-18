@@ -1,4 +1,4 @@
-"""Rebuild every sample file from the prepared training data.
+"""Rebuild every sample and output file from the prepared training data.
 
 Run ``python -m analysis.build``. It prints counts only, then how far the
 owner's labelling is and, when a sample is fully labelled, its score. It exits
@@ -18,16 +18,52 @@ from analysis.labels import (
     score_mapping,
     score_time,
 )
+from analysis.log_odds import compare_settings, intent_terms, settings_intents
 from analysis.samples import (
     MAPPING_FILE,
+    PAIRS_FILE,
     ROOT,
     SAMPLES_DIR,
     TIME_FILE,
+    pair_sample,
     write_samples,
 )
-from banking_data.prepare import load_prepared
+from analysis.similarity import SETTINGS, closest_table, different_intent_counts
+from banking_data.prepare import load_prepared, write_csv
 
 LABELS_DIR = ROOT / "analysis" / "labels"
+OUTPUTS_DIR = ROOT / "analysis" / "outputs"
+
+
+def write_outputs(
+    prepared: pd.DataFrame,
+    categories: pd.DataFrame,
+    outputs_dir: Path = OUTPUTS_DIR,
+    samples_dir: Path = SAMPLES_DIR,
+) -> dict[Path, pd.DataFrame]:
+    """Write the log-odds and similarity files and return them by path."""
+    closest = {name: closest_table(prepared, name) for name in SETTINGS}
+    combined = pd.concat(
+        [table.assign(setting=name) for name, table in closest.items()],
+        ignore_index=True,
+    )
+    tables = {
+        "intent_terms.csv": intent_terms(prepared),
+        "log_odds_settings.csv": compare_settings(
+            prepared, settings_intents(prepared, categories)
+        ),
+        "closest_messages.csv": combined[["setting", *closest["words"].columns]],
+        "similarity_counts.csv": different_intent_counts(closest),
+    }
+    files = {outputs_dir / name: table for name, table in tables.items()}
+    files[samples_dir / PAIRS_FILE] = pair_sample(prepared, closest)
+
+    outputs_dir.mkdir(parents=True, exist_ok=True)
+    samples_dir.mkdir(parents=True, exist_ok=True)
+    for path, table in files.items():
+        # A file a person opens in Excel needs the byte order mark.
+        write_csv(table, path, "utf-8-sig" if path.parent == samples_dir else "utf-8")
+    return files
 
 
 def mapping_report(
@@ -100,11 +136,18 @@ def label_report(
     return lines, trusted
 
 
-def main(labels_dir: Path = LABELS_DIR, samples_dir: Path = SAMPLES_DIR) -> None:
+def main(
+    labels_dir: Path = LABELS_DIR,
+    samples_dir: Path = SAMPLES_DIR,
+    outputs_dir: Path = OUTPUTS_DIR,
+) -> None:
     prepared, categories = load_prepared(), load_categories()
     samples = write_samples(prepared, categories, samples_dir)
     for name, frame in samples.items():
         print(f"analysis/samples/{name}: {len(frame)} rows")
+    files = write_outputs(prepared, categories, outputs_dir, samples_dir)
+    for path, table in files.items():
+        print(f"analysis/{path.parent.name}/{path.name}: {len(table)} rows")
     lines, trusted = label_report(samples, prepared, categories, labels_dir)
     print("\n".join(lines))
     if not trusted:

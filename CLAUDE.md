@@ -113,8 +113,8 @@ rebuilt files whenever the code that makes them changes:
 <python> -m banking_data.prepare
 ```
 
-Rebuild the samples in `analysis/samples/` and show the labelling progress. Never
-write into `analysis/labels/`:
+Rebuild `analysis/outputs/` and the samples in `analysis/samples/`, and show the
+labelling progress. Never write into `analysis/labels/`:
 
 ```text
 <python> -m analysis.build

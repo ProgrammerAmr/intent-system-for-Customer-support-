@@ -3,13 +3,15 @@
 Every message here is written by hand. None comes from the test set.
 """
 
+import math
 import re
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import pytest
 
-from analysis.build import label_report, main
+from analysis.build import OUTPUTS_DIR, label_report, main, write_outputs
 from analysis.categories import (
     CATEGORIES_PATH,
     CategoryError,
@@ -23,13 +25,28 @@ from analysis.labels import (
     score_mapping,
     score_time,
 )
+from analysis.log_odds import (
+    HIDDEN_WORDS,
+    intent_terms,
+    log_odds,
+    settings_intents,
+    top_words,
+)
 from analysis.samples import (
     MAPPING_FILE,
+    PAIRS_FILE,
     SAMPLES_DIR,
     TIME_FILE,
+    band,
     mapping_sample,
     time_sample,
     write_samples,
+)
+from analysis.similarity import (
+    closest_messages,
+    different_intent_counts,
+    overlap_pairs,
+    vectors,
 )
 from analysis.time_rules import time_kinds
 from banking_data.prepare import load_prepared
@@ -415,9 +432,181 @@ def test_broken_mapping_file_does_not_hide_the_time_report(tmp_path, capsys):
     (labels / MAPPING_FILE).write_text("", encoding="utf-8")
 
     with pytest.raises(SystemExit) as stop:
-        main(labels_dir=labels, samples_dir=tmp_path / "samples")
+        main(
+            labels_dir=labels,
+            samples_dir=tmp_path / "samples",
+            outputs_dir=tmp_path / "outputs",
+        )
 
     printed = capsys.readouterr().out
     assert stop.value.code == 1
     assert "mapping review: ERROR" in printed
     assert "time rules: not labelled yet" in printed
+
+
+# Log-odds.
+
+
+def test_log_odds_hand_example():
+    delta, se, z = log_odds(x1=3, n1=4, x2=1, n2=4, s=0.5)
+
+    assert delta == pytest.approx(2 * math.log(7 / 3))
+    assert delta == pytest.approx(1.6946, abs=1e-4)
+    assert se == pytest.approx(math.sqrt(2 / 3.5 + 2 / 1.5))
+    assert z == pytest.approx(delta / se)
+
+
+@pytest.mark.parametrize("x1", [0, 4])
+def test_log_odds_stays_finite_at_the_ends(x1):
+    assert all(math.isfinite(value) for value in log_odds(x1, 4, 0, 4, s=0.5))
+
+
+def toy_messages(counts: dict[str, dict[str, int]]) -> pd.DataFrame:
+    """Build messages from {intent: {text: how many}}."""
+    rows = [
+        (text, intent)
+        for intent, texts in counts.items()
+        for text, number in texts.items()
+        for _ in range(number)
+    ]
+    frame = pd.DataFrame(rows, columns=["text_analysis", "intent"])
+    frame.insert(0, "message_id", [f"m-{number:03d}" for number in range(len(rows))])
+    return frame
+
+
+def test_minimum_frequency_and_once_per_message():
+    # "card card" counts once. "rare" is below 10 overall; "other" is in
+    # enough messages overall but in only 4 of intent a.
+    messages = toy_messages(
+        {
+            "a": {"card card": 8, "rare": 5, "other": 4},
+            "b": {"card": 2, "rare": 4, "other": 6},
+        }
+    )
+
+    terms = intent_terms(messages)
+
+    assert terms[["intent", "term"]].values.tolist() == [["a", "card"], ["b", "other"]]
+    card = terms.iloc[0]
+    assert (card["x1"], card["n1"], card["x2"], card["n2"]) == (8, 17, 2, 12)
+
+
+def test_hidden_words_keep_questions_and_negations():
+    kept = {"not", "no", "never", "from", "how", "why", "when", "where", "don't"}
+
+    assert not kept & HIDDEN_WORDS
+    assert not any(word.endswith("n't") for word in HIDDEN_WORDS)
+
+
+def test_top_words_hides_only_in_the_list():
+    messages = toy_messages({"a": {"the card not": 10}, "b": {"money": 10}})
+
+    terms = intent_terms(messages)
+
+    assert "the" in set(terms["term"])
+    assert top_words(terms, "a") == ["card", "not"]
+
+
+def test_settings_intents_break_ties_alphabetically():
+    categories = pd.DataFrame(
+        {"intent": ["e", "d", "c", "b", "a"], "category": ["One"] * 5}
+    )
+    messages = toy_messages(
+        {name: {"x": size} for name, size in zip("abcde", [3, 3, 2, 1, 1])}
+    )
+
+    # Most: a (ties with b). Median: c. Fewest: d (ties with e).
+    assert settings_intents(messages, categories) == ["a", "c", "card_arrival", "d"]
+
+
+# Word-overlap similarity.
+
+
+def test_identical_messages_score_1_and_no_shared_word_scores_0():
+    matrix = vectors(["my card", "my card", "top up"])
+
+    scores = (matrix @ matrix.T).toarray()
+
+    assert scores[0, 1] == pytest.approx(1)
+    assert scores[0, 2] == 0
+
+
+def test_ties_go_to_the_smallest_id_whatever_the_order():
+    matrix = vectors(["my card", "my card", "my card"])
+
+    found = closest_messages(matrix, ["m-3", "m-1", "m-2"])
+
+    assert found == [("m-1", "m-2", 1.0), ("m-2", "m-1", 1.0), ("m-3", "m-1", 1.0)]
+
+
+def test_blocks_give_the_same_result_as_a_dense_table():
+    texts = [
+        "my card has not arrived", "my transfer has not arrived",
+        "where is my card", "top up failed", "why did my top up fail",
+    ]
+    ids = [f"m-{number}" for number in range(len(texts))]
+    matrix = vectors(texts, (1, 2))
+    dense = np.round(matrix.toarray() @ matrix.toarray().T, 6)
+    np.fill_diagonal(dense, -1)
+
+    found = closest_messages(matrix, ids, block_rows=2)
+
+    assert found == [
+        (ids[row], ids[dense[row].argmax()], dense[row].max()) for row in range(5)
+    ]
+
+
+def test_each_pair_is_stored_once_smaller_id_first():
+    closest = pd.DataFrame(
+        [
+            ("m-2", "b", "m-1", "a", 0.9),
+            ("m-1", "a", "m-2", "b", 0.9),
+            ("m-3", "a", "m-1", "a", 0.95),
+        ],
+        columns=["message_id", "intent", "closest_id", "closest_intent", "score"],
+    )
+
+    pairs = overlap_pairs(closest)
+    counts = different_intent_counts({"words": closest})
+
+    assert pairs.values.tolist() == [["m-1", "m-2", "a", "b", 0.9]]
+    at_090 = counts[counts["threshold"] == 0.90]
+    assert at_090[["unit", "count"]].values.tolist() == [["messages", 2], ["pairs", 1]]
+
+
+@pytest.mark.parametrize(
+    "score, expected",
+    [(0.8, "0.80-0.85"), (0.85, "0.85-0.90"), (0.9, "0.90+")],
+)
+def test_threshold_bands(score, expected):
+    assert band(score) == expected
+
+
+# Outputs.
+
+
+def test_two_output_builds_are_identical_and_committed(
+    prepared, categories, tmp_path
+):
+    first = write_outputs(prepared, categories, tmp_path / "a", tmp_path / "a-s")
+    write_outputs(
+        prepared.iloc[::-1], categories.iloc[::-1], tmp_path / "b", tmp_path / "b-s"
+    )
+
+    for path in first:
+        is_sample = path.name == PAIRS_FILE
+        content = path.read_bytes()
+        again = tmp_path / ("b-s" if is_sample else "b") / path.name
+        committed = (SAMPLES_DIR if is_sample else OUTPUTS_DIR) / path.name
+        assert content == again.read_bytes(), path.name
+        assert content == committed.read_bytes(), (
+            f"{path.name} is stale: run python -m analysis.build"
+        )
+        assert b"\r" not in content, path.name
+        assert content.startswith(b"\xef\xbb\xbf") == is_sample, path.name
+
+
+def test_scikit_learn_is_pinned():
+    pins = (ROOT / "requirements.txt").read_text(encoding="utf-8").splitlines()
+
+    assert "scikit-learn==1.10.0" in pins

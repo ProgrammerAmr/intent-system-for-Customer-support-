@@ -11,6 +11,7 @@ from pathlib import Path
 import pandas as pd
 
 from analysis.categories import CATEGORY_RULES
+from analysis.similarity import THRESHOLDS, overlap_pairs
 from analysis.time_rules import time_kinds
 from banking_data.prepare import write_csv
 
@@ -18,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SAMPLES_DIR = ROOT / "analysis" / "samples"
 MAPPING_FILE = "mapping_review.csv"
 TIME_FILE = "time_rules.csv"
+PAIRS_FILE = "similarity_pairs.csv"
 
 SEED = 2026
 PER_INTENT = 10
@@ -28,6 +30,10 @@ MAPPING_COLUMNS = [
     "message_id", "category", "status", "rule", "intent", "text", "label", "note",
 ]
 TIME_COLUMNS = ["message_id", "group", "question", "kinds", "text", "label", "note"]
+PAIR_SAMPLE_COLUMNS = [
+    "setting", "pair_id", "score", "band",
+    "id_a", "intent_a", "text_a", "id_b", "intent_b", "text_b",
+]
 QUESTIONS = {
     "matched": "Are all the kinds shown really in the message?",
     "unmatched": "Did the rules miss a time expression?",
@@ -99,6 +105,41 @@ def time_sample(prepared: pd.DataFrame) -> pd.DataFrame:
         for message_id in _draw(ids, PER_TIME_GROUP, group)
     ]
     return pd.DataFrame(rows, columns=TIME_COLUMNS)
+
+
+def band(score: float) -> str:
+    """Name the threshold band of a score of at least the lowest threshold."""
+    low, middle, high = THRESHOLDS
+    if score >= high:
+        return f"{high:.2f}+"
+    if score >= middle:
+        return f"{middle:.2f}-{high:.2f}"
+    return f"{low:.2f}-{middle:.2f}"
+
+
+def pair_sample(
+    prepared: pd.DataFrame, closest: dict[str, pd.DataFrame]
+) -> pd.DataFrame:
+    """List every different-intent pair at the lowest threshold or higher.
+
+    Nothing is drawn at random: the owner reads all of them side by side.
+    """
+    texts = prepared.set_index("message_id")["text_display"]
+    rows = []
+    for setting in sorted(closest):
+        pairs = overlap_pairs(closest[setting])
+        pairs = pairs[pairs["score"] >= THRESHOLDS[0]].sort_values(
+            ["score", "id_a", "id_b"], ascending=[False, True, True]
+        )
+        rows.extend(
+            (
+                setting, f"{row.id_a}__{row.id_b}", row.score, band(row.score),
+                row.id_a, row.intent_a, texts[row.id_a],
+                row.id_b, row.intent_b, texts[row.id_b],
+            )
+            for row in pairs.itertuples()
+        )
+    return pd.DataFrame(rows, columns=PAIR_SAMPLE_COLUMNS)
 
 
 def write_samples(

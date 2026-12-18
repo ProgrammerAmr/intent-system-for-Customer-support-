@@ -1,0 +1,221 @@
+﻿setting,pair_id,score,band,id_a,intent_a,text_a,id_b,intent_b,text_b
+words,train-01984__train-08471,1.0,0.90+,train-01984,pending_top_up,Is my top up not working?,train-08471,top_up_failed,My top up is not working
+words,train-03215__train-08535,1.0,0.90+,train-03215,top_up_reverted,My top up was rejected. Why?,train-08535,top_up_failed,Why was my top-up rejected?
+words,train-01984__train-08470,0.978022,0.90+,train-01984,pending_top_up,Is my top up not working?,train-08470,top_up_failed,Top-up is not working
+words,train-05624__train-05903,0.965634,0.90+,train-05624,declined_transfer,Why did my payment get declined?,train-05903,declined_card_payment,Why did my card payment get declined?
+words,train-01676__train-04082,0.953259,0.90+,train-01676,pin_blocked,Where do I find PIN for my card?,train-04082,get_physical_card,Where do I find my card PIN?
+words,train-03215__train-08547,0.945331,0.90+,train-03215,top_up_reverted,My top up was rejected. Why?,train-08547,top_up_failed,My top-up was rejected
+words,train-01101__train-02790,0.943607,0.90+,train-01101,card_delivery_estimate,How long does it take for a card to arrive?,train-02790,transfer_not_received_by_recipient,how long does it take for a transfer to arrive
+words,train-05878__train-06756,0.939582,0.90+,train-05878,declined_card_payment,My card payment didn't work,train-06756,reverted_card_payment?,The card payment didn't work
+words,train-02803__train-08737,0.936061,0.90+,train-02803,transfer_not_received_by_recipient,I transferred some money but it hasn't arrived.,train-08737,balance_not_updated_after_bank_transfer,I transferred some money but it hasn't arrived yet
+words,train-03246__train-08531,0.926514,0.90+,train-03246,top_up_reverted,Why was my top-up declined?,train-08531,top_up_failed,My top-up was declined
+words,train-06712__train-08766,0.923852,0.90+,train-06712,transfer_timing,How long does it take for a transfer to reach my account?,train-08766,balance_not_updated_after_bank_transfer,How long does it take for money to reach my account?
+words,train-03882__train-09851,0.917022,0.90+,train-03882,why_verify_identity,Why is verification for my identity needed?,train-09851,verify_my_identity,What is needed for identity verification?
+words,train-03270__train-08580,0.916581,0.90+,train-03270,top_up_reverted,Why did my top-up not go through?,train-08580,top_up_failed,The top-up did not go through.
+words,train-03032__train-08458,0.915935,0.90+,train-03032,getting_virtual_card,How can I obtain a virtual card?,train-08458,get_disposable_virtual_card,How can I obtain a disposable virtual card?
+words,train-05093__train-06124,0.913258,0.90+,train-05093,pending_card_payment,What does it mean when a payment is pending?,train-06124,pending_transfer,"What does it mean when a transfer is ""pending""?"
+words,train-00110__train-01026,0.912622,0.90+,train-00110,card_arrival,When will my new card be delivered?,train-01026,card_delivery_estimate,When will my card be delivered?
+words,train-05245__train-05993,0.910524,0.90+,train-05245,pending_card_payment,When will my pending payment finish?,train-05993,pending_transfer,When will my transfer finish pending?
+words,train-00553__train-08257,0.904485,0.90+,train-00553,card_payment_wrong_exchange_rate,Why is the exchange rate on my card payment different than I expected?,train-08257,wrong_exchange_rate_for_cash_withdrawal,Why is the exchange rate different than expected on my transaction?
+words,train-01676__train-04097,0.901729,0.90+,train-01676,pin_blocked,Where do I find PIN for my card?,train-04097,get_physical_card,Where do I find my PIN for my new card?
+words,train-06068__train-06720,0.900969,0.90+,train-06068,pending_transfer,How long does a transfer take?,train-06720,transfer_timing,How long does a transfer transaction take?
+words,train-01942__train-06043,0.898359,0.85-0.90,train-01942,pending_top_up,How long will my top-up stay pending?,train-06043,pending_transfer,How long will my transfer stay pending?
+words,train-03865__train-09791,0.89752,0.85-0.90,train-03865,why_verify_identity,How to verify my identity,train-09791,verify_my_identity,How can I verify my identity?
+words,train-05996__train-06644,0.894751,0.85-0.90,train-05996,pending_transfer,How long does it take for a money transfer to show up?,train-06644,transfer_timing,How long does it take for a transfer to show up in my account?
+words,train-03865__train-09774,0.893777,0.85-0.90,train-03865,why_verify_identity,How to verify my identity,train-09774,verify_my_identity,How do I verify my identity?
+words,train-03015__train-08429,0.8916,0.85-0.90,train-03015,getting_virtual_card,Where do I order a virtual card?,train-08429,get_disposable_virtual_card,Where do I order a disposable virtual card?
+words,train-00063__train-02815,0.890047,0.85-0.90,train-00063,card_arrival,My card hasn't arrived.,train-02815,transfer_not_received_by_recipient,My transfer hasn't arrived
+words,train-01854__train-09106,0.888587,0.85-0.90,train-01854,top_up_by_bank_transfer_charge,Does it cost anything to transfer money for a top-up?,train-09106,top_up_by_card_charge,Does it cost anything to top up?
+words,train-03010__train-08083,0.887413,0.85-0.90,train-03010,getting_virtual_card,Is it possible to order a virtual card?,train-08083,order_physical_card,Is it possible to order a card?
+words,train-07918__train-08138,0.887337,0.85-0.90,train-07918,getting_spare_card,How do I go about ordering another card?,train-08138,order_physical_card,How do I go about ordering a card?
+words,train-02772__train-06045,0.886558,0.85-0.90,train-02772,transfer_not_received_by_recipient,How long does it take for the transfer to go through?,train-06045,pending_transfer,How long does it take for pending to go through
+words,train-03030__train-08204,0.886383,0.85-0.90,train-03030,getting_virtual_card,What do I have to do to get my virtual card?,train-08204,virtual_card_not_working,What do I have to do to get the virtual card to work?
+words,train-03027__train-08462,0.886058,0.85-0.90,train-03027,getting_virtual_card,How can I go about ordering a virtual card?,train-08462,get_disposable_virtual_card,How to a go about ordering a disposable virtual card?
+words,train-02641__train-09371,0.883683,0.85-0.90,train-02641,card_payment_fee_charged,Why was I charged an extra fee when using the card?,train-09371,cash_withdrawal_charge,Why was I charged an extra fee when using an ATM?
+words,train-05187__train-07448,0.883447,0.85-0.90,train-05187,pending_card_payment,Why hasn't my payment gone through?,train-07448,failed_transfer,Why hasn't my transfer gone through
+words,train-00826__train-05118,0.881497,0.85-0.90,train-00826,pending_cash_withdrawal,Why is a transaction still pending?,train-05118,pending_card_payment,Why is my card payment still a pending transaction?
+words,train-00077__train-05226,0.881281,0.85-0.90,train-00077,card_arrival,My card hasn't shown up yet.,train-05226,pending_card_payment,Why hasn't my payment shown up yet?
+words,train-03085__train-08450,0.878971,0.85-0.90,train-03085,getting_virtual_card,How do I receive a virtual card?,train-08450,get_disposable_virtual_card,How do I receive a disposable virtual card?
+words,train-01808__train-08105,0.878935,0.85-0.90,train-01808,contactless_not_working,How can i get new card?,train-08105,order_physical_card,Can I get a new card?
+words,train-03781__train-09796,0.878171,0.85-0.90,train-03781,why_verify_identity,Why do you need verification for my identity?,train-09796,verify_my_identity,What do you need for the identity verification
+words,train-00092__train-02766,0.876651,0.85-0.90,train-00092,card_arrival,I'm still waiting for my card.,train-02766,transfer_not_received_by_recipient,I'm still waiting for my transaction.
+words,train-01261__train-08170,0.876276,0.85-0.90,train-01261,card_not_working,Why won't my card work.,train-08170,virtual_card_not_working,Why won't my virtual card work?
+words,train-00024__train-04006,0.874644,0.85-0.90,train-00024,card_arrival,My card isn't here yet.,train-04006,get_physical_card,My pin isn't here yet
+words,train-06673__train-08766,0.873995,0.85-0.90,train-06673,transfer_timing,How long will it take for the money to reach my account?,train-08766,balance_not_updated_after_bank_transfer,How long does it take for money to reach my account?
+words,train-05544__train-05862,0.873031,0.85-0.90,train-05544,declined_transfer,My transfer was rejected,train-05862,declined_card_payment,My card was rejected
+words,train-00818__train-06100,0.872014,0.85-0.90,train-00818,pending_cash_withdrawal,How long will it take for my cash withdrawal to stop pending,train-06100,pending_transfer,how long will it take for my transfer to stop pending
+words,train-03022__train-08439,0.871424,0.85-0.90,train-03022,getting_virtual_card,Where do I get a virtual card?,train-08439,get_disposable_virtual_card,Where do I get a disposable virtual card?
+words,train-06661__train-08681,0.871236,0.85-0.90,train-06661,transfer_timing,Why hasn't the transfer shown up in my account yet?,train-08681,balance_not_updated_after_bank_transfer,Why hasn't my money transfer shown up yet?
+words,train-05964__train-06756,0.870925,0.85-0.90,train-05964,declined_card_payment,The card payment I made didn't work.,train-06756,reverted_card_payment?,The card payment didn't work
+words,train-08138__train-09605,0.870205,0.85-0.90,train-08138,order_physical_card,How do I go about ordering a card?,train-09605,card_about_to_expire,How do I go about ordering a new bank card?
+words,train-02953__train-07624,0.869826,0.85-0.90,train-02953,supported_cards_and_currencies,What cards and currencies can I use to top up my account?,train-07624,transfer_into_account,What currencies can I use to top up my account?
+words,train-04348__train-07835,0.869099,0.85-0.90,train-04348,disposable_card_limits,How many disposable cards am I allowed to have?,train-07835,getting_spare_card,How many cards am I allowed?
+words,train-03172__train-06773,0.868678,0.85-0.90,train-03172,top_up_reverted,Seems like my top-up has been cancelled,train-06773,reverted_card_payment?,Seems like my card payment has been cancelled
+words,train-05240__train-06133,0.868267,0.85-0.90,train-05240,pending_card_payment,"It says that my payment is pending, what does that mean?",train-06133,pending_transfer,My transfer says pending. What does that mean?
+words,train-05251__train-06080,0.868192,0.85-0.90,train-05251,pending_card_payment,How long will my payment be pending?,train-06080,pending_transfer,How long will my transfer be pending?
+words,train-03070__train-08434,0.867687,0.85-0.90,train-03070,getting_virtual_card,Are there virtual cards,train-08434,get_disposable_virtual_card,Are there virtual disposable cards?
+words,train-01984__train-08599,0.865771,0.85-0.90,train-01984,pending_top_up,Is my top up not working?,train-08599,top_up_failed,My top-up is not working. Why is that?
+words,train-01940__train-08580,0.865683,0.85-0.90,train-01940,pending_top_up,My top up did not go through yet.,train-08580,top_up_failed,The top-up did not go through.
+words,train-01862__train-09069,0.865524,0.85-0.90,train-01862,top_up_by_bank_transfer_charge,For topping-up is there a charge?,train-09069,top_up_by_card_charge,Is there a charge for topping up by card?
+words,train-00108__train-03084,0.862042,0.85-0.90,train-00108,card_arrival,I haven't received my card.,train-03084,getting_virtual_card,I haven't received my virtual card.
+words,train-00929__train-02951,0.861792,0.85-0.90,train-00929,fiat_currency_support,What currencies do you support?,train-02951,supported_cards_and_currencies,What currencies and cards do you support?
+words,train-02159__train-05429,0.861776,0.85-0.90,train-02159,cancel_transfer,I would like to cancel my previous transaction,train-05429,request_refund,I would like to cancel my previous purchase.
+words,train-02535__train-07320,0.860239,0.85-0.90,train-02535,card_payment_fee_charged,Why did I get charged a fee for my card payment?,train-07320,transfer_fee_charged,Why did I get charged a fee for my transfer?
+words,train-01528__train-05257,0.860152,0.85-0.90,train-01528,lost_or_stolen_card,My card was stolen. What do I need to do?,train-05257,lost_or_stolen_phone,My phone was stolen! What do I need to do?
+words,train-00554__train-08291,0.859992,0.85-0.90,train-00554,card_payment_wrong_exchange_rate,My rate of exchange was wrong.,train-08291,wrong_exchange_rate_for_cash_withdrawal,The exchange rate was wrong?
+words,train-03060__train-08412,0.859876,0.85-0.90,train-03060,getting_virtual_card,How do I go about getting a virtual card?,train-08412,get_disposable_virtual_card,How can I go about getting a disposable virtual card?
+words,train-05580__train-05874,0.858716,0.85-0.90,train-05580,declined_transfer,Can you tell me why my transfer declined?,train-05874,declined_card_payment,can you tell me why my card was declined?
+words,train-05219__train-06069,0.858114,0.85-0.90,train-05219,pending_card_payment,I have a payment that is still pending,train-06069,pending_transfer,I have a transfer that is still pending.
+words,train-01261__train-05966,0.856639,0.85-0.90,train-01261,card_not_working,Why won't my card work.,train-05966,declined_card_payment,My card payment won't work.
+words,train-01051__train-06694,0.856558,0.85-0.90,train-01051,card_delivery_estimate,When can I expect my card to arrive?,train-06694,transfer_timing,When can I expect the transfer to arrive in my account?
+words,train-06075__train-08667,0.856067,0.85-0.90,train-06075,pending_transfer,How long does it take for pending transfer transactions to post?,train-08667,balance_not_updated_after_bank_transfer,How long does it take for a transfer to post
+words,train-07700__train-09183,0.855852,0.85-0.90,train-07700,verify_top_up,How do i verify my card?,train-09183,activate_my_card,How do I verify my new card?
+words,train-01837__train-09081,0.855715,0.85-0.90,train-01837,top_up_by_bank_transfer_charge,Will I be charged for topping up by transfer?,train-09081,top_up_by_card_charge,Will I be charged for topping up?
+words,train-03196__train-07468,0.854544,0.85-0.90,train-03196,top_up_reverted,Why won't my top up go through?,train-07468,failed_transfer,Why won't my transfer go through?
+words,train-01872__train-09490,0.852704,0.85-0.90,train-01872,top_up_by_bank_transfer_charge,Is there a charge for getting my money?,train-09490,cash_withdrawal_charge,Is there a charge for getting cash?
+words,train-06000__train-06607,0.851761,0.85-0.90,train-06000,pending_transfer,When will the transaction post to my account?,train-06607,transfer_timing,When will my transfer post to my account?
+words,train-01321__train-01807,0.851292,0.85-0.90,train-01321,card_not_working,The card is non-functional.,train-01807,contactless_not_working,My contactless is non-functional.
+words,train-02049__train-05750,0.850202,0.85-0.90,train-02049,pending_top_up,What is taking so long with my top up?,train-05750,Refund_not_showing_up,What is taking so long with my refund?
+words,train-00940__train-01466,0.849287,0.80-0.85,train-00940,fiat_currency_support,What currencies can I exchange?,train-01466,exchange_via_app,how can i exchange currencies
+words,train-05679__train-08700,0.848581,0.80-0.85,train-05679,Refund_not_showing_up,When will my refund come through,train-08700,balance_not_updated_after_bank_transfer,When will my transfer come through?
+words,train-01261__train-08476,0.848303,0.80-0.85,train-01261,card_not_working,Why won't my card work.,train-08476,top_up_failed,Why won't my top up work
+words,train-01042__train-05791,0.847262,0.80-0.85,train-01042,card_delivery_estimate,When can I expect my card?,train-05791,Refund_not_showing_up,When can I expect my refund?
+words,train-03432__train-06607,0.846507,0.80-0.85,train-03432,balance_not_updated_after_cheque_or_cash_deposit,When will my deposit post to my account?,train-06607,transfer_timing,When will my transfer post to my account?
+words,train-01837__train-09162,0.846222,0.80-0.85,train-01837,top_up_by_bank_transfer_charge,Will I be charged for topping up by transfer?,train-09162,top_up_by_card_charge,can I be charged for topping up by card
+words,train-00415__train-08291,0.846148,0.80-0.85,train-00415,card_payment_wrong_exchange_rate,the exchange rate on my payment was wrong,train-08291,wrong_exchange_rate_for_cash_withdrawal,The exchange rate was wrong?
+words,train-05831__train-06607,0.846011,0.80-0.85,train-05831,Refund_not_showing_up,When will a refund post to my account?,train-06607,transfer_timing,When will my transfer post to my account?
+words,train-00124__train-02788,0.845961,0.80-0.85,train-00124,card_arrival,Why hasn't my card arrived yet?,train-02788,transfer_not_received_by_recipient,Why hasn't the money transfer arrived yet?
+words,train-03085__train-08135,0.84425,0.80-0.85,train-03085,getting_virtual_card,How do I receive a virtual card?,train-08135,order_physical_card,How do I receive a card?
+words,train-02194__train-06171,0.84411,0.80-0.85,train-02194,cancel_transfer,I would like to cancel a transfer,train-06171,terminate_account,I would like to cancel my account.
+words,train-05996__train-08733,0.842285,0.80-0.85,train-05996,pending_transfer,How long does it take for a money transfer to show up?,train-08733,balance_not_updated_after_bank_transfer,How long does it take for money to transfer?
+words,train-01862__train-09105,0.841738,0.80-0.85,train-01862,top_up_by_bank_transfer_charge,For topping-up is there a charge?,train-09105,top_up_by_card_charge,What is the charge for topping up a card?
+words,train-06599__train-08733,0.839268,0.80-0.85,train-06599,transfer_timing,How long does it take to get my money,train-08733,balance_not_updated_after_bank_transfer,How long does it take for money to transfer?
+words,train-04405__train-08378,0.839236,0.80-0.85,train-04405,disposable_card_limits,Why can't I use a disposable card?,train-08378,get_disposable_virtual_card,Why use a disposable card?
+words,train-05087__train-07534,0.838465,0.80-0.85,train-05087,declined_cash_withdrawal,Why wouldn't my withdrawal go through?,train-07534,failed_transfer,Why wouldn't a transfer go through?
+words,train-05909__train-08605,0.838414,0.80-0.85,train-05909,declined_card_payment,Why did my payment fail?,train-08605,top_up_failed,Why did my top-up fail?
+words,train-01994__train-06080,0.837905,0.80-0.85,train-01994,pending_top_up,How long will my top-up be pending?,train-06080,pending_transfer,How long will my transfer be pending?
+words,train-01313__train-09694,0.837494,0.80-0.85,train-01313,card_not_working,How do I get my card to work?,train-09694,apple_pay_or_google_pay,how do I get top up to work for my card
+words,train-03160__train-06726,0.83696,0.80-0.85,train-03160,top_up_reverted,I think my top up has been reverted,train-06726,reverted_card_payment?,I think my card payment has been reverted
+words,train-00057__train-04062,0.836881,0.80-0.85,train-00057,card_arrival,How long does it take for me to get my new card?,train-04062,get_physical_card,How long does it take for me to get my pin
+words,train-04310__train-07625,0.83688,0.80-0.85,train-04310,topping_up_by_card,How do I top up using my card?,train-07625,transfer_into_account,How do I top up my account using transfer?
+words,train-01263__train-05935,0.836831,0.80-0.85,train-01263,card_not_working,My card is not working.,train-05935,declined_card_payment,My payment for my card is not working
+words,train-02034__train-05232,0.834792,0.80-0.85,train-02034,pending_top_up,Is there a reason that my top-up is still pending?,train-05232,pending_card_payment,Is there a reason my payment is still pending?
+words,train-00092__train-01992,0.834406,0.80-0.85,train-00092,card_arrival,I'm still waiting for my card.,train-01992,pending_top_up,I'm still waiting for the top-up!
+words,train-03644__train-04793,0.834256,0.80-0.85,train-03644,card_payment_not_recognised,on my statement there is a payment that I don't recognise,train-04793,direct_debit_payment_not_recognised,There is a payment I don't recognise!
+words,train-00706__train-09365,0.834245,0.80-0.85,train-00706,extra_charge_on_statement,Why was my account assessed a fee?,train-09365,cash_withdrawal_charge,Why was my account assessed a fee for an ATM transaction?
+words,train-03265__train-06783,0.831322,0.80-0.85,train-03265,top_up_reverted,It looks like my top-up was cancelled,train-06783,reverted_card_payment?,Looks like my card payment was cancelled.
+words,train-00063__train-03075,0.831107,0.80-0.85,train-00063,card_arrival,My card hasn't arrived.,train-03075,getting_virtual_card,why hasn't my virtual card arrived?
+words,train-01983__train-08472,0.830539,0.80-0.85,train-01983,pending_top_up,My top-up hasn't gone through,train-08472,top_up_failed,"My top-up hasn't gone through, what happened?"
+words,train-01802__train-08063,0.829899,0.80-0.85,train-01802,contactless_not_working,how to get new card?,train-08063,order_physical_card,how do i get a new card
+words,train-03012__train-08149,0.829773,0.80-0.85,train-03012,getting_virtual_card,I don't have a virtual card - how do I get one?,train-08149,order_physical_card,I still don't have a card. How do I get one?
+words,train-03488__train-04678,0.828536,0.80-0.85,train-03488,card_payment_not_recognised,there is a charge i dont recognize,train-04678,direct_debit_payment_not_recognised,there is a debit i dont recognize
+words,train-03878__train-09835,0.828281,0.80-0.85,train-03878,why_verify_identity,What is the identity check for?,train-09835,verify_my_identity,What do I need for the identity check?
+words,train-03619__train-04793,0.827946,0.80-0.85,train-03619,card_payment_not_recognised,There is a strange card payment I don't recognise.,train-04793,direct_debit_payment_not_recognised,There is a payment I don't recognise!
+words,train-00325__train-08951,0.826895,0.80-0.85,train-00325,exchange_rate,What is the current exchange rate?,train-08951,exchange_charge,What is the current exchange fee?
+words,train-02006__train-05145,0.826534,0.80-0.85,train-02006,pending_top_up,When will my top-up go through?,train-05145,pending_card_payment,When will my payment go through?
+words,train-03194__train-06795,0.826447,0.80-0.85,train-03194,top_up_reverted,What happened to my top-up? I think it was cancelled.,train-06795,reverted_card_payment?,I think my card payment was cancelled. What happened?
+words,train-05377__train-08051,0.825915,0.80-0.85,train-05377,request_refund,Can I request a refund,train-08051,order_physical_card,Can I request a card?
+words,train-07317__train-09405,0.825257,0.80-0.85,train-07317,transfer_fee_charged,I should not have been charged a fee for my transfer.,train-09405,cash_withdrawal_charge,I should not have been charged a fee for cash withdrawal.
+words,train-07852__train-08083,0.825015,0.80-0.85,train-07852,getting_spare_card,Is it possible to order another card?,train-08083,order_physical_card,Is it possible to order a card?
+words,train-03616__train-04730,0.824811,0.80-0.85,train-03616,card_payment_not_recognised,how do i dispute a payment I didnt make,train-04730,direct_debit_payment_not_recognised,I would like to dispute a payment I didnt make
+words,train-02009__train-05196,0.824704,0.80-0.85,train-02009,pending_top_up,Why is the top-up I made still pending.,train-05196,pending_card_payment,Why is the payment I made still pending?
+words,train-03014__train-05137,0.82469,0.80-0.85,train-03014,getting_virtual_card,Why haven't I gotten a virtual card yet?,train-05137,pending_card_payment,Why haven't I gotten my payment yet?
+words,train-03265__train-08598,0.823918,0.80-0.85,train-03265,top_up_reverted,It looks like my top-up was cancelled,train-08598,top_up_failed,Looks like my top-up has been cancelled
+words,train-01480__train-09617,0.822247,0.80-0.85,train-01480,lost_or_stolen_card,How do I replace a stolen card?,train-09617,card_about_to_expire,How do I replace my card?
+words,train-04335__train-08013,0.821708,0.80-0.85,train-04335,topping_up_by_card,How do I use my card to top up?,train-08013,top_up_by_cash_or_cheque,How do I use cash to top up my account?
+words,train-03791__train-07704,0.820889,0.80-0.85,train-03791,why_verify_identity,Why does my identity need to be verified?,train-07704,verify_top_up,Why does top-up need to be verified?
+words,train-00076__train-01033,0.820665,0.80-0.85,train-00076,card_arrival,How long will it take for me to get my card?,train-01033,card_delivery_estimate,How long will this take to get to me?
+words,train-03107__train-09884,0.820339,0.80-0.85,train-03107,card_acceptance,Will this card work all over the world?,train-09884,country_support,Can I use this all over the world?
+words,train-05021__train-05611,0.820002,0.80-0.85,train-05021,declined_cash_withdrawal,I tried to get cash but it was declined!,train-05611,declined_transfer,I tried to transfer but it was declined
+words,train-05092__train-05621,0.819276,0.80-0.85,train-05092,declined_cash_withdrawal,how come i was declined,train-05621,declined_transfer,how come my transfer declined
+words,train-00104__train-02855,0.818947,0.80-0.85,train-00104,card_arrival,When will my new card arrive?,train-02855,transfer_not_received_by_recipient,when will my transfer arrive
+words,train-04066__train-08096,0.818793,0.80-0.85,train-04066,get_physical_card,How do I get my card PIN?,train-08096,order_physical_card,How do I get my card?
+words,train-07273__train-09453,0.818738,0.80-0.85,train-07273,transfer_fee_charged,Why did I get charged for a transfer?,train-09453,cash_withdrawal_charge,Why did I get charged for a withdrawal?
+words,train-01833__train-09156,0.818735,0.80-0.85,train-01833,top_up_by_bank_transfer_charge,Is there a charge for using transfers for top ups?,train-09156,top_up_by_card_charge,Is there a charge for top-ups?
+words,train-05177__train-06037,0.817862,0.80-0.85,train-05177,pending_card_payment,pending transaction?,train-06037,pending_transfer,I have a pending transaction
+words,train-03486__train-04751,0.817729,0.80-0.85,train-03486,card_payment_not_recognised,Help! In the app there is a payment that I don't remember.,train-04751,direct_debit_payment_not_recognised,Help! In the app there is a direct debit that I don't remember.
+words,train-01068__train-06683,0.817575,0.80-0.85,train-01068,card_delivery_estimate,When will I receive the card?,train-06683,transfer_timing,When will my account receive the money?
+words,train-04404__train-08390,0.816463,0.80-0.85,train-04404,disposable_card_limits,Is there a limit to a disposable virtual card?,train-08390,get_disposable_virtual_card,Is there a disposable virtual card?
+words,train-06879__train-07088,0.814296,0.80-0.85,train-06879,reverted_card_payment?,My payment was stopped,train-07088,beneficiary_not_allowed,Why was my transfer stopped ?
+words,train-00001__train-08677,0.814266,0.80-0.85,train-00001,card_arrival,I am still waiting on my card?,train-08677,balance_not_updated_after_bank_transfer,I am still waiting on my bank transfer
+words,train-00572__train-07285,0.814254,0.80-0.85,train-00572,extra_charge_on_statement,Why is there an extra fee on my statement?,train-07285,transfer_fee_charged,Why is there an extra fee on a transfer?
+words,train-05900__train-07453,0.814182,0.80-0.85,train-05900,declined_card_payment,Why did my card payment not work?,train-07453,failed_transfer,Why did my transfer not work?
+words,train-01703__train-04874,0.813965,0.80-0.85,train-01703,pin_blocked,What do I do if I forgot my PIN?,train-04874,passcode_forgotten,What do I do if I forgot my passcode?
+words,train-02772__train-06693,0.812986,0.80-0.85,train-02772,transfer_not_received_by_recipient,How long does it take for the transfer to go through?,train-06693,transfer_timing,how long does it take for a transfer from Europe to go through?
+words,train-04943__train-05889,0.812767,0.80-0.85,train-04943,declined_cash_withdrawal,Could you tell me why my cash withdrawal was declined?,train-05889,declined_card_payment,My payment card was declined - could you tell me why?
+words,train-03865__train-09837,0.81164,0.80-0.85,train-03865,why_verify_identity,How to verify my identity,train-09837,verify_my_identity,Explain how to verify my identity?
+words,train-07794__train-09801,0.810561,0.80-0.85,train-07794,verify_top_up,What is the verification process for my card?,train-09801,verify_my_identity,What is the identity verification process?
+words,train-00532__train-08231,0.810189,0.80-0.85,train-00532,card_payment_wrong_exchange_rate,I think the exchange rate on my card payment is incorrect.,train-08231,wrong_exchange_rate_for_cash_withdrawal,I think the exchange rate was incorrect.
+words,train-04267__train-07947,0.809983,0.80-0.85,train-04267,topping_up_by_card,I want to top up by card,train-07947,top_up_by_cash_or_cheque,I want to top up by cheque
+words,train-03063__train-08409,0.809649,0.80-0.85,train-03063,getting_virtual_card,Where can virtual cards be ordered?,train-08409,get_disposable_virtual_card,disposable virtual card can be ordered where?
+words,train-07535__train-08514,0.809073,0.80-0.85,train-07535,failed_transfer,Can you please tell me why my transfer failed?,train-08514,top_up_failed,Can you tell me why my top-up failed?
+words,train-01905__train-09085,0.809016,0.80-0.85,train-01905,top_up_by_bank_transfer_charge,Does it cost me to add cash?,train-09085,top_up_by_card_charge,Does it cost to add money to my card?
+words,train-00920__train-02888,0.808701,0.80-0.85,train-00920,fiat_currency_support,what currencies do you accept?,train-02888,supported_cards_and_currencies,What currencies do you accept to add money?
+words,train-04867__train-05271,0.808324,0.80-0.85,train-04867,passcode_forgotten,What do I do if I can't access my passcode?,train-05271,lost_or_stolen_phone,What do I do if I can't access the app?
+words,train-04283__train-07584,0.808204,0.80-0.85,train-04283,topping_up_by_card,How do I top up on my card?,train-07584,transfer_into_account,How do I top up?
+words,train-07042__train-07510,0.808042,0.80-0.85,train-07042,beneficiary_not_allowed,i tried to do a transfer to an account but it didn't work,train-07510,failed_transfer,"I tried to make a transfer, but it didn't work."
+words,train-01455__train-08965,0.807247,0.80-0.85,train-01455,exchange_via_app,how to exchange currencies,train-08965,exchange_charge,How much to exchange currencies?
+words,train-03784__train-09307,0.807045,0.80-0.85,train-03784,why_verify_identity,Why is my identification required?,train-09307,activate_my_card,What identification is required to activate my card?
+words,train-05569__train-07481,0.807024,0.80-0.85,train-05569,declined_transfer,My transfer was not approved,train-07481,failed_transfer,Why was my transaction not approved?
+words,train-07017__train-07509,0.806768,0.80-0.85,train-07017,beneficiary_not_allowed,My transfer to an account failed.,train-07509,failed_transfer,My transfer failed
+words,train-02855__train-03036,0.806513,0.80-0.85,train-02855,transfer_not_received_by_recipient,when will my transfer arrive,train-03036,getting_virtual_card,When will my virtual card arrive?
+words,train-05962__train-06865,0.805338,0.80-0.85,train-05962,declined_card_payment,Why wasn't my card payment accepted?,train-06865,reverted_card_payment?,Why wasn't my payment accepted by the app
+words,train-00049__train-01026,0.804692,0.80-0.85,train-00049,card_arrival,Can I track when my card will be delivered?,train-01026,card_delivery_estimate,When will my card be delivered?
+words,train-05413__train-06171,0.804554,0.80-0.85,train-05413,request_refund,I would like to cancel my order.,train-06171,terminate_account,I would like to cancel my account.
+words,train-03365__train-08667,0.804429,0.80-0.85,train-03365,balance_not_updated_after_cheque_or_cash_deposit,How long does it take for a cheque to post to your account?,train-08667,balance_not_updated_after_bank_transfer,How long does it take for a transfer to post
+words,train-03562__train-04716,0.803787,0.80-0.85,train-03562,card_payment_not_recognised,The app is showing a payment I never made.,train-04716,direct_debit_payment_not_recognised,The app is showing a direct debit payment that I never made
+words,train-04262__train-09121,0.802539,0.80-0.85,train-04262,topping_up_by_card,How do I add money to my card?,train-09121,top_up_by_card_charge,how should i add money to my card
+words,train-00226__train-09222,0.801869,0.80-0.85,train-00226,card_linking,Can I activate a card in the app?,train-09222,activate_my_card,Can I activate my card with the app?
+words,train-03205__train-05781,0.801721,0.80-0.85,train-03205,top_up_reverted,What is the status of my top up?,train-05781,Refund_not_showing_up,what is the status of my refund
+words,train-03551__train-08897,0.801521,0.80-0.85,train-03551,card_payment_not_recognised,There is a payment that is not mine in the App.,train-08897,cash_withdrawal_not_recognised,I noticed that there is a withdrawal in the app that is not mine.
+words,train-01341__train-08550,0.801373,0.80-0.85,train-01341,card_not_working,I am having problems with my physical card.,train-08550,top_up_failed,I am having problems with a top-up.
+words,train-00820__train-01949,0.801334,0.80-0.85,train-00820,pending_cash_withdrawal,What is the reason my cash withdrawal is still pending?,train-01949,pending_top_up,What is the reason my top-up is still pending?
+words,train-03296__train-06801,0.800448,0.80-0.85,train-03296,top_up_reverted,Why has my top up been returned?,train-06801,reverted_card_payment?,My payment has been returned.
+words_and_pairs,train-02803__train-08737,0.926734,0.90+,train-02803,transfer_not_received_by_recipient,I transferred some money but it hasn't arrived.,train-08737,balance_not_updated_after_bank_transfer,I transferred some money but it hasn't arrived yet
+words_and_pairs,train-05878__train-06756,0.895719,0.85-0.90,train-05878,declined_card_payment,My card payment didn't work,train-06756,reverted_card_payment?,The card payment didn't work
+words_and_pairs,train-05624__train-05903,0.893879,0.85-0.90,train-05624,declined_transfer,Why did my payment get declined?,train-05903,declined_card_payment,Why did my card payment get declined?
+words_and_pairs,train-02535__train-07320,0.885333,0.85-0.90,train-02535,card_payment_fee_charged,Why did I get charged a fee for my card payment?,train-07320,transfer_fee_charged,Why did I get charged a fee for my transfer?
+words_and_pairs,train-02049__train-05750,0.878556,0.85-0.90,train-02049,pending_top_up,What is taking so long with my top up?,train-05750,Refund_not_showing_up,What is taking so long with my refund?
+words_and_pairs,train-01042__train-05791,0.87635,0.85-0.90,train-01042,card_delivery_estimate,When can I expect my card?,train-05791,Refund_not_showing_up,When can I expect my refund?
+words_and_pairs,train-00110__train-01026,0.874873,0.85-0.90,train-00110,card_arrival,When will my new card be delivered?,train-01026,card_delivery_estimate,When will my card be delivered?
+words_and_pairs,train-00092__train-02766,0.86795,0.85-0.90,train-00092,card_arrival,I'm still waiting for my card.,train-02766,transfer_not_received_by_recipient,I'm still waiting for my transaction.
+words_and_pairs,train-00057__train-04062,0.865309,0.85-0.90,train-00057,card_arrival,How long does it take for me to get my new card?,train-04062,get_physical_card,How long does it take for me to get my pin
+words_and_pairs,train-00108__train-04010,0.864823,0.85-0.90,train-00108,card_arrival,I haven't received my card.,train-04010,get_physical_card,I haven't received my pin
+words_and_pairs,train-01101__train-02790,0.852646,0.85-0.90,train-01101,card_delivery_estimate,How long does it take for a card to arrive?,train-02790,transfer_not_received_by_recipient,how long does it take for a transfer to arrive
+words_and_pairs,train-01703__train-04874,0.851795,0.85-0.90,train-01703,pin_blocked,What do I do if I forgot my PIN?,train-04874,passcode_forgotten,What do I do if I forgot my passcode?
+words_and_pairs,train-05093__train-06124,0.851512,0.85-0.90,train-05093,pending_card_payment,What does it mean when a payment is pending?,train-06124,pending_transfer,"What does it mean when a transfer is ""pending""?"
+words_and_pairs,train-07273__train-09453,0.848633,0.80-0.85,train-07273,transfer_fee_charged,Why did I get charged for a transfer?,train-09453,cash_withdrawal_charge,Why did I get charged for a withdrawal?
+words_and_pairs,train-03676__train-06952,0.844625,0.80-0.85,train-03676,edit_personal_details,How do I go about changing my address?,train-06952,change_pin,How do I go about changing my PIN?
+words_and_pairs,train-01261__train-08170,0.844354,0.80-0.85,train-01261,card_not_working,Why won't my card work.,train-08170,virtual_card_not_working,Why won't my virtual card work?
+words_and_pairs,train-03032__train-08458,0.839689,0.80-0.85,train-03032,getting_virtual_card,How can I obtain a virtual card?,train-08458,get_disposable_virtual_card,How can I obtain a disposable virtual card?
+words_and_pairs,train-05377__train-08051,0.836302,0.80-0.85,train-05377,request_refund,Can I request a refund,train-08051,order_physical_card,Can I request a card?
+words_and_pairs,train-07317__train-09405,0.833667,0.80-0.85,train-07317,transfer_fee_charged,I should not have been charged a fee for my transfer.,train-09405,cash_withdrawal_charge,I should not have been charged a fee for cash withdrawal.
+words_and_pairs,train-05461__train-06171,0.831479,0.80-0.85,train-05461,request_refund,I would like to cancel my purchase.,train-06171,terminate_account,I would like to cancel my account.
+words_and_pairs,train-03215__train-08547,0.828997,0.80-0.85,train-03215,top_up_reverted,My top up was rejected. Why?,train-08547,top_up_failed,My top-up was rejected
+words_and_pairs,train-02194__train-05463,0.828653,0.80-0.85,train-02194,cancel_transfer,I would like to cancel a transfer,train-05463,request_refund,I would like to cancel a purchase.
+words_and_pairs,train-01837__train-09081,0.828401,0.80-0.85,train-01837,top_up_by_bank_transfer_charge,Will I be charged for topping up by transfer?,train-09081,top_up_by_card_charge,Will I be charged for topping up?
+words_and_pairs,train-03205__train-05781,0.82829,0.80-0.85,train-03205,top_up_reverted,What is the status of my top up?,train-05781,Refund_not_showing_up,what is the status of my refund
+words_and_pairs,train-07700__train-09774,0.828088,0.80-0.85,train-07700,verify_top_up,How do i verify my card?,train-09774,verify_my_identity,How do I verify my identity?
+words_and_pairs,train-03010__train-08083,0.827155,0.80-0.85,train-03010,getting_virtual_card,Is it possible to order a virtual card?,train-08083,order_physical_card,Is it possible to order a card?
+words_and_pairs,train-00325__train-08951,0.82542,0.80-0.85,train-00325,exchange_rate,What is the current exchange rate?,train-08951,exchange_charge,What is the current exchange fee?
+words_and_pairs,train-06712__train-08766,0.825081,0.80-0.85,train-06712,transfer_timing,How long does it take for a transfer to reach my account?,train-08766,balance_not_updated_after_bank_transfer,How long does it take for money to reach my account?
+words_and_pairs,train-03521__train-04646,0.821129,0.80-0.85,train-03521,card_payment_not_recognised,A payment I didn't do shows in my app,train-04646,direct_debit_payment_not_recognised,A direct debit payment I didn't do shows in my app
+words_and_pairs,train-09278__train-09778,0.817221,0.80-0.85,train-09278,activate_my_card,What am I going to need in order to activate my card?,train-09778,verify_my_identity,What am I going to need in order to verify my identity?
+words_and_pairs,train-03060__train-05471,0.81657,0.80-0.85,train-03060,getting_virtual_card,How do I go about getting a virtual card?,train-05471,request_refund,How do I go about getting a refund?
+words_and_pairs,train-02641__train-09371,0.815697,0.80-0.85,train-02641,card_payment_fee_charged,Why was I charged an extra fee when using the card?,train-09371,cash_withdrawal_charge,Why was I charged an extra fee when using an ATM?
+words_and_pairs,train-02640__train-09506,0.814665,0.80-0.85,train-02640,card_payment_fee_charged,Why was I charged a fee for my card payment?,train-09506,cash_withdrawal_charge,Why was I charged a fee for my withdrawal?
+words_and_pairs,train-00001__train-08677,0.813787,0.80-0.85,train-00001,card_arrival,I am still waiting on my card?,train-08677,balance_not_updated_after_bank_transfer,I am still waiting on my bank transfer
+words_and_pairs,train-01983__train-08472,0.812092,0.80-0.85,train-01983,pending_top_up,My top-up hasn't gone through,train-08472,top_up_failed,"My top-up hasn't gone through, what happened?"
+words_and_pairs,train-04066__train-08096,0.812008,0.80-0.85,train-04066,get_physical_card,How do I get my card PIN?,train-08096,order_physical_card,How do I get my card?
+words_and_pairs,train-00887__train-02907,0.811794,0.80-0.85,train-00887,fiat_currency_support,What currencies can I have?,train-02907,supported_cards_and_currencies,What currencies can I use?
+words_and_pairs,train-05413__train-06171,0.81135,0.80-0.85,train-05413,request_refund,I would like to cancel my order.,train-06171,terminate_account,I would like to cancel my account.
+words_and_pairs,train-00818__train-06100,0.808875,0.80-0.85,train-00818,pending_cash_withdrawal,How long will it take for my cash withdrawal to stop pending,train-06100,pending_transfer,how long will it take for my transfer to stop pending
+words_and_pairs,train-07700__train-09183,0.807797,0.80-0.85,train-07700,verify_top_up,How do i verify my card?,train-09183,activate_my_card,How do I verify my new card?
+words_and_pairs,train-00062__train-05767,0.804866,0.80-0.85,train-00062,card_arrival,I am still waiting for my card.,train-05767,Refund_not_showing_up,I am still waiting for a refund
+words_and_pairs,train-02947__train-04181,0.804575,0.80-0.85,train-02947,supported_cards_and_currencies,What type of card can I use to top up?,train-04181,visa_or_mastercard,What type of card can I get?
+words_and_pairs,train-00706__train-09365,0.804082,0.80-0.85,train-00706,extra_charge_on_statement,Why was my account assessed a fee?,train-09365,cash_withdrawal_charge,Why was my account assessed a fee for an ATM transaction?
+words_and_pairs,train-00812__train-06124,0.803876,0.80-0.85,train-00812,pending_cash_withdrawal,What does it mean when a cash withdrawal is pending?,train-06124,pending_transfer,"What does it mean when a transfer is ""pending""?"
+words_and_pairs,train-03865__train-09837,0.803192,0.80-0.85,train-03865,why_verify_identity,How to verify my identity,train-09837,verify_my_identity,Explain how to verify my identity?
+words_and_pairs,train-03486__train-04751,0.80161,0.80-0.85,train-03486,card_payment_not_recognised,Help! In the app there is a payment that I don't remember.,train-04751,direct_debit_payment_not_recognised,Help! In the app there is a direct debit that I don't remember.
+words_and_pairs,train-01940__train-08580,0.801144,0.80-0.85,train-01940,pending_top_up,My top up did not go through yet.,train-08580,top_up_failed,The top-up did not go through.
+words_and_pairs,train-01268__train-07097,0.800483,0.80-0.85,train-01268,card_not_working,Why can't I use my card?,train-07097,beneficiary_not_allowed,Why can't I use my beneficiary?
