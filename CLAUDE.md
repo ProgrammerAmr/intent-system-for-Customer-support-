@@ -61,6 +61,7 @@ Work on one session only. If the task conflicts with the contract, explain the c
 1. Run all tests and paste the summary line.
 2. Update `docs/STATUS.md`: your session's row, the "Next session" lines, the decision log, and the "Project summary" section. Edit the summary in place so it stays short: rewrite "Where we are", add one line to "Per session", and remove any note that is no longer true.
 3. Report: what changed, files to review in order, commands to run, known limits.
+4. Add a "Problems found" line to your report. List any problem, conflict with the contract, or risk you noticed, even if it is small or you already handled it. Write "none" if there is nothing. Also add a one-line note in the "Things a new session must know" part of the `docs/STATUS.md` summary for any problem that a later session must know about.
 
 Do not end any reply with questions for the owner. Ask a question only when the work is blocked or a decision is needed before you can continue, and then ask it at the start of the reply, not at the end.
 
