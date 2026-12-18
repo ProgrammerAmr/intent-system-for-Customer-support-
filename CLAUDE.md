@@ -102,6 +102,14 @@ Check the raw files and run the tests:
 <python> -m pytest
 ```
 
+Audit the raw files and rebuild the prepared data in `data/prepared/`. Commit the
+rebuilt files whenever the code that makes them changes:
+
+```text
+<python> -m banking_data.audit
+<python> -m banking_data.prepare
+```
+
 After an approved dependency change, rebuild the pins and save the output to
 `requirements.txt` as UTF-8:
 

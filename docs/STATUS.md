@@ -2,27 +2,32 @@
 
 Read this first in every session. It shows what is finished, what comes next, and which files to read.
 
-**Next session:** S2. Audit and preparation
-**State:** waiting for its plan. S1 added the package folders, the raw files and the loader.
+**Next session:** S3. Mapping and text rules (S7 may also start)
+**State:** waiting for its plan. S2 added the audit, the prepared training data and the change log.
 
 ## Project summary
 
 **Where we are**
 - The repo has the contract, the working rules and the virtual environment setup notes.
 - S1 added the package folders, the raw Banking77 files and a hash-checked loader, with tests.
-- Raw data: 10,003 train rows and 3,080 test rows, each with 77 intents.
-- No audit, mapping, model or app exists yet.
+- S2 added the audit and the prepared training set: 9,948 messages, 77 intents.
+- No mapping, model or app exists yet.
 
 **Per session**
 - Setup: contract, `CLAUDE.md` working rules, venv notes (`docs/contract/`, `CLAUDE.md`).
 - S1 Setup and raw data: loader `src/banking_data/source.py`, raw files `data/raw/train.csv` and `test.csv`, provenance `data/raw/SOURCE.md`, tests in `tests/`.
+- S2 Audit and preparation: `text.py`, `audit.py`, `prepare.py`, `data/prepared/`, `analysis/notebooks/01_audit.ipynb`, `analysis/report.md`.
 
 **Things a new session must know**
 - Raw columns are only `text` and `category`. Values are read as strings and nothing becomes NaN (`load_raw` in `source.py`).
 - Expected SHA-256 hashes live in `EXPECTED_SHA256` in `source.py`. `data/raw/SOURCE.md` repeats them, and a test fails if they differ.
 - Raw CSV files use CRLF line endings. `.gitattributes` keeps them unchanged.
 - Check the raw files with `<venv>/bin/python -m banking_data.source`. It prints counts only.
-- Python is 3.12. Only `requirements.txt` holds versions (pandas 3.1.2, pytest 9.2.0).
+- Python is 3.12. Only `requirements.txt` holds versions. It was frozen on Linux, so Windows-only helpers such as `colorama` are not pinned.
+- `data/prepared/` is committed. Tests fail if it is stale: rerun `banking_data.audit` and `prepare`.
+- `matching_key` is frozen (pinned by a test). S3 text rules change `text_analysis` only.
+- Leak tests skip cells that are exactly an intent label: a label can share a key with a test message.
+- `text_analysis` turns "don't" into "don t"; S3 decides whether to change that.
 
 ## Sessions
 
@@ -31,7 +36,7 @@ States: `Not started`, `Planning`, `Approved`, `In review`, `Merged`.
 | Session | State | Needs | Read before planning (in `docs/contract/`) |
 | --- | --- | --- | --- |
 | S1. Setup and raw data | Merged | Nothing | 04: work order steps 1-2, files, hashes, tests; 02: packages and repository; 05 |
-| S2. Audit and preparation | Not started | S1 merged | 04: all; 02: versions of the text, test data policy |
+| S2. Audit and preparation | Merged | S1 merged | 04: all; 02: versions of the text, test data policy |
 | S3. Mapping and text rules | Not started | S2 merged | 03: all; 02: methods and definitions, decisions |
 | S4. Exploration | Not started | S3 merged, owner's labels done | 02: questions, methods, test data policy |
 | S5. Tableau tables | Not started | S4 merged | 02: Tableau workbook |
@@ -71,6 +76,11 @@ Add one row for each approved decision that changes or settles the contract.
 | 2026-12-18 | S1 | Raw files downloaded once, no download script | The files are committed and the hash check proves them |
 | 2026-12-18 | S1 | A test enforces the package import boundaries | The rule is checked from the start |
 | 2026-12-18 | S1 | `CLAUDE.md` language changed to English by the owner's request | The owner asked for this change |
+| 2026-12-18 | S2 | The matching key turns every non-letter, non-digit character into a space; £, € and $ become words | Reproduces the contract counts and keeps currencies apart |
+| 2026-12-18 | S2 | Rows removed for matching test have blank text in `removed_rows.csv` | Test messages are never written; overrides the column list in 04 |
+| 2026-12-18 | S2 | `data/prepared/` is committed, with drift tests | Windows needs no Python step, and data changes show in pull requests |
+| 2026-12-18 | S2 | `text_display` turns all whitespace, line breaks included, into one space | One line per message |
+| 2026-12-18 | S2 | `ipykernel==7.4.0` and `nbclient==0.11.0` approved; the notebook is committed with outputs | Run the notebook and show the evidence on GitHub |
 
 ## Updating this file
 

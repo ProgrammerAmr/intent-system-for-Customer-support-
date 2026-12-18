@@ -1,0 +1,62 @@
+message_id,text,intent,step,reason,matched_row
+train-01164,,automatic_top_up,1,matches a test message,test-00333
+train-01723,,pin_blocked,1,matches a test message,test-00555
+train-02064,,pending_top_up,1,matches a test message,test-00678
+train-02298,,top_up_limits,1,matches a test message,test-00728
+train-02316,,top_up_limits,1,matches a test message,test-00752
+train-02317,,top_up_limits,1,matches a test message,test-00755
+train-02322,,top_up_limits,1,matches a test message,test-00743
+train-02331,,top_up_limits,1,matches a test message,test-00748
+train-03104,,card_acceptance,1,matches a test message,test-00977
+train-03117,,card_acceptance,1,matches a test message,test-00978
+train-03714,,edit_personal_details,1,matches a test message,test-01159
+train-04477,,compromised_card,1,matches a test message,test-01433
+train-04577,,atm_support,1,matches a test message,test-01475
+train-06765,,reverted_card_payment?,1,matches a test message,test-02082
+train-06985,,change_pin,1,matches a test message,test-02150
+train-07170,,transfer_fee_charged,1,matches a test message,test-02212
+train-07532,,failed_transfer,1,matches a test message,test-02299
+train-07697,,verify_top_up,1,matches a test message,test-02363
+train-07973,,top_up_by_cash_or_cheque,1,matches a test message,test-02441
+train-08516,,top_up_failed,1,matches a test message,test-02652
+train-08526,,top_up_failed,1,matches a test message,test-02674
+train-08546,,top_up_failed,1,matches a test message,test-02645
+train-08574,,top_up_failed,1,matches a test message,test-02656
+train-09679,,apple_pay_or_google_pay,1,matches a test message,test-02970
+train-09922,,country_support,1,matches a test message,test-03071
+train-02003,Has my top up gone through?,pending_top_up,2,same message with a different label,train-03161
+train-03161,Has my top-up gone through?,top_up_reverted,2,same message with a different label,train-02003
+train-01212,What are the auto top-up policies?,automatic_top_up,3,repeat of an earlier message,train-01172
+train-01291,"
+I can't seem to be able to use my card
+
+
+",card_not_working,3,repeat of an earlier message,train-01247
+train-01725,I put the wrong pin too many times and now it is blocked. Can you help me unblock it?,pin_blocked,3,repeat of an earlier message,train-01711
+train-02011,My top up is still pending,pending_top_up,3,repeat of an earlier message,train-02010
+train-02016,Why hasn't my top-up gone through?,pending_top_up,3,repeat of an earlier message,train-01996
+train-02023,My top up hasn't gone through,pending_top_up,3,repeat of an earlier message,train-01983
+train-02069,When will my top up go through?,pending_top_up,3,repeat of an earlier message,train-02006
+train-02259,Is there a limit to how much I can top up?,top_up_limits,3,repeat of an earlier message,train-02254
+train-02310,Can I top up any amount?,top_up_limits,3,repeat of an earlier message,train-02238
+train-03173,Seems like my top up has been cancelled,top_up_reverted,3,repeat of an earlier message,train-03172
+train-03195,Why did my top-up get reverted?,top_up_reverted,3,repeat of an earlier message,train-03168
+train-03203,"My money is gone :( I had topped up recently and saw it was there and went through, but now it's disappeared, what's going on?",top_up_reverted,3,repeat of an earlier message,train-03166
+train-03272,Why did you revert my top up?,top_up_reverted,3,repeat of an earlier message,train-03229
+train-04596,"
+Where can I withdraw money from?",atm_support,3,repeat of an earlier message,train-04595
+train-04916,How can i reset my passcode ?,passcode_forgotten,3,repeat of an earlier message,train-04904
+train-05026,"My cash withdrawal was declined, why?",declined_cash_withdrawal,3,repeat of an earlier message,train-04991
+train-05671,"Why do you keep declining my transfers? it's always been working really well so far but when I tried to buy something just now the card got declined, I tried couple of times already  but same thing is happening.",declined_transfer,3,repeat of an earlier message,train-05560
+train-05931,Why do you keep declining my payment?I tried several times already with this card and it is just not working.,declined_card_payment,3,repeat of an earlier message,train-05923
+train-06966,"
+Do I need to go to a physical bank to change my PIN?",change_pin,3,repeat of an earlier message,train-06911
+train-07283,"I made a transfer and according to the receiver ""they haven't received the right amount"" Its lesser than it should be.Now I have to transfer more money to make up for the missing amount . Can you please help me about this, what should be done ?",transfer_fee_charged,3,repeat of an earlier message,train-07266
+train-07757,How do I verify the top up?,verify_top_up,3,repeat of an earlier message,train-07717
+train-07775,Do i need to verify my top up?,verify_top_up,3,repeat of an earlier message,train-07712
+train-07804,why do i need to verify the top up?,verify_top_up,3,repeat of an earlier message,train-07748
+train-08468,The disposable cards - what are they for?,get_disposable_virtual_card,3,repeat of an earlier message,train-08431
+train-08506,Why has my top-up failed?,top_up_failed,3,repeat of an earlier message,train-08504
+train-08525,My top up didn't go through,top_up_failed,3,repeat of an earlier message,train-08513
+train-09690,Can I use my apple watch to top up?,apple_pay_or_google_pay,3,repeat of an earlier message,train-09658
+train-09752,Is it possible to top up with Google Pay?,apple_pay_or_google_pay,3,repeat of an earlier message,train-09742

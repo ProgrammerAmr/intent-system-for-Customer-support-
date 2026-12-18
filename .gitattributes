@@ -10,3 +10,6 @@ data/raw/*.csv -text
 *.joblib binary
 *.png binary
 *.pdf binary
+
+# Generated data: keep the exact bytes, the tests compare them.
+data/prepared/* -text

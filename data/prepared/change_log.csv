@@ -1,0 +1,5 @@
+step,problem,decision,rows_before,rows_removed,rows_after
+0,None,Load the raw training data,10003,0,10003
+1,Training rows that match a test message,Remove them from training,10003,25,9978
+2,Repeated messages with conflicting labels,Remove every copy,9978,2,9976
+3,Remaining repeated messages,Keep the first copy,9976,28,9948
