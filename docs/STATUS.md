@@ -2,8 +2,8 @@
 
 Read this first in every session. It shows what is finished, what comes next, and which files to read.
 
-**Next session:** S1. Setup and raw data
-**State:** waiting for its plan. No project code exists yet.
+**Next session:** S2. Audit and preparation
+**State:** waiting for its plan. S1 added the package folders, the raw files and the loader.
 
 ## Sessions
 
@@ -11,7 +11,7 @@ States: `Not started`, `Planning`, `Approved`, `In review`, `Merged`.
 
 | Session | State | Needs | Read before planning (in `docs/contract/`) |
 | --- | --- | --- | --- |
-| S1. Setup and raw data | Not started | Nothing | 04: work order steps 1-2, files, hashes, tests; 02: packages and repository; 05 |
+| S1. Setup and raw data | Merged | Nothing | 04: work order steps 1-2, files, hashes, tests; 02: packages and repository; 05 |
 | S2. Audit and preparation | Not started | S1 merged | 04: all; 02: versions of the text, test data policy |
 | S3. Mapping and text rules | Not started | S2 merged | 03: all; 02: methods and definitions, decisions |
 | S4. Exploration | Not started | S3 merged, owner's labels done | 02: questions, methods, test data policy |
@@ -44,6 +44,14 @@ Add one row for each approved decision that changes or settles the contract.
 | Date | Session | Decision | Reason |
 | --- | --- | --- | --- |
 | 2026-12-17 | Setup | The contract was added to the repository as the reference | Every session starts from the same agreements |
+| 2026-12-18 | S1 | Python 3.12, set by `requires-python` | Both computers run the same version |
+| 2026-12-18 | S1 | `requirements.txt` holds every pinned version; `pyproject.toml` only describes the package | Indirect dependencies are pinned too |
+| 2026-12-18 | S1 | `pandas==3.1.2` and `pytest==9.2.0` approved | Reading the CSV files and running tests |
+| 2026-12-18 | S1 | `src/` is found through an editable install | `python -m` and pytest work the same way |
+| 2026-12-18 | S1 | Expected raw hashes live in `source.py`; a test keeps `SOURCE.md` equal | One source of truth |
+| 2026-12-18 | S1 | Raw files downloaded once, no download script | The files are committed and the hash check proves them |
+| 2026-12-18 | S1 | A test enforces the package import boundaries | The rule is checked from the start |
+| 2026-12-18 | S1 | `CLAUDE.md`: the owner's edited wording is kept, only its Markdown layout was restored | The wording is the owner's choice |
 
 ## Updating this file
 

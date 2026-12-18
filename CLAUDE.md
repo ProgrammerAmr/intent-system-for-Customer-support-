@@ -7,8 +7,8 @@ Two linked deliverables share one prepared dataset, Banking77:
 
 ## Start here
 
-1. Read [docs/STATUS.md](docs/STATUS.md) for the next session and the files it needs.
-2. Read those files in [docs/contract/](docs/contract/README.md).
+1. Read [docs/STATUS.md for the next session and the files it needs.](docs/STATUS.md "docs/STATUS.md")
+2. Read those files in [docs/contract/.](docs/contract/README.md "docs/contract/README.md")
 3. Post a plan and wait. Write no code until the owner replies "approved".
 
 Work on one session only. If the task conflicts with the contract, explain the conflict and stop.
@@ -70,8 +70,35 @@ Labelling samples, approving the category mapping, building the Tableau dashboar
 
 ## Language
 
-Talk to the owner in Egyptian Arabic with English technical terms, explaining why before how. Write code, comments, commits and documents in English.
+Talk to the owner in Egyptian Arabic with English technical terms. Write code, comments, commits and documents in English.
 
 ## Commands
 
-None yet. S1 adds the setup and test commands here.
+Run these from the repository root. `<python>` is the virtual environment's Python:
+`<venv>/bin/python` on Linux, `<venv>\Scripts\python.exe` on Windows.
+
+Create the environment once, only if this computer has none (Python 3.12):
+
+- Linux: `python3.12 -m venv <venv>`
+- Windows: `py -3.12 -m venv <venv>`
+
+Set up, the same on both systems:
+
+```text
+<python> -m pip install -r requirements.txt
+<python> -m pip install -e . --no-deps
+```
+
+Check the raw files and run the tests:
+
+```text
+<python> -m banking_data.source
+<python> -m pytest
+```
+
+After an approved dependency change, rebuild the pins and save the output to
+`requirements.txt` as UTF-8:
+
+```text
+<python> -m pip freeze --exclude-editable
+```
