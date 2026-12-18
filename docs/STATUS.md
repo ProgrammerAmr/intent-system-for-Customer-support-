@@ -5,6 +5,25 @@ Read this first in every session. It shows what is finished, what comes next, an
 **Next session:** S2. Audit and preparation
 **State:** waiting for its plan. S1 added the package folders, the raw files and the loader.
 
+## Project summary
+
+**Where we are**
+- The repo has the contract, the working rules and the virtual environment setup notes.
+- S1 added the package folders, the raw Banking77 files and a hash-checked loader, with tests.
+- Raw data: 10,003 train rows and 3,080 test rows, each with 77 intents.
+- No audit, mapping, model or app exists yet.
+
+**Per session**
+- Setup: contract, `CLAUDE.md` working rules, venv notes (`docs/contract/`, `CLAUDE.md`).
+- S1 Setup and raw data: loader `src/banking_data/source.py`, raw files `data/raw/train.csv` and `test.csv`, provenance `data/raw/SOURCE.md`, tests in `tests/`.
+
+**Things a new session must know**
+- Raw columns are only `text` and `category`. Values are read as strings and nothing becomes NaN (`load_raw` in `source.py`).
+- Expected SHA-256 hashes live in `EXPECTED_SHA256` in `source.py`. `data/raw/SOURCE.md` repeats them, and a test fails if they differ.
+- Raw CSV files use CRLF line endings. `.gitattributes` keeps them unchanged.
+- Check the raw files with `<venv>/bin/python -m banking_data.source`. It prints counts only.
+- Python is 3.12. Only `requirements.txt` holds versions (pandas 3.1.2, pytest 9.2.0).
+
 ## Sessions
 
 States: `Not started`, `Planning`, `Approved`, `In review`, `Merged`.
@@ -55,4 +74,4 @@ Add one row for each approved decision that changes or settles the contract.
 
 ## Updating this file
 
-Each session updates its own row, the "Next session" lines and the decision log in its pull request. Mark a session `Merged` in the pull request itself, because the change only reaches `main` when the owner merges it.
+Each session updates its own row, the "Next session" lines, the decision log and the "Project summary" section in its pull request. Keep the summary under 25 lines: rewrite "Where we are", add one line to "Per session", and remove any note that is no longer true. Mark a session `Merged` in the pull request itself, because the change only reaches `main` when the owner merges it.
