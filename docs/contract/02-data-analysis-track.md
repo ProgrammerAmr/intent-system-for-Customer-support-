@@ -76,7 +76,7 @@ Three kinds are measured separately, because they mean different things. One mes
 
 Question 2 uses the first two kinds together. A first, looser rule also caught "How much can I top up in a day?", which is a limit and not a time reference.
 
-**Before using any number:** label 100 matched and 100 unmatched messages by hand. Accept the rule if at least 90% of matches are correct, and report what it misses.
+**Before using any number:** label 50 matched and 50 unmatched messages by hand. Accept the rule if at least 90% of matches are correct, and report what it misses. This smaller sample was the owner's choice, for time reasons.
 
 ### Distinctive words: log-odds
 
@@ -250,7 +250,7 @@ Milestone 1 is shared with the NLP track. The rest of this track can finish befo
 
 | Decision | What settles it |
 | --- | --- |
-| Four categories and the 77-intent mapping | Reading 10 training messages per intent, and 20 for each flagged intent |
+| Four categories and the 77-intent mapping | Reading 10 training messages for each flagged intent |
 | The six questions | The five validation checks |
 | Three dashboards and their views | Validated findings and a first paper sketch |
 | Time expression rules | At least 90% correct in a hand-labelled sample |
