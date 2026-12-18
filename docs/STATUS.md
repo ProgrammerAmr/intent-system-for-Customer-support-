@@ -28,6 +28,7 @@ Read this first in every session. It shows what is finished, what comes next, an
 - `matching_key` is frozen (pinned by a test). S3 text rules change `text_analysis` only. Rerun the notebook after `banking_data` changes (command in `CLAUDE.md`).
 - Leak tests skip cells that are exactly an intent label: a label can share a key with a test message.
 - `text_analysis` turns "don't" into "don t"; S3 decides whether to change that.
+- Until S5 is merged, a pull request needs a passing GitHub "tests" check on both Windows and Ubuntu (`.github/workflows/tests.yml`).
 
 ## Sessions
 
@@ -83,6 +84,7 @@ Add one row for each approved decision that changes or settles the contract.
 | 2026-12-18 | S2 | The kept copy is the lowest `message_id`; `matched_row` holds the test id, the other conflicting row, or the kept row | Each removal can be traced |
 | 2026-12-18 | S2 | `matching_key` is frozen by a test; `text_analysis` may change in S3 | S3 text rules must not change which rows are removed |
 | 2026-12-18 | S2 | `ipykernel==7.4.0` and `nbclient==0.11.0` approved; the notebook is committed with outputs | Run the notebook and show the evidence on GitHub |
+| 2026-12-18 | Owner | Owner exception: GitHub Actions runs the tests on Windows and Ubuntu for every pull request (optional polish in the contract) | Tableau and the demos run on Windows, so problems show early |
 
 ## Updating this file
 

@@ -59,9 +59,10 @@ Work on one session only. If the task conflicts with the contract, explain the c
 ## Before saying done
 
 1. Run all tests and paste the summary line.
-2. Update `docs/STATUS.md`: your session's row, the "Next session" lines, the decision log, and the "Project summary" section. Edit the summary in place so it stays short: rewrite "Where we are", add one line to "Per session", and remove any note that is no longer true.
-3. Report: what changed, files to review in order, commands to run, known limits.
-4. End your report with a handover for the next session, so it starts with full context:
+2. Until S5 is merged: push the branch, then confirm that the GitHub Actions "tests" check passed on both Windows and Ubuntu for the pull request, and paste the result. If it fails on Windows, fix the cause before saying done. If you cannot read the check, say so and ask the owner to look at the pull request page. From S6 on, this step is optional.
+3. Update `docs/STATUS.md`: your session's row, the "Next session" lines, the decision log, and the "Project summary" section. Edit the summary in place so it stays short: rewrite "Where we are", add one line to "Per session", and remove any note that is no longer true.
+4. Report: what changed, files to review in order, commands to run, known limits.
+5. End your report with a handover for the next session, so it starts with full context:
    - "Where the project is now": a short summary of the latest state of the project.
    - "Problems met": every problem you ran into, conflict with the contract or risk, even if it is small or you already handled it. Write "none" if there were none.
    - Add a one-line note in the "Things a new session must know" part of the `docs/STATUS.md` summary for each problem a later session must know about.
@@ -101,6 +102,8 @@ Check the raw files and run the tests:
 <python> -m banking_data.source
 <python> -m pytest
 ```
+
+The same tests run automatically on GitHub for every pull request, on Windows and Ubuntu.
 
 Audit the raw files and rebuild the prepared data in `data/prepared/`. Commit the
 rebuilt files whenever the code that makes them changes:
