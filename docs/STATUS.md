@@ -2,8 +2,8 @@
 
 Read this first in every session. It shows what is finished, what comes next, and which files to read.
 
-**Next session:** S3b. Log-odds and word-overlap similarity, after S3a is merged (S7 may also start)
-**State:** S3a is in review. The owner can start labelling.
+**Next session:** S3b. Log-odds and word-overlap similarity (S7 may also start)
+**State:** waiting for the S3b plan. S3a added the mapping, the time rules and the samples; the owner is labelling them.
 
 ## Project summary
 
@@ -16,7 +16,7 @@ Read this first in every session. It shows what is finished, what comes next, an
 - Setup: contract, `CLAUDE.md` working rules, venv notes (`docs/contract/`, `CLAUDE.md`).
 - S1 Setup and raw data: loader `src/banking_data/source.py`, raw files `data/raw/train.csv` and `test.csv`, provenance `data/raw/SOURCE.md`, tests in `tests/`.
 - S2 Audit and preparation: `text.py`, `audit.py`, `prepare.py`, `data/prepared/`, `analysis/notebooks/01_audit.ipynb`, `analysis/report.md`.
-- S3a Mapping and time rules: `src/analysis/` (`categories.csv`, `time_rules.py`, `samples.py`, `labels.py`, `build.py`), `analysis/samples/`, `analysis/notebooks/02_mapping_and_rules.ipynb`.
+- S3a Mapping and time rules: `src/analysis/` (`categories.csv`, `time_rules.py`, `samples.py`, `labels.py`, `build.py`, `contractions.py`), `analysis/samples/`, `analysis/notebooks/02_mapping_and_rules.ipynb`.
 
 **Things a new session must know**
 - Raw columns are only `text` and `category`. Values are read as strings and nothing becomes NaN (`load_raw` in `source.py`).
@@ -29,7 +29,7 @@ Read this first in every session. It shows what is finished, what comes next, an
 - `text_analysis` keeps "don't" as one word. A typed "dont" stays a different word (113 uses against 2,249).
 - The owner fills copies of `analysis/samples/` into `analysis/labels/` and commits them, so S4 can reproduce the scores. Code never writes there.
 - A change to a time rule, a category or `text_analysis` can make filled labels stale; `python -m analysis.build` then stops with a message.
-- Time counts are 207 / 260 / 388, below the contract's preliminary 287 / 274 / 439. The contract's exploratory code is not in the repo. Do not change rules to match.
+- Time counts are 207 / 260 / 388, below the contract's preliminary 287 / 274 / 439. The cause is not found: the contract's exploratory code is not in the repo. Do not change rules to match.
 - S3b and S7 both add scikit-learn (1.10.0 approved for S3b): whoever merges second rebases `requirements.txt`.
 - Until S5 is merged, a pull request needs a passing GitHub "tests" check on both Windows and Ubuntu (`.github/workflows/tests.yml`).
 
@@ -41,8 +41,9 @@ States: `Not started`, `Planning`, `Approved`, `In review`, `Merged`.
 | --- | --- | --- | --- |
 | S1. Setup and raw data | Merged | Nothing | 04: work order steps 1-2, files, hashes, tests; 02: packages and repository; 05 |
 | S2. Audit and preparation | Merged | S1 merged | 04: all; 02: versions of the text, test data policy |
-| S3. Mapping and text rules | In review (S3a); S3b not started | S2 merged | 03: all; 02: methods and definitions, decisions |
-| S4. Exploration | Not started | S3 merged, owner's labels done | 02: questions, methods, test data policy |
+| S3a. Mapping and time rules | Merged | S2 merged | 03: all; 02: methods and definitions, decisions |
+| S3b. Log-odds and similarity | Not started | S3a merged | 02: methods and definitions, decisions |
+| S4. Exploration | Not started | S3a and S3b merged, owner's labels done | 02: questions, methods, test data policy |
 | S5. Tableau tables | Not started | S4 merged | 02: Tableau workbook |
 | S6. Data report | Not started | S5 merged, dashboards built by the owner | 02: all; 04: expected outputs |
 | S7. Thin NLP version | Not started | S2 merged | 01: inputs and outputs, data and ML plan, architecture |
