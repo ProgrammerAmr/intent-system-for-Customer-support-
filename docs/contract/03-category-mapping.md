@@ -116,7 +116,7 @@ An intent gets one category even when some of its messages would fit another. Ca
 
 ## How to approve the mapping
 
-1. Read 10 random training messages per intent, and 20 for each one marked Check.
+1. Read 10 random training messages for each intent marked Check. Draft intents are not read again. This smaller sample was the owner's choice, for time reasons.
 2. Keep the category if at least 70% of those messages fit its rule.
 3. Below 70%, change the category or record the intent as mixed.
 4. Recalculate every category result with the Check intents removed. If a finding disappears, it depends on the mapping and is not reported as a pattern.

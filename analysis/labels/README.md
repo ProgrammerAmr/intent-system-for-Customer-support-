@@ -4,6 +4,15 @@ Only the owner writes label files here. Code reads them and never changes them. 
 
 Editing `categories.csv` after labelling is expected and safe: the mapping score uses the category written in your label file, and the build lists what you changed.
 
+## How much to label
+
+| File | Rows |
+| --- | --: |
+| `time_rules.csv` | 100: 50 matched and 50 unmatched |
+| `mapping_review.csv` | 160: 10 for each of the 16 intents marked Check |
+
+If you mark another intent Check after labelling, the build lists it as not labelled. It needs 10 new rows.
+
 ## How to label (Excel on Windows)
 
 1. Open a file from `analysis/samples/`.

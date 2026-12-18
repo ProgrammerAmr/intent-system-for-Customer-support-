@@ -22,9 +22,8 @@ TIME_FILE = "time_rules.csv"
 PAIRS_FILE = "similarity_pairs.csv"
 
 SEED = 2026
-PER_INTENT = 10
-PER_CHECK_INTENT = 20
-PER_TIME_GROUP = 100
+PER_CHECK_INTENT = 10
+PER_TIME_GROUP = 50
 
 MAPPING_COLUMNS = [
     "message_id", "category", "status", "rule", "intent", "text", "label", "note",
@@ -51,7 +50,7 @@ def _draw(ids: list[str], size: int, stream: str) -> list[str]:
 
 
 def mapping_sample(prepared: pd.DataFrame, categories: pd.DataFrame) -> pd.DataFrame:
-    """Draw 10 messages per intent, and 20 for each intent marked Check."""
+    """Draw 10 messages for each intent marked Check, none for the others."""
     by_id = prepared.set_index("message_id")
     order = {name: number for number, name in enumerate(CATEGORY_RULES)}
     ordered = categories.sort_values(
@@ -60,10 +59,9 @@ def mapping_sample(prepared: pd.DataFrame, categories: pd.DataFrame) -> pd.DataF
     )
 
     rows = []
-    for mapping in ordered.itertuples():
+    for mapping in ordered[ordered["status"] == "Check"].itertuples():
         ids = prepared.loc[prepared["intent"] == mapping.intent, "message_id"]
-        size = PER_CHECK_INTENT if mapping.status == "Check" else PER_INTENT
-        for message_id in _draw(ids.to_list(), size, mapping.intent):
+        for message_id in _draw(ids.to_list(), PER_CHECK_INTENT, mapping.intent):
             rows.append(
                 {
                     "message_id": message_id,
@@ -80,7 +78,7 @@ def mapping_sample(prepared: pd.DataFrame, categories: pd.DataFrame) -> pd.DataF
 
 
 def time_sample(prepared: pd.DataFrame) -> pd.DataFrame:
-    """Draw 100 messages the time rules match and 100 they do not."""
+    """Draw 50 messages the time rules match and 50 they do not."""
     by_id = prepared.set_index("message_id")
     kinds = {
         row.message_id: ";".join(time_kinds(row.text_analysis))

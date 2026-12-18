@@ -178,11 +178,11 @@ def test_sample_sizes(prepared, categories, tmp_path):
     samples = write_samples(prepared, categories, tmp_path)
     mapping, time = samples[MAPPING_FILE], samples[TIME_FILE]
 
-    sizes = mapping.groupby(["status", "intent"]).size()
-    assert set(sizes["Draft"]) == {10}
-    assert set(sizes["Check"]) == {20}
-    assert len(mapping) == 10 * len(categories) + 10 * check
-    assert time["group"].value_counts().to_dict() == {"matched": 100, "unmatched": 100}
+    assert set(mapping["status"]) == {"Check"}
+    assert mapping["intent"].nunique() == check
+    assert set(mapping.groupby("intent").size()) == {10}
+    assert len(mapping) == 160
+    assert time["group"].value_counts().to_dict() == {"matched": 50, "unmatched": 50}
     assert ((time["kinds"] != "") == (time["group"] == "matched")).all()
     assert (mapping["label"] == "").all() and (time["label"] == "").all()
 
@@ -293,6 +293,21 @@ def test_mapping_score_flags_intents_below_70_percent():
     assert scores["below_target"].to_dict() == {"a": False, "b": True}
 
 
+@pytest.mark.parametrize("correct, accepted", [(45, True), (44, False)])
+def test_time_target_on_50_matches(correct, accepted):
+    labelled = pd.DataFrame(
+        {
+            "message_id": [f"m-{number}" for number in range(50)],
+            "group": "matched",
+            "kinds": "time_point",
+            "label": ["yes"] * correct + ["no"] * (50 - correct),
+            "note": "",
+        }
+    )
+
+    assert score_time(labelled).accepted is accepted
+
+
 # Mapping labels after the mapping is edited. Everything is made by hand: 77
 # invented intents with 25 invented messages each.
 
@@ -317,7 +332,7 @@ def toy(tmp_path):
             "intent": intents,
             "category": "Security",
             "reason": "made up",
-            "status": ["Check"] + ["Draft"] * 76,
+            "status": ["Check"] * 16 + ["Draft"] * 61,
         }
     )
     table.to_csv(tmp_path / "categories.csv", index=False)
@@ -360,12 +375,20 @@ def test_category_change_keeps_the_old_score(toy, tmp_path):
     assert "intent-01: category Security -> Fees & amounts" in text
 
 
-@pytest.mark.parametrize(
-    "intent, old, new", [("intent-00", "Check", "Draft"), ("intent-01", "Draft", "Check")]
-)
-def test_status_change_keeps_the_score(intent, old, new, toy, tmp_path):
+def test_full_mapping_file_is_complete(toy, tmp_path):
+    path = tmp_path / MAPPING_FILE
+    labelled_mapping(toy).to_csv(path, index=False)
+
+    _, progress = read_mapping_labels(path, toy[0])
+
+    assert str(progress) == "labelled: 160 of 160"
+    assert progress.complete
+
+
+@pytest.mark.parametrize("intent", ["intent-00", "intent-01"])
+def test_status_change_keeps_the_score(intent, toy, tmp_path):
     labelled_mapping(toy).to_csv(tmp_path / MAPPING_FILE, index=False)
-    changed = edited(toy[1], tmp_path, intent, "status", new)
+    changed = edited(toy[1], tmp_path, intent, "status", "Draft")
     before = set(mapping_sample(*toy)["message_id"])
     after = set(mapping_sample(toy[0], changed)["message_id"])
 
@@ -374,7 +397,17 @@ def test_status_change_keeps_the_score(intent, old, new, toy, tmp_path):
     assert before != after  # the reason the current sample cannot be the check
     assert trusted
     assert "intents below 70%: 1" in text
-    assert f"{intent}: status {old} -> {new}" in text
+    assert f"{intent}: status Check -> Draft" in text
+
+
+def test_intent_marked_check_after_labelling_is_listed(toy, tmp_path):
+    labelled_mapping(toy).to_csv(tmp_path / MAPPING_FILE, index=False)
+    changed = edited(toy[1], tmp_path, "intent-20", "status", "Check")
+
+    text, trusted = report(toy, changed, tmp_path)
+
+    assert trusted
+    assert "intent-20: Check now, not labelled" in text
 
 
 def test_renamed_intent_is_listed_not_a_crash(toy, tmp_path):
@@ -399,6 +432,19 @@ def test_mapping_file_from_excel(toy, tmp_path):
     assert int((labelled["label"] == "no").sum()) == 4
 
 
+DRAFT_ROW = pd.DataFrame(
+    [
+        {
+            "message_id": "intent-20-00",
+            "intent": "intent-20",
+            "category": "Security",
+            "status": "Draft",
+            "label": "yes",
+        }
+    ]
+)
+
+
 def replace_first(frame, column, value):
     frame = frame.copy()
     frame.loc[frame.index[0], column] = value
@@ -413,8 +459,9 @@ def replace_first(frame, column, value):
         (lambda f: replace_first(f, "label", "maybe"), "yes or no"),
         (lambda f: replace_first(f, "category", "Securty"), "unknown category"),
         (lambda f: replace_first(f, "category", "Fees & amounts"), "two categories"),
-        (lambda f: f.iloc[1:], "expected 20"),
-        (lambda f: f[f["intent"] != "intent-03"], "no rows for 1 intents"),
+        (lambda f: f.iloc[1:], "expected 10"),
+        (lambda f: pd.concat([f, DRAFT_ROW]), "expected 0"),
+        (lambda f: f.iloc[:0], "no rows"),
         (lambda f: pd.concat([f, f.iloc[:1]]), "appears twice"),
     ],
 )

@@ -3,7 +3,7 @@
 Read this first in every session. It shows what is finished, what comes next, and which files to read.
 
 **Next session:** S4. Exploration, blocked on the owner's labels and mapping approval (S7 may also start)
-**State:** S3 is merged (S3a and S3b). S3b added log-odds, word-overlap similarity and the pairs to read.
+**State:** S3 is merged (S3a, S3b and S3c). S3c made the samples to label smaller.
 
 ## Project summary
 
@@ -18,13 +18,12 @@ Read this first in every session. It shows what is finished, what comes next, an
 - S2 Audit and preparation: `text.py`, `audit.py`, `prepare.py`, `data/prepared/`, `analysis/notebooks/01_audit.ipynb`, `analysis/report.md`.
 - S3a Mapping and time rules: `src/analysis/` (`categories.csv`, `time_rules.py`, `samples.py`, `labels.py`, `build.py`, `contractions.py`), `analysis/samples/`, `analysis/notebooks/02_mapping_and_rules.ipynb`.
 - S3b Log-odds and similarity: `log_odds.py`, `similarity.py`, `analysis/outputs/`, `analysis/samples/similarity_pairs.csv`, notebook 02 part 2.
+- S3c Smaller samples: `samples.py`, `labels.py`; 260 rows to label.
 
 **Things a new session must know**
-- Raw columns are only `text` and `category`. Values are read as strings and nothing becomes NaN (`load_raw` in `source.py`).
-- Expected SHA-256 hashes live in `EXPECTED_SHA256` in `source.py` and in `data/raw/SOURCE.md`. Raw files keep CRLF line endings.
+- Raw columns are only `text` and `category`. Values are read as strings and nothing becomes NaN (`load_raw` in `source.py`). Expected SHA-256 hashes live in `EXPECTED_SHA256` in `source.py` and in `data/raw/SOURCE.md`. Raw files keep CRLF line endings.
 - Python is 3.12. Only `requirements.txt` holds versions (S3b added scikit-learn: an older S7 branch rebases it). It was frozen on Linux, so Windows-only helpers such as `colorama` are not pinned.
-- `data/prepared/` is committed. Tests fail if it is stale: rerun `banking_data.audit` and `prepare`.
-- `matching_key` is frozen (pinned by a test). Text rules for word counts change `text_analysis` only. Rerun the notebooks after `banking_data` or `analysis` changes (command in `CLAUDE.md`).
+- `data/prepared/` is committed. Tests fail if it is stale: rerun `banking_data.audit` and `prepare`. `matching_key` is frozen (pinned by a test). Text rules for word counts change `text_analysis` only. Rerun the notebooks after `banking_data` or `analysis` changes (command in `CLAUDE.md`).
 - Leak tests skip cells that are exactly an intent label: a label can share a key with a test message.
 - `text_analysis` keeps "don't" as one word. A typed "dont" stays a different word (113 uses against 2,249).
 - The owner fills copies of `analysis/samples/` into `analysis/labels/` and commits them, so S4 can reproduce the scores. Code never writes there.
@@ -32,6 +31,7 @@ Read this first in every session. It shows what is finished, what comes next, an
 - An approved mapping change goes in one commit: `categories.csv`, the same rows in `03`, the counts in `test_mapping_counts`, and the samples rebuilt by `analysis.build`. Tests fail until all four agree; do not loosen them.
 - Time counts are 207 / 260 / 388, below the contract's preliminary 287 / 274 / 439. The cause is not found: the contract's exploratory code is not in the repo. Do not change rules to match.
 - `analysis.build` also writes `analysis/outputs/`. Splitting apostrophes reproduces the contract's similarity counts, so lower counts come from that rule.
+- S6's report must state the sample sizes (50 + 50 time rows, 10 per Check intent) and that the 61 Draft intents were not re-read.
 - Until S5 is merged, a pull request needs a passing GitHub "tests" check on both Windows and Ubuntu (`.github/workflows/tests.yml`).
 
 ## Sessions
@@ -44,7 +44,8 @@ States: `Not started`, `Planning`, `Approved`, `In review`, `Merged`.
 | S2. Audit and preparation | Merged | S1 merged | 04: all; 02: versions of the text, test data policy |
 | S3a. Mapping and time rules | Merged | S2 merged | 03: all; 02: methods and definitions, decisions |
 | S3b. Log-odds and similarity | Merged | S3a merged | 02: methods and definitions, decisions |
-| S4. Exploration | Not started | S3a and S3b merged, owner's labels done | 02: questions, methods, test data policy |
+| S3c. Smaller label samples | Merged | S3b merged | 02: time expressions; 03: how to approve |
+| S4. Exploration | Not started | S3a to S3c merged, owner's labels done | 02: questions, methods, test data policy |
 | S5. Tableau tables | Not started | S4 merged | 02: Tableau workbook |
 | S6. Data report | Not started | S5 merged, dashboards built by the owner | 02: all; 04: expected outputs |
 | S7. Thin NLP version | Not started | S2 merged | 01: inputs and outputs, data and ML plan, architecture |
@@ -61,8 +62,9 @@ What each session delivers and leaves out is in [05-build-plan.md](contract/05-b
 
 Before S4:
 
-- [ ] Fill in both label files in `analysis/labels/` (mapping review and time rules)
-- [ ] Read the pairs in `analysis/samples/similarity_pairs.csv`
+- [ ] Label `time_rules.csv` (100 rows) into `analysis/labels/`
+- [ ] Label `mapping_review.csv` (160 rows) into `analysis/labels/`
+- [ ] Skim the pairs in `analysis/samples/similarity_pairs.csv`
 - [ ] Approve the category mapping
 
 Other:
@@ -111,6 +113,7 @@ Add one row for each approved decision that changes or settles the contract.
 | 2026-12-18 | S3b | Settings intents: per category the most, median (lower) and fewest messages, ties alphabetical, plus `card_arrival` | Chosen by rule before any result |
 | 2026-12-18 | S3b | An overlap pair comes from a closest message with another intent; it is stored once | Matches the contract's unit |
 | 2026-12-18 | S3b | Scores are rounded to 6 decimals before ranking, ties and thresholds (`>=`) | Same files on Linux and Windows |
+| 2026-12-18 | Owner | Smaller samples: 50 + 50 time messages, and 10 for each of the 16 Check intents only; targets stay 90% and 70% | Time. The evidence is weaker and the report must say so |
 
 ## Updating this file
 

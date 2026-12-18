@@ -15,7 +15,7 @@ from typing import NamedTuple
 import pandas as pd
 
 from analysis.categories import CATEGORY_RULES, STATUSES
-from analysis.samples import PER_CHECK_INTENT, PER_INTENT
+from analysis.samples import PER_CHECK_INTENT
 from analysis.time_rules import KINDS
 
 ANSWERS = ("yes", "no")
@@ -131,8 +131,11 @@ def _check_mapping_rows(
     """Refuse a file that lost, repeated or mixed up rows.
 
     The current sample cannot be the reference, because it changes with the
-    mapping. The file's own status says how many rows each intent needs.
+    mapping. The file's own status says how many rows each intent needs:
+    Check needs a full draw and Draft has none.
     """
+    if filled.empty:
+        raise LabelError(f"{name}: no rows")
     if not filled["message_id"].is_unique:
         raise LabelError(f"{name}: a message_id appears twice")
 
@@ -153,13 +156,10 @@ def _check_mapping_rows(
             raise LabelError(f"{name}: unknown {column} {unknown}")
 
     available = real.value_counts()
-    absent = sorted(set(available.index) - set(filled["intent"]))
-    if absent:
-        raise LabelError(f"{name}: no rows for {len(absent)} intents, first {absent[0]}")
     for intent, rows in filled.groupby("intent"):
         if rows["category"].nunique() > 1 or rows["status"].nunique() > 1:
             raise LabelError(f"{name}: {intent} has two categories or statuses")
-        size = PER_CHECK_INTENT if rows["status"].iloc[0] == "Check" else PER_INTENT
+        size = PER_CHECK_INTENT if rows["status"].iloc[0] == "Check" else 0
         expected = min(size, available[intent])
         if len(rows) != expected:
             raise LabelError(
@@ -187,7 +187,11 @@ def read_mapping_labels(
 
 
 def mapping_changes(labelled: pd.DataFrame, categories: pd.DataFrame) -> list[str]:
-    """Say which intents were moved or re-marked since they were labelled."""
+    """Say which intents were moved or re-marked since they were labelled.
+
+    An intent marked Check that has no rows in the file is listed too, or a
+    change from Draft to Check would go unnoticed.
+    """
     current = categories.set_index("intent")
     changes = []
     for old in labelled.drop_duplicates("intent").sort_values("intent").itertuples():
@@ -205,6 +209,11 @@ def mapping_changes(labelled: pd.DataFrame, categories: pd.DataFrame) -> list[st
         ]
         if parts:
             changes.append(f"{old.intent}: {'; '.join(parts)}")
+    to_check = set(categories.loc[categories["status"] == "Check", "intent"])
+    changes.extend(
+        f"{intent}: Check now, not labelled"
+        for intent in sorted(to_check - set(labelled["intent"]))
+    )
     return changes
 
 
