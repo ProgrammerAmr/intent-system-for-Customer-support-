@@ -7,8 +7,8 @@ Two linked deliverables share one prepared dataset, Banking77:
 
 ## Start here
 
-1. Read [docs/STATUS.md for the next session and the files it needs.](docs/STATUS.md "docs/STATUS.md")
-2. Read those files in [docs/contract/.](docs/contract/README.md "docs/contract/README.md")
+1. Read [docs/STATUS.md](docs/STATUS.md) for the next session and the files it needs.
+2. Read those files in [docs/contract/](docs/contract/README.md).
 3. Post a plan and wait. Write no code until the owner replies "approved".
 
 Work on one session only. If the task conflicts with the contract, explain the conflict and stop.
@@ -60,7 +60,9 @@ Work on one session only. If the task conflicts with the contract, explain the c
 
 1. Run all tests and paste the summary line.
 2. Update `docs/STATUS.md`.
-3. Report: what changed, files to review in order, commands to run, known limits, and three questions the owner should be able to answer.
+3. Report: what changed, files to review in order, commands to run, known limits.
+
+Do not end any reply with questions for the owner. Ask a question only when the work is blocked or a decision is needed before you can continue, and then ask it at the start of the reply, not at the end.
 
 If something is missing or blocked, say exactly what and stop. Do not guess, mock data or invent results.
 
@@ -70,7 +72,7 @@ Labelling samples, approving the category mapping, building the Tableau dashboar
 
 ## Language
 
-Talk to the owner in Egyptian Arabic with English technical terms. Write code, comments, commits and documents in English.
+Talk to the owner in plain English. Write code, comments, commits and documents in English. Keep replies short and clear, and explain technical terms briefly. Do not add Egyptian Arabic.
 
 ## Commands
 

@@ -51,7 +51,7 @@ Add one row for each approved decision that changes or settles the contract.
 | 2026-12-18 | S1 | Expected raw hashes live in `source.py`; a test keeps `SOURCE.md` equal | One source of truth |
 | 2026-12-18 | S1 | Raw files downloaded once, no download script | The files are committed and the hash check proves them |
 | 2026-12-18 | S1 | A test enforces the package import boundaries | The rule is checked from the start |
-| 2026-12-18 | S1 | `CLAUDE.md`: the owner's edited wording is kept, only its Markdown layout was restored | The wording is the owner's choice |
+| 2026-12-18 | S1 | `CLAUDE.md` language changed to English by the owner's request | The owner asked for this change |
 
 ## Updating this file
 
