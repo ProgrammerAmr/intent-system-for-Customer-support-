@@ -1,0 +1,39 @@
+# Runs the full test suite on Windows and Ubuntu for every pull request, and
+# on every push to main. A Windows problem then shows up in the pull request
+# that causes it. The commands print counts only, never test messages.
+name: tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pip install -e . --no-deps
+
+      - name: Check raw data
+        run: python -m banking_data.source
+
+      - name: Run tests
+        run: python -m pytest
