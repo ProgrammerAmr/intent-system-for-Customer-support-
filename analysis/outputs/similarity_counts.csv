@@ -1,0 +1,13 @@
+setting,unit,threshold,count
+words,messages,0.8,259
+words,messages,0.85,123
+words,messages,0.9,35
+words,pairs,0.8,172
+words,pairs,0.85,77
+words,pairs,0.9,20
+words_and_pairs,messages,0.8,88
+words_and_pairs,messages,0.85,26
+words_and_pairs,messages,0.9,2
+words_and_pairs,pairs,0.8,48
+words_and_pairs,pairs,0.85,13
+words_and_pairs,pairs,0.9,1

@@ -2,26 +2,26 @@
 
 Read this first in every session. It shows what is finished, what comes next, and which files to read.
 
-**Next session:** S3b. Log-odds and word-overlap similarity (S7 may also start)
-**State:** waiting for the S3b plan. S3a added the mapping, the time rules and the samples; the owner is labelling them.
+**Next session:** S4. Exploration, after S3b is merged and the owner's list below is done (S7 may also start)
+**State:** S3b is in review. It added log-odds, word-overlap similarity and the pairs to read.
 
 ## Project summary
 
 **Where we are**
 - S1 added the package folders, the raw Banking77 files and a hash-checked loader, with tests.
 - S2 added the audit and the prepared training set: 9,948 messages, 77 intents.
-- S3a added the draft category mapping, the time rules and the samples to label. No model or app exists yet.
+- S3 added the draft mapping, time rules, log-odds, word-overlap similarity and samples to read. No conclusions, model or app yet.
 
 **Per session**
 - Setup: contract, `CLAUDE.md` working rules, venv notes (`docs/contract/`, `CLAUDE.md`).
 - S1 Setup and raw data: loader `src/banking_data/source.py`, raw files `data/raw/train.csv` and `test.csv`, provenance `data/raw/SOURCE.md`, tests in `tests/`.
 - S2 Audit and preparation: `text.py`, `audit.py`, `prepare.py`, `data/prepared/`, `analysis/notebooks/01_audit.ipynb`, `analysis/report.md`.
 - S3a Mapping and time rules: `src/analysis/` (`categories.csv`, `time_rules.py`, `samples.py`, `labels.py`, `build.py`, `contractions.py`), `analysis/samples/`, `analysis/notebooks/02_mapping_and_rules.ipynb`.
+- S3b Log-odds and similarity: `log_odds.py`, `similarity.py`, `analysis/outputs/`, `analysis/samples/similarity_pairs.csv`, notebook 02 part 2.
 
 **Things a new session must know**
 - Raw columns are only `text` and `category`. Values are read as strings and nothing becomes NaN (`load_raw` in `source.py`).
-- Expected SHA-256 hashes live in `EXPECTED_SHA256` in `source.py`. `data/raw/SOURCE.md` repeats them, and a test fails if they differ.
-- Raw CSV files use CRLF line endings. `.gitattributes` keeps them unchanged.
+- Expected SHA-256 hashes live in `EXPECTED_SHA256` in `source.py` and in `data/raw/SOURCE.md`. Raw files keep CRLF line endings.
 - Python is 3.12. Only `requirements.txt` holds versions. It was frozen on Linux, so Windows-only helpers such as `colorama` are not pinned.
 - `data/prepared/` is committed. Tests fail if it is stale: rerun `banking_data.audit` and `prepare`.
 - `matching_key` is frozen (pinned by a test). Text rules for word counts change `text_analysis` only. Rerun the notebooks after `banking_data` or `analysis` changes (command in `CLAUDE.md`).
@@ -31,7 +31,8 @@ Read this first in every session. It shows what is finished, what comes next, an
 - A change to a time rule or `text_analysis` makes the time labels stale. Mapping labels are scored from the label file, so editing `categories.csv` is safe.
 - An approved mapping change goes in one commit: `categories.csv`, the same rows in `03`, the counts in `test_mapping_counts`, and the samples rebuilt by `analysis.build`. Tests fail until all four agree; do not loosen them.
 - Time counts are 207 / 260 / 388, below the contract's preliminary 287 / 274 / 439. The cause is not found: the contract's exploratory code is not in the repo. Do not change rules to match.
-- S3b and S7 both add scikit-learn (1.10.0 approved for S3b): whoever merges second rebases `requirements.txt`.
+- S3b added scikit-learn 1.10.0: an S7 branch started before its merge rebases `requirements.txt`.
+- `analysis.build` also writes `analysis/outputs/`. Splitting apostrophes reproduces the contract's similarity counts, so lower counts come from that rule.
 - Until S5 is merged, a pull request needs a passing GitHub "tests" check on both Windows and Ubuntu (`.github/workflows/tests.yml`).
 
 ## Sessions
@@ -43,7 +44,7 @@ States: `Not started`, `Planning`, `Approved`, `In review`, `Merged`.
 | S1. Setup and raw data | Merged | Nothing | 04: work order steps 1-2, files, hashes, tests; 02: packages and repository; 05 |
 | S2. Audit and preparation | Merged | S1 merged | 04: all; 02: versions of the text, test data policy |
 | S3a. Mapping and time rules | Merged | S2 merged | 03: all; 02: methods and definitions, decisions |
-| S3b. Log-odds and similarity | Not started | S3a merged | 02: methods and definitions, decisions |
+| S3b. Log-odds and similarity | In review | S3a merged | 02: methods and definitions, decisions |
 | S4. Exploration | Not started | S3a and S3b merged, owner's labels done | 02: questions, methods, test data policy |
 | S5. Tableau tables | Not started | S4 merged | 02: Tableau workbook |
 | S6. Data report | Not started | S5 merged, dashboards built by the owner | 02: all; 04: expected outputs |
@@ -58,6 +59,14 @@ What each session delivers and leaves out is in [05-build-plan.md](contract/05-b
 **Parallel work:** one session at a time until S2 is merged. After that, at most two, one from S3-S6 and one from S7-S10. Never run two sessions that change `banking_data`.
 
 ## Waiting on the owner
+
+Before S4:
+
+- [ ] Fill in both label files in `analysis/labels/` (mapping review and time rules)
+- [ ] Read the pairs in `analysis/samples/similarity_pairs.csv`
+- [ ] Approve the category mapping
+
+Other:
 
 - [ ] Data Analysis submission deadline
 - [ ] NLP submission deadline
@@ -99,6 +108,10 @@ Add one row for each approved decision that changes or settles the contract.
 | 2026-12-18 | S3 | Similarity fits TF-IDF on all prepared training messages; the fit-inside-folds rule is for held-out evaluation | A descriptive measure has no held-out data |
 | 2026-12-18 | S3 | `scikit-learn==1.10.0` approved for S3b | TF-IDF and cosine similarity |
 | 2026-12-18 | S3 | Mapping labels are scored against the category and status saved in the label file | The score is evidence for the mapping decision and must survive the edit it leads to |
+| 2026-12-18 | S3b | `cloudpickle==3.1.3` and `narwhals==2.31.0` approved | Required by scikit-learn 1.10.0 |
+| 2026-12-18 | S3b | Settings intents: per category the most, median (lower) and fewest messages, ties alphabetical, plus `card_arrival` | Chosen by rule before any result |
+| 2026-12-18 | S3b | An overlap pair comes from a closest message with another intent; it is stored once | Matches the contract's unit |
+| 2026-12-18 | S3b | Scores are rounded to 6 decimals before ranking, ties and thresholds (`>=`) | Same files on Linux and Windows |
 
 ## Updating this file
 
