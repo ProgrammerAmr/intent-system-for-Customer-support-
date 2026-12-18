@@ -2,8 +2,8 @@
 
 Read this first in every session. It shows what is finished, what comes next, and which files to read.
 
-**Next session:** S4. Exploration, after S3b is merged and the owner's list below is done (S7 may also start)
-**State:** S3b is in review. It added log-odds, word-overlap similarity and the pairs to read.
+**Next session:** S4. Exploration, blocked on the owner's labels and mapping approval (S7 may also start)
+**State:** S3 is merged (S3a and S3b). S3b added log-odds, word-overlap similarity and the pairs to read.
 
 ## Project summary
 
@@ -43,7 +43,7 @@ States: `Not started`, `Planning`, `Approved`, `In review`, `Merged`.
 | S1. Setup and raw data | Merged | Nothing | 04: work order steps 1-2, files, hashes, tests; 02: packages and repository; 05 |
 | S2. Audit and preparation | Merged | S1 merged | 04: all; 02: versions of the text, test data policy |
 | S3a. Mapping and time rules | Merged | S2 merged | 03: all; 02: methods and definitions, decisions |
-| S3b. Log-odds and similarity | In review | S3a merged | 02: methods and definitions, decisions |
+| S3b. Log-odds and similarity | Merged | S3a merged | 02: methods and definitions, decisions |
 | S4. Exploration | Not started | S3a and S3b merged, owner's labels done | 02: questions, methods, test data policy |
 | S5. Tableau tables | Not started | S4 merged | 02: Tableau workbook |
 | S6. Data report | Not started | S5 merged, dashboards built by the owner | 02: all; 04: expected outputs |
