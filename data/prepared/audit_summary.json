@@ -1,0 +1,58 @@
+{
+  "run_date": "2026-12-18",
+  "files": {
+    "train": {
+      "rows": 10003,
+      "sha256": "b06e26ac675513959a63135f11b94ea7786ed02da65db93a5650d8838cbc664b"
+    },
+    "test": {
+      "rows": 3080,
+      "sha256": "d12d6e3bc4c3103966ae786dc435913c0c563dfa328f5a3646d0e62cfeeb474d"
+    }
+  },
+  "checks": {
+    "missing_text_or_label": {
+      "train": 0,
+      "test": 0
+    },
+    "intents": {
+      "train": 77,
+      "test": 77,
+      "same_names": true
+    },
+    "train_messages_per_intent": {
+      "min": 35,
+      "max": 187
+    },
+    "test_messages_per_intent": {
+      "min": 40,
+      "max": 40
+    },
+    "words_per_message": {
+      "min": 2,
+      "max": 79
+    },
+    "whitespace_at_start_or_end": 9,
+    "repeated_spaces": 454,
+    "line_breaks": 10,
+    "changed_by_text_display": 466,
+    "non_ascii_messages": 52,
+    "messages_with_digits": 212,
+    "letter_repeated_three_or_more": 0,
+    "non_ascii_characters": {
+      "U+00A0 NO-BREAK SPACE": 2,
+      "U+00A3 POUND SIGN": 30,
+      "U+2026 HORIZONTAL ELLIPSIS": 1,
+      "U+20AC EURO SIGN": 21
+    },
+    "messages_with_currency_symbol": {
+      "pound": 28,
+      "euro": 21,
+      "dollar": 65
+    },
+    "train_rows_matching_test": 25,
+    "repeated_groups_after_overlap_removal": 29,
+    "largest_repeated_group": 2,
+    "repeated_groups_with_conflicting_labels": 1
+  }
+}

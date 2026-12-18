@@ -56,6 +56,15 @@ def check_columns(frame: pd.DataFrame) -> None:
         )
 
 
+def message_ids(split: str, count: int) -> list[str]:
+    """Name rows by their position in the raw file, such as ``train-00001``.
+
+    The id is fixed before any row is removed, so every later result can be
+    traced back to the raw file.
+    """
+    return [f"{split}-{number:05d}" for number in range(1, count + 1)]
+
+
 def load_raw(split: str, raw_dir: Path = RAW_DIR) -> pd.DataFrame:
     """Return the ``train`` or ``test`` rows exactly as published.
 
