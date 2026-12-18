@@ -1,0 +1,78 @@
+category,intent,status,messages,negation,negation_narrow,share_negation,share_negation_narrow,negation_in_name
+Failure or delay,Refund_not_showing_up,Draft,162,114,109,0.703704,0.67284,True
+Failure or delay,balance_not_updated_after_bank_transfer,Draft,171,108,107,0.631579,0.625731,True
+Failure or delay,balance_not_updated_after_cheque_or_cash_deposit,Draft,181,136,135,0.751381,0.745856,True
+Failure or delay,beneficiary_not_allowed,Draft,156,112,105,0.717949,0.673077,True
+Failure or delay,card_arrival,Check,153,54,52,0.352941,0.339869,False
+Failure or delay,card_not_working,Draft,111,73,70,0.657658,0.630631,True
+Failure or delay,card_swallowed,Draft,61,15,14,0.245902,0.229508,False
+Failure or delay,contactless_not_working,Check,35,19,16,0.542857,0.457143,True
+Failure or delay,declined_card_payment,Draft,152,68,66,0.447368,0.434211,True
+Failure or delay,declined_cash_withdrawal,Draft,172,97,90,0.563953,0.523256,True
+Failure or delay,declined_transfer,Draft,132,32,29,0.242424,0.219697,True
+Failure or delay,failed_transfer,Draft,136,64,59,0.470588,0.433824,True
+Failure or delay,pending_card_payment,Draft,159,43,43,0.27044,0.27044,False
+Failure or delay,pending_cash_withdrawal,Draft,143,42,38,0.293706,0.265734,False
+Failure or delay,pending_top_up,Draft,143,58,54,0.405594,0.377622,False
+Failure or delay,pending_transfer,Draft,148,33,33,0.222973,0.222973,False
+Failure or delay,pin_blocked,Check,113,11,11,0.097345,0.097345,False
+Failure or delay,reverted_card_payment?,Draft,160,41,40,0.25625,0.25,False
+Failure or delay,top_up_failed,Draft,139,66,64,0.47482,0.460432,True
+Failure or delay,top_up_reverted,Draft,141,38,36,0.269504,0.255319,False
+Failure or delay,transfer_not_received_by_recipient,Draft,171,124,121,0.725146,0.707602,True
+Failure or delay,unable_to_verify_identity,Draft,102,60,52,0.588235,0.509804,True
+Failure or delay,virtual_card_not_working,Draft,41,28,28,0.682927,0.682927,True
+Fees & amounts,card_payment_fee_charged,Draft,187,40,35,0.213904,0.187166,False
+Fees & amounts,card_payment_wrong_exchange_rate,Draft,167,26,26,0.155689,0.155689,False
+Fees & amounts,cash_withdrawal_charge,Draft,177,27,24,0.152542,0.135593,False
+Fees & amounts,exchange_charge,Draft,121,0,0,0.0,0.0,False
+Fees & amounts,exchange_rate,Check,112,0,0,0.0,0.0,False
+Fees & amounts,extra_charge_on_statement,Draft,166,33,31,0.198795,0.186747,False
+Fees & amounts,top_up_by_bank_transfer_charge,Draft,111,0,0,0.0,0.0,False
+Fees & amounts,top_up_by_card_charge,Draft,114,0,0,0.0,0.0,False
+Fees & amounts,transaction_charged_twice,Draft,175,11,11,0.062857,0.062857,False
+Fees & amounts,transfer_fee_charged,Draft,170,44,43,0.258824,0.252941,False
+Fees & amounts,wrong_amount_of_cash_received,Check,180,75,75,0.416667,0.416667,False
+Fees & amounts,wrong_exchange_rate_for_cash_withdrawal,Draft,163,41,40,0.251534,0.245399,False
+Information & requests,activate_my_card,Draft,159,21,20,0.132075,0.125786,False
+Information & requests,age_limit,Draft,110,0,0,0.0,0.0,False
+Information & requests,apple_pay_or_google_pay,Check,123,38,37,0.308943,0.300813,False
+Information & requests,atm_support,Draft,85,0,0,0.0,0.0,False
+Information & requests,automatic_top_up,Draft,125,6,5,0.048,0.04,False
+Information & requests,cancel_transfer,Check,157,26,22,0.165605,0.140127,False
+Information & requests,card_about_to_expire,Draft,129,0,0,0.0,0.0,False
+Information & requests,card_acceptance,Draft,57,4,3,0.070175,0.052632,False
+Information & requests,card_delivery_estimate,Draft,112,4,4,0.035714,0.035714,False
+Information & requests,card_linking,Draft,139,7,6,0.05036,0.043165,False
+Information & requests,change_pin,Draft,120,3,3,0.025,0.025,False
+Information & requests,country_support,Draft,128,13,13,0.101562,0.101562,False
+Information & requests,disposable_card_limits,Draft,121,5,5,0.041322,0.041322,False
+Information & requests,edit_personal_details,Draft,120,5,5,0.041667,0.041667,False
+Information & requests,exchange_via_app,Draft,118,5,3,0.042373,0.025424,False
+Information & requests,fiat_currency_support,Draft,126,2,2,0.015873,0.015873,False
+Information & requests,get_disposable_virtual_card,Draft,96,5,5,0.052083,0.052083,False
+Information & requests,get_physical_card,Check,106,30,29,0.283019,0.273585,False
+Information & requests,getting_spare_card,Draft,129,0,0,0.0,0.0,False
+Information & requests,getting_virtual_card,Check,98,19,18,0.193878,0.183673,False
+Information & requests,order_physical_card,Draft,120,3,3,0.025,0.025,False
+Information & requests,passcode_forgotten,Check,104,46,46,0.442308,0.442308,False
+Information & requests,receiving_money,Draft,95,1,1,0.010526,0.010526,False
+Information & requests,request_refund,Draft,169,44,42,0.260355,0.248521,False
+Information & requests,supported_cards_and_currencies,Draft,129,3,2,0.023256,0.015504,False
+Information & requests,terminate_account,Check,108,25,22,0.231481,0.203704,False
+Information & requests,top_up_by_cash_or_cheque,Draft,113,9,8,0.079646,0.070796,False
+Information & requests,top_up_limits,Draft,90,0,0,0.0,0.0,False
+Information & requests,topping_up_by_card,Check,103,25,24,0.242718,0.23301,False
+Information & requests,transfer_into_account,Draft,113,5,4,0.044248,0.035398,False
+Information & requests,transfer_timing,Draft,128,4,4,0.03125,0.03125,False
+Information & requests,verify_my_identity,Draft,104,5,5,0.048077,0.048077,False
+Information & requests,verify_source_of_funds,Check,113,0,0,0.0,0.0,False
+Information & requests,verify_top_up,Check,122,13,12,0.106557,0.098361,False
+Information & requests,visa_or_mastercard,Draft,135,6,5,0.044444,0.037037,False
+Information & requests,why_verify_identity,Check,121,25,25,0.206612,0.206612,False
+Security,card_payment_not_recognised,Draft,168,136,129,0.809524,0.767857,True
+Security,cash_withdrawal_not_recognised,Draft,160,111,109,0.69375,0.68125,True
+Security,compromised_card,Draft,85,30,26,0.352941,0.305882,False
+Security,direct_debit_payment_not_recognised,Draft,182,135,131,0.741758,0.71978,True
+Security,lost_or_stolen_card,Draft,82,10,8,0.121951,0.097561,False
+Security,lost_or_stolen_phone,Check,121,39,33,0.322314,0.272727,False

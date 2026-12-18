@@ -1,0 +1,16 @@
+variant,scope,k,distinct_words,share_of_words,holds
+main,All messages,32,2381,0.01344,True
+main,Failure or delay,32,1289,0.024825,True
+main,Fees & amounts,29,1026,0.028265,True
+main,Information & requests,23,1358,0.016937,True
+main,Security,23,649,0.035439,True
+hidden_words_removed,All messages,65,2346,0.027707,True
+hidden_words_removed,Failure or delay,51,1254,0.04067,True
+hidden_words_removed,Fees & amounts,40,991,0.040363,True
+hidden_words_removed,Information & requests,43,1323,0.032502,True
+hidden_words_removed,Security,29,614,0.047231,True
+without_check_intents,All messages,33,2190,0.015068,True
+without_check_intents,Failure or delay,32,1220,0.02623,True
+without_check_intents,Fees & amounts,27,936,0.028846,True
+without_check_intents,Information & requests,23,1146,0.02007,True
+without_check_intents,Security,23,607,0.037891,True

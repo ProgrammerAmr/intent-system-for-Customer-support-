@@ -1,0 +1,7 @@
+question,check_1,check_2,check_3,check_4,check_5,without_check_intents,verdict,check_3_detail,check_4_detail
+Q1,pass,pass,pass,pass,pass,holds,approved,23 of 23 Failure or delay intents are above the other group's share,"difference 37.0 points, 35.5 under the variant"
+Q2,pass,pass,pass,pass,pass,holds,approved,19 of 23 Failure or delay intents are above the other group's share,"difference 8.8 points, 12.1 under the variant"
+Q3,pass,does not apply,pass,pass,pass,holds,approved,holds in 4 of 4 categories,with hidden words removed it holds in 5 of 5 scopes
+Q4,pass,does not apply,fail,pass,pass,does not apply,reworded,35 of 77 intents have at least 3 words of their own,the rankings share 6 or more words for 12 of 13 compared intents (62 of 77 over all intents)
+Q5,pass,not done,pass,pass,pass,does not apply,reworded,the largest intent pair holds 7 of 77 message pairs,"of the top 5 intent pairs, 3 stay at 0.80 and 3 stay at 0.90"
+Q6,pass,pass,fail,pass,pass,holds,reworded,3 of 12 Fees & amounts intents are above the other group's share,"difference 6.5 points, 6.4 under the variant"

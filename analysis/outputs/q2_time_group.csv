@@ -1,0 +1,6 @@
+category,messages,time,share_time,any_time_kind,share_any_time_kind
+Failure or delay,3082,310,0.100584,519,0.168397
+Fees & amounts,1843,41,0.022246,43,0.023332
+Information & requests,4225,54,0.012781,201,0.047574
+Security,798,52,0.065163,54,0.067669
+All messages,9948,457,0.045939,817,0.082127

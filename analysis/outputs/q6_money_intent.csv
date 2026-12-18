@@ -1,0 +1,78 @@
+category,intent,status,messages,money,money_no_decimals,share_money,share_money_no_decimals
+Failure or delay,Refund_not_showing_up,Draft,162,0,0,0.0,0.0
+Failure or delay,balance_not_updated_after_bank_transfer,Draft,171,0,0,0.0,0.0
+Failure or delay,balance_not_updated_after_cheque_or_cash_deposit,Draft,181,1,1,0.005525,0.005525
+Failure or delay,beneficiary_not_allowed,Draft,156,0,0,0.0,0.0
+Failure or delay,card_arrival,Check,153,0,0,0.0,0.0
+Failure or delay,card_not_working,Draft,111,0,0,0.0,0.0
+Failure or delay,card_swallowed,Draft,61,0,0,0.0,0.0
+Failure or delay,contactless_not_working,Check,35,0,0,0.0,0.0
+Failure or delay,declined_card_payment,Draft,152,0,0,0.0,0.0
+Failure or delay,declined_cash_withdrawal,Draft,172,0,0,0.0,0.0
+Failure or delay,declined_transfer,Draft,132,0,0,0.0,0.0
+Failure or delay,failed_transfer,Draft,136,1,1,0.007353,0.007353
+Failure or delay,pending_card_payment,Draft,159,0,0,0.0,0.0
+Failure or delay,pending_cash_withdrawal,Draft,143,0,0,0.0,0.0
+Failure or delay,pending_top_up,Draft,143,0,0,0.0,0.0
+Failure or delay,pending_transfer,Draft,148,0,0,0.0,0.0
+Failure or delay,pin_blocked,Check,113,0,0,0.0,0.0
+Failure or delay,reverted_card_payment?,Draft,160,0,0,0.0,0.0
+Failure or delay,top_up_failed,Draft,139,0,0,0.0,0.0
+Failure or delay,top_up_reverted,Draft,141,0,0,0.0,0.0
+Failure or delay,transfer_not_received_by_recipient,Draft,171,0,0,0.0,0.0
+Failure or delay,unable_to_verify_identity,Draft,102,0,0,0.0,0.0
+Failure or delay,virtual_card_not_working,Draft,41,0,0,0.0,0.0
+Fees & amounts,card_payment_fee_charged,Draft,187,1,1,0.005348,0.005348
+Fees & amounts,card_payment_wrong_exchange_rate,Draft,167,0,0,0.0,0.0
+Fees & amounts,cash_withdrawal_charge,Draft,177,0,0,0.0,0.0
+Fees & amounts,exchange_charge,Draft,121,0,0,0.0,0.0
+Fees & amounts,exchange_rate,Check,112,0,0,0.0,0.0
+Fees & amounts,extra_charge_on_statement,Draft,166,82,82,0.493976,0.493976
+Fees & amounts,top_up_by_bank_transfer_charge,Draft,111,0,0,0.0,0.0
+Fees & amounts,top_up_by_card_charge,Draft,114,0,0,0.0,0.0
+Fees & amounts,transaction_charged_twice,Draft,175,0,0,0.0,0.0
+Fees & amounts,transfer_fee_charged,Draft,170,0,0,0.0,0.0
+Fees & amounts,wrong_amount_of_cash_received,Check,180,40,38,0.222222,0.211111
+Fees & amounts,wrong_exchange_rate_for_cash_withdrawal,Draft,163,0,0,0.0,0.0
+Information & requests,activate_my_card,Draft,159,0,0,0.0,0.0
+Information & requests,age_limit,Draft,110,0,0,0.0,0.0
+Information & requests,apple_pay_or_google_pay,Check,123,0,0,0.0,0.0
+Information & requests,atm_support,Draft,85,0,0,0.0,0.0
+Information & requests,automatic_top_up,Draft,125,0,0,0.0,0.0
+Information & requests,cancel_transfer,Check,157,0,0,0.0,0.0
+Information & requests,card_about_to_expire,Draft,129,0,0,0.0,0.0
+Information & requests,card_acceptance,Draft,57,0,0,0.0,0.0
+Information & requests,card_delivery_estimate,Draft,112,0,0,0.0,0.0
+Information & requests,card_linking,Draft,139,0,0,0.0,0.0
+Information & requests,change_pin,Draft,120,0,0,0.0,0.0
+Information & requests,country_support,Draft,128,0,0,0.0,0.0
+Information & requests,disposable_card_limits,Draft,121,0,0,0.0,0.0
+Information & requests,edit_personal_details,Draft,120,0,0,0.0,0.0
+Information & requests,exchange_via_app,Draft,118,0,0,0.0,0.0
+Information & requests,fiat_currency_support,Draft,126,0,0,0.0,0.0
+Information & requests,get_disposable_virtual_card,Draft,96,0,0,0.0,0.0
+Information & requests,get_physical_card,Check,106,0,0,0.0,0.0
+Information & requests,getting_spare_card,Draft,129,0,0,0.0,0.0
+Information & requests,getting_virtual_card,Check,98,0,0,0.0,0.0
+Information & requests,order_physical_card,Draft,120,0,0,0.0,0.0
+Information & requests,passcode_forgotten,Check,104,0,0,0.0,0.0
+Information & requests,receiving_money,Draft,95,0,0,0.0,0.0
+Information & requests,request_refund,Draft,169,0,0,0.0,0.0
+Information & requests,supported_cards_and_currencies,Draft,129,0,0,0.0,0.0
+Information & requests,terminate_account,Check,108,0,0,0.0,0.0
+Information & requests,top_up_by_cash_or_cheque,Draft,113,0,0,0.0,0.0
+Information & requests,top_up_limits,Draft,90,0,0,0.0,0.0
+Information & requests,topping_up_by_card,Check,103,0,0,0.0,0.0
+Information & requests,transfer_into_account,Draft,113,0,0,0.0,0.0
+Information & requests,transfer_timing,Draft,128,0,0,0.0,0.0
+Information & requests,verify_my_identity,Draft,104,0,0,0.0,0.0
+Information & requests,verify_source_of_funds,Check,113,0,0,0.0,0.0
+Information & requests,verify_top_up,Check,122,0,0,0.0,0.0
+Information & requests,visa_or_mastercard,Draft,135,0,0,0.0,0.0
+Information & requests,why_verify_identity,Check,121,0,0,0.0,0.0
+Security,card_payment_not_recognised,Draft,168,0,0,0.0,0.0
+Security,cash_withdrawal_not_recognised,Draft,160,11,11,0.06875,0.06875
+Security,compromised_card,Draft,85,0,0,0.0,0.0
+Security,direct_debit_payment_not_recognised,Draft,182,0,0,0.0,0.0
+Security,lost_or_stolen_card,Draft,82,0,0,0.0,0.0
+Security,lost_or_stolen_phone,Check,121,0,0,0.0,0.0

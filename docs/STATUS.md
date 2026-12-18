@@ -2,15 +2,15 @@
 
 Read this first in every session. It shows what is finished, what comes next, and which files to read.
 
-**Next session:** S4b. The six questions tested (S7 may also start)
-**State:** S4a has defined every question's rules. S4b waits for the owner to merge it and label two small samples.
+**Next session:** S5. Tableau tables (S7 may also start)
+**State:** S4b tested the six questions: Q1, Q2 and Q3 approved; Q4, Q5 and Q6 reworded.
 
 ## Project summary
 
 **Where we are**
 - S1 and S2 added the hash-checked raw loader, the audit and the prepared training set: 9,948 messages, 77 intents.
 - S3 added the draft mapping, time rules, log-odds, word-overlap similarity and labelled samples; the mapping is approved.
-- S4a defined the rules and pass rules for the six questions. No results, conclusions, model or app yet.
+- S4 fixed the rules first, then tested the six questions: 3 approved, 3 reworded. No Tableau tables, model or app yet.
 
 **Per session**
 - Setup: contract, `CLAUDE.md` working rules, venv notes (`docs/contract/`, `CLAUDE.md`).
@@ -20,6 +20,7 @@ Read this first in every session. It shows what is finished, what comes next, an
 - S3b Log-odds and similarity: `log_odds.py`, `similarity.py`, `analysis/outputs/`, `analysis/samples/similarity_pairs.csv`, notebook 02 part 2.
 - S3c Smaller samples: `samples.py`, `labels.py`; 260 rows to label.
 - S4a Definitions: `src/analysis/questions.py`, `tests/test_questions.py`, `analysis/samples/negation_rule.csv` and `money_rule.csv`.
+- S4b Questions tested: `exploration.py`, `effects.py`, `analysis/outputs/q*.csv`, `analysis/notebooks/03_exploration.ipynb`, "Questions tested" in `analysis/report.md`.
 
 **Things a new session must know**
 - Raw columns are only `text` and `category`. Values are read as strings and nothing becomes NaN (`load_raw` in `source.py`). Expected SHA-256 hashes live in `EXPECTED_SHA256` in `source.py` and in `data/raw/SOURCE.md`. Raw files keep CRLF line endings. Leak tests skip cells that are exactly an intent label: a label can share a key with a test message.
@@ -28,6 +29,7 @@ Read this first in every session. It shows what is finished, what comes next, an
 - `text_analysis` keeps "don't" as one word. A typed "dont" stays a different word (113 uses against 2,249).
 - The owner fills copies of `analysis/samples/` into `analysis/labels/` and commits them, so scores can be reproduced. Code never writes there.
 - `questions.py` was committed before any result (check 1): change no rule or pass rule after seeing a number. Without the intents `negation_by_name` flags, Q1 keeps 9 of 23 Failure intents.
+- Verdicts are computed in `exploration.py` and saved in `q_checks.csv`; a test keeps the report's summary table equal. Q6 is the weakest: only 3 of 12 Fees intents show an amount more often than other messages. `analysis/labels/README.md` still says all labels were tool-drafted, which is not true of the two skim files.
 - A change to a time rule or `text_analysis` makes the time labels stale, and one to `negation_found` or `money_found` the skim labels. Mapping labels are scored from the label file, so editing `categories.csv` is safe.
 - An approved mapping change goes in one commit: `categories.csv`, the same rows in `03`, the counts in `test_mapping_counts`, and the samples rebuilt by `analysis.build`. Tests fail until all four agree; do not loosen them.
 - Time counts are 207 / 260 / 388, below the contract's preliminary 287 / 274 / 439. The cause is not found: the contract's exploratory code is not in the repo. Do not change rules to match. `analysis.build` also writes `analysis/outputs/`. Splitting apostrophes reproduces the contract's similarity counts, so lower counts come from that rule.
@@ -46,7 +48,7 @@ States: `Not started`, `Planning`, `Approved`, `In review`, `Merged`.
 | S3b. Log-odds and similarity | Merged | S3a merged | 02: methods and definitions, decisions |
 | S3c. Smaller label samples | Merged | S3b merged | 02: time expressions; 03: how to approve |
 | S4a. Question definitions | Merged | S3a to S3c merged, owner's labels done | 02: questions, methods, test data policy |
-| S4b. Questions tested | Not started | S4a merged, skim samples labelled or declined | 02: questions, methods; 03: how to approve |
+| S4b. Questions tested | Merged | S4a merged, skim samples labelled or declined | 02: questions, methods; 03: how to approve |
 | S5. Tableau tables | Not started | S4b merged | 02: Tableau workbook |
 | S6. Data report | Not started | S5 merged, dashboards built by the owner | 02: all; 04: expected outputs |
 | S7. Thin NLP version | Not started | S2 merged | 01: inputs and outputs, data and ML plan, architecture |
@@ -61,15 +63,14 @@ What each session delivers and leaves out is in [05-build-plan.md](contract/05-b
 
 ## Waiting on the owner
 
-- [ ] Skim the pairs in `analysis/samples/similarity_pairs.csv`
-- [ ] Label `negation_rule.csv` and `money_rule.csv` (20 rows each), or decline, before S4b
+- [ ] Confirm the reading of `similarity_pairs.csv`, if Q5 should be validated
 - [ ] Data Analysis submission deadline
 - [ ] NLP submission deadline
 - [ ] NLP instructor allows NLTK and scikit-learn
 - [ ] Both instructors know the courses share a dataset and repository
 - [ ] Each course's policy on AI coding tools
 
-Only the two skim samples affect S4b: a declined one is reported as "check 2 not done".
+None of these blocks S5. Dashboards use approved findings, or reworded ones in their narrowed wording.
 
 ## Decision log
 
@@ -115,6 +116,10 @@ Add one row for each approved decision that changes or settles the contract.
 | 2026-12-19 | Owner | `negation_by_name` also treats "unable" as negation | `unable_to_verify_identity` says "cannot" by definition |
 | 2026-12-19 | Owner | Pass rules for checks 3 and 4 are written in `questions.py` before any result | A verdict cannot be fitted to the numbers |
 | 2026-12-19 | S4a | Q1 and Q2 compare Failure or delay with Information & requests, Q6 Fees & amounts with all others; Q3 tests "under 5% of distinct words cover half of all uses" | A one-intent group cannot test check 3, and Q3 needed a testable statement. Approved by merging S4a |
+| 2026-12-19 | Owner | Verdicts: approved if every check that applies passes; reworded if check 4 passes but check 2 is not done, check 3 fails or the finding needs the Check intents; dropped if check 4 fails or check 2 is below 90% | 02 gives no rule for "reworded". Approved before any result |
+| 2026-12-19 | Owner | Check 2 does not apply to Q3 and Q4; for Q5 it needs the owner's confirmed reading of the pairs (not done) | Q3 and Q4 only count words |
+| 2026-12-19 | Owner | A finding disappears without the Check intents if the sign flips, the interval includes 0 or check 3 starts to fail | 03 step 4 did not define it |
+| 2026-12-19 | Owner | The negation and money samples were labelled by the owner alone | The report must say how each label was made |
 
 ## Updating this file
 
