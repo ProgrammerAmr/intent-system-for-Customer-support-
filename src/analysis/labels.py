@@ -20,6 +20,7 @@ from analysis.time_rules import KINDS
 
 ANSWERS = ("yes", "no")
 TIME_TARGET = 0.90
+RULE_TARGET = 0.90
 MAPPING_TARGET = 0.70
 
 
@@ -60,6 +61,22 @@ class TimeScore(NamedTuple):
     @property
     def accepted(self) -> bool:
         return self.share >= TIME_TARGET
+
+
+class RuleScore(NamedTuple):
+    """Precision of one rule on its skim sample."""
+
+    correct: int
+    total: int
+    wrong: pd.DataFrame
+
+    @property
+    def share(self) -> float:
+        return self.correct / self.total
+
+    @property
+    def accepted(self) -> bool:
+        return self.share >= RULE_TARGET
 
 
 def _read(path: Path, needed: set[str]) -> pd.DataFrame:
@@ -232,6 +249,16 @@ def score_time(labelled: pd.DataFrame) -> TimeScore:
         per_kind=per_kind,
         missed=unmatched.loc[unmatched["label"] == "yes", ["message_id", "note"]],
         unmatched=len(unmatched),
+    )
+
+
+def score_rule(labelled: pd.DataFrame) -> RuleScore:
+    """Score a fully labelled skim sample, where every row is a match."""
+    yes = labelled["label"] == "yes"
+    return RuleScore(
+        correct=int(yes.sum()),
+        total=len(labelled),
+        wrong=labelled.loc[~yes, ["message_id", "note"]],
     )
 
 

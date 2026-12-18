@@ -11,6 +11,7 @@ from pathlib import Path
 import pandas as pd
 
 from analysis.categories import CATEGORY_RULES
+from analysis.questions import money_found, negation_found
 from analysis.similarity import THRESHOLDS, overlap_pairs
 from analysis.time_rules import time_kinds
 from banking_data.prepare import write_csv
@@ -20,15 +21,21 @@ SAMPLES_DIR = ROOT / "analysis" / "samples"
 MAPPING_FILE = "mapping_review.csv"
 TIME_FILE = "time_rules.csv"
 PAIRS_FILE = "similarity_pairs.csv"
+NEGATION_FILE = "negation_rule.csv"
+MONEY_FILE = "money_rule.csv"
+# Sample file -> the rule of 02 it checks.
+RULE_FILES = {NEGATION_FILE: "negation", MONEY_FILE: "money"}
 
 SEED = 2026
 PER_CHECK_INTENT = 10
 PER_TIME_GROUP = 50
+PER_RULE = 20
 
 MAPPING_COLUMNS = [
     "message_id", "category", "status", "rule", "intent", "text", "label", "note",
 ]
 TIME_COLUMNS = ["message_id", "group", "question", "kinds", "text", "label", "note"]
+RULE_COLUMNS = ["message_id", "group", "question", "found", "text", "label", "note"]
 PAIR_SAMPLE_COLUMNS = [
     "setting", "pair_id", "score", "band",
     "id_a", "intent_a", "text_a", "id_b", "intent_b", "text_b",
@@ -36,6 +43,21 @@ PAIR_SAMPLE_COLUMNS = [
 QUESTIONS = {
     "matched": "Are all the kinds shown really in the message?",
     "unmatched": "Did the rules miss a time expression?",
+}
+
+# Rule -> the column it reads, the function that matches, what "yes" means.
+RULES = {
+    "negation": (
+        "text_analysis",
+        negation_found,
+        "Yes = the message really contains a negation word used as negation.",
+    ),
+    "money": (
+        "text_display",
+        money_found,
+        "Yes = the matched text is an amount of money. "
+        "If several are shown, all of them are.",
+    ),
 }
 
 
@@ -105,6 +127,35 @@ def time_sample(prepared: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows, columns=TIME_COLUMNS)
 
 
+def rule_sample(prepared: pd.DataFrame, name: str) -> pd.DataFrame:
+    """Draw 20 messages that one rule matches, to check what it finds.
+
+    Only matches are drawn: money is rare, so unmatched messages would nearly
+    all be right. What a rule misses is therefore not measured.
+    """
+    column, find, question = RULES[name]
+    by_id = prepared.set_index("message_id")
+    found = {
+        message_id: matches
+        for message_id, text in by_id[column].items()
+        if (matches := find(text))
+    }
+    rows = [
+        {
+            "message_id": message_id,
+            "group": name,
+            "question": question,
+            # In brackets, so a spreadsheet keeps "12.50" as typed.
+            "found": " ".join(f"[{match}]" for match in found[message_id]),
+            "text": by_id.at[message_id, "text_display"],
+            "label": "",
+            "note": "",
+        }
+        for message_id in _draw(list(found), PER_RULE, name)
+    ]
+    return pd.DataFrame(rows, columns=RULE_COLUMNS)
+
+
 def band(score: float) -> str:
     """Name the threshold band of a score of at least the lowest threshold."""
     low, middle, high = THRESHOLDS
@@ -143,10 +194,11 @@ def pair_sample(
 def write_samples(
     prepared: pd.DataFrame, categories: pd.DataFrame, out_dir: Path = SAMPLES_DIR
 ) -> dict[str, pd.DataFrame]:
-    """Write both sample files and return them by file name."""
+    """Write the sample files to label and return them by file name."""
     samples = {
         MAPPING_FILE: mapping_sample(prepared, categories),
         TIME_FILE: time_sample(prepared),
+        **{file: rule_sample(prepared, name) for file, name in RULE_FILES.items()},
     }
     out_dir.mkdir(parents=True, exist_ok=True)
     for name, frame in samples.items():

@@ -12,6 +12,8 @@ Editing `categories.csv` after labelling is expected and safe: the mapping score
 | --- | --: |
 | `time_rules.csv` | 100: 50 matched and 50 unmatched |
 | `mapping_review.csv` | 160: 10 for each of the 16 intents marked Check |
+| `negation_rule.csv` | 20 matched |
+| `money_rule.csv` | 20 matched |
 
 If you mark another intent Check after labelling, the build lists it as not labelled. It needs 10 new rows.
 
@@ -31,6 +33,8 @@ Then run `python -m analysis.build` from the repository root to see the progress
 | `mapping_review.csv` | Does the message fit the rule in the `rule` column? | What the message is about instead |
 | `time_rules.csv`, group `matched` | Are **all** the kinds shown really in the message? | Which kind is wrong |
 | `time_rules.csv`, group `unmatched` | Did the rules **miss** a time expression? | The words that were missed |
+| `negation_rule.csv` | Does the message really contain a negation word used as negation? | What the word means instead |
+| `money_rule.csv` | Is the matched text (all of it, if several) an amount of money? | What the number is instead |
 
 The three kinds:
 
