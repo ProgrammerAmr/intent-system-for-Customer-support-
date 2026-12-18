@@ -1,0 +1,101 @@
+message_id,group,question,kinds,text,label,note
+train-00130,matched,Are all the kinds shown really in the message?,timing_question,How long will it be to get this new card?,yes,Timing question: asks how long card delivery takes.
+train-00442,matched,Are all the kinds shown really in the message?,time_point,Please check my payment from last Saturday as I feel I have been overcharged on the exchange rate. Thank you.,yes,Explicit time point: last Saturday.
+train-00776,matched,Are all the kinds shown really in the message?,timing_question,How long will my cash withdrawal take,yes,Timing question: asks withdrawal duration.
+train-00844,matched,Are all the kinds shown really in the message?,timing_question,How long will my ATM withdrawal be pending?,yes,Timing question: asks how long withdrawal remains pending.
+train-00846,matched,Are all the kinds shown really in the message?,stated_duration,Its been several days and my cash withdrawal is still pending. Why?,yes,Stated duration: several days.
+train-00852,matched,Are all the kinds shown really in the message?,time_point,Please cancel the latest ATM charge on my card as my card was declined earlier today and I did not receive that cash.,yes,Explicit time point: earlier today.
+train-01034,matched,Are all the kinds shown really in the message?,timing_question,When shipped to the US how long is delivery time?,yes,Timing question: asks delivery duration.
+train-01058,matched,Are all the kinds shown really in the message?,timing_question,How long will it take my card to get here?,yes,Timing question: asks when the card will arrive.
+train-01062,matched,Are all the kinds shown really in the message?,timing_question,How long will it take to deliver to the US?,yes,Timing question: asks delivery duration.
+train-01076,matched,Are all the kinds shown really in the message?,timing_question,When will it get delivered?,yes,Timing question: asks when delivery will happen.
+train-01088,matched,Are all the kinds shown really in the message?,timing_question,How long does it take to receive my card?,yes,Timing question: asks how long card delivery takes.
+train-01089,matched,Are all the kinds shown really in the message?,timing_question,How long until the card arrives?,yes,Timing question: asks time until card arrival.
+train-01104,matched,Are all the kinds shown really in the message?,timing_question,how long does it take to get my card i am in a rush,yes,Timing question: asks how long; urgency is also expressed.
+train-01316,matched,Are all the kinds shown really in the message?,time_point,There is something wrong with my card. Tried to use it a few times today in different places and it just didn't work. The transactions I tried to make were really small so not sure what's going on,yes,Explicit time point: today.
+train-01990,matched,Are all the kinds shown really in the message?,timing_question,How long does it take for my top up to clear?,yes,Timing question: asks when a top-up will clear.
+train-02061,matched,Are all the kinds shown really in the message?,time_point,"new customer and filling gas for the first time today, not working,",yes,Explicit time point: today.
+train-02076,matched,Are all the kinds shown really in the message?,timing_question,I've been waiting for over an hour for a top up to go through. How long is this supposed to take? I really need this money.,yes,Stated duration: over an hour; also asks how long.
+train-02224,matched,Are all the kinds shown really in the message?,time_point,Help please! My rent payment is coming out tomorrow and I made a payment mistake yesterday! Can you put in in the correct account?,yes,Explicit time points: tomorrow and yesterday.
+train-02719,matched,Are all the kinds shown really in the message?,time_point,I made a transfer the day before yesterday within this country. It is still not showing up at all. I have double-checked and the account number is certainly right. I've actually type this multiple times. can you look into what is going on here?,yes,Explicit time point: the day before yesterday.
+train-02722,matched,Are all the kinds shown really in the message?,stated_duration,I sent money and the recipient has not received their money after two weeks.,yes,Stated duration: two weeks.
+train-02769,matched,Are all the kinds shown really in the message?,stated_duration,My new landlord says he hasn't received the rent payment that I transferred a couple days ago. I've already checked the account numbers and they are correct. Can you tell me what's going on with this transaction that the transfer isn't showing up on my landlord's end?,yes,Stated duration: a couple days ago.
+train-02802,matched,Are all the kinds shown really in the message?,time_point,I've checked multiple times to make sure the account number listed is the right one after attempting to make a transfer within the country the day before yesterday. The transfer is still not available so can you please find out what is going on?,yes,Explicit time point: the day before yesterday.
+train-02836,matched,Are all the kinds shown really in the message?,timing_question,How long will it be before the person I sent money to is able to see it?,yes,Timing question: asks when the recipient will see the money.
+train-02852,matched,Are all the kinds shown really in the message?,stated_duration,"I just transferred my friend money, but she hasn't received it yet, and it's been a few hours. Can you tell me when to expect it to go through?",yes,Stated duration: a few hours; asks when it will go through.
+train-02861,matched,Are all the kinds shown really in the message?,timing_question,How long will a transaction to a friend take?,yes,Timing question: asks how long a transaction takes.
+train-03357,matched,Are all the kinds shown really in the message?,stated_duration,I made a cash deposit a few days ago and it's still not reflected in my account. Do you know what might have happened?,yes,Stated duration: a few days ago.
+train-03373,matched,Are all the kinds shown really in the message?,stated_duration,I sent you a cheque a few days ago and I noticed that nothing has happened yet. Can you tell me the status of my cheque please?,yes,Stated duration: a few days ago.
+train-03377,matched,Are all the kinds shown really in the message?,stated_duration,My cash deposit from a week ago is still not in my account. Can you help me please?,yes,Stated duration: a week ago.
+train-03447,matched,Are all the kinds shown really in the message?,stated_duration,Why am I still not able to see the money I deposited a week ago? This is urgent!!,yes,Stated duration: a week ago.
+train-04661,matched,Are all the kinds shown really in the message?,stated_duration,I was just going over my transactions for the past couple of months and noticed a large type charge that I know I did not make. Even though it's been a while can I please still dispute this?,yes,Stated duration: a couple of months ago.
+train-04707,matched,Are all the kinds shown really in the message?,stated_duration,"Recently, a few weeks ago there was a transaction made on my account by some seller that I don't recognize. I am very certain that didn't happen and will like for you to trace back to make sure.",yes,Stated duration: a few weeks ago.
+train-04802,matched,Are all the kinds shown really in the message?,stated_duration,looking back on my transactions from a couple of months ago I have noticed a charge that is fairly large that I'm certain was not completed by me. I know it has been a while but can I please dispute this charge?,yes,Stated duration: a couple of months ago.
+train-05043,matched,Are all the kinds shown really in the message?,time_point,I tried to use the ATM today but it would not accept my card.,yes,Explicit time point: today.
+train-05153,matched,Are all the kinds shown really in the message?,time_point,My purchases from this morning are showing up as payment pending. Can you tell me why?,yes,Explicit time point: this morning.
+train-05794,matched,Are all the kinds shown really in the message?,stated_duration,"Can you let me know where my refund money is? I requested a refund a few days back, but it's not showing up yet. Do you guys have the money yet? Maybe it's just not in my account. Let me know when it will become available, please.",yes,Stated duration: a few days ago; also asks when funds become available.
+train-05831,matched,Are all the kinds shown really in the message?,timing_question,When will a refund post to my account?,yes,Timing question: asks when refund will post.
+train-06602,matched,Are all the kinds shown really in the message?,timing_question,I am yet to receive the money in my account how long will this take?,yes,Timing question: asks how long until money arrives.
+train-06611,matched,Are all the kinds shown really in the message?,timing_question,How long will an urgent transfer from China take?,yes,Timing question: asks transfer duration.
+train-06617,matched,Are all the kinds shown really in the message?,timing_question,How long does a transfer take to reach one's account.,yes,Timing question: asks how long a transfer takes.
+train-06662,matched,Are all the kinds shown really in the message?,timing_question,When will the money from a transfer be made available on my account?,yes,Timing question: asks when funds become available.
+train-06667,matched,Are all the kinds shown really in the message?,timing_question,How long will it take the money to appear in my account?,yes,Timing question: asks how long until funds appear.
+train-06680,matched,Are all the kinds shown really in the message?,timing_question,How long will it take to transfer something to China urgently?,yes,Timing question: asks transfer duration.
+train-06689,matched,Are all the kinds shown really in the message?,timing_question,How long will it take to transfer something from China?,yes,Timing question: asks transfer duration.
+train-06703,matched,Are all the kinds shown really in the message?,timing_question,How long does it take to get money from Europe?,yes,Timing question: asks how long receiving money takes.
+train-08571,matched,Are all the kinds shown really in the message?,time_point,I am having a huge problem with my card being declined and it's really important that I top-up today. Would you please look into this further and let me know how I can get this fixed?,yes,Explicit time point: today.
+train-08593,matched,Are all the kinds shown really in the message?,stated_duration,I tried to charge my card but it was declined. A couple days ago I was able to charge it and it was accepted. Is something wrong? Will you double check for me please?,yes,Stated duration: a couple of days ago.
+train-08637,matched,Are all the kinds shown really in the message?,timing_question,How soon will my balance be updated to reflect my transfer?,yes,Timing question: asks when balance will be updated.
+train-08710,matched,Are all the kinds shown really in the message?,timing_question,I need to know if everything is okay here. After making a transfer from a UK account it doesn't show up. How long does this normally take to process?,yes,Timing question: asks normal processing duration.
+train-08778,matched,Are all the kinds shown really in the message?,timing_question,How long do I have to wait until the transferred money shows up?,yes,Timing question: asks how long to wait.
+train-09261,matched,Are all the kinds shown really in the message?,timing_question,How long does it take to activate my card?,yes,Timing question: asks how long card activation takes.
+train-00067,unmatched,Did the rules miss a time expression?,,Will I have to wait much longer for my new card to arrive?,yes,Timing question: asks whether the wait for card delivery will continue.
+train-00664,unmatched,Did the rules miss a time expression?,,Why is there a pending hold on one pound on my statement?,no,Pending hold describes a transaction status; no explicit time reference.
+train-00850,unmatched,Did the rules miss a time expression?,,Why is my cash still pending that I put in ATM?,no,Pending cash describes a status; no duration or time point is given.
+train-00947,unmatched,Did the rules miss a time expression?,,"I'm interested in using fiat currencies, which do you support?",no,General question about supported currencies; no time reference.
+train-01011,unmatched,Did the rules miss a time expression?,,Can I get my card fast tracked?,yes,"Fast-tracked request expresses a need for faster delivery, but gives no exact time."
+train-01045,unmatched,Did the rules miss a time expression?,,I ordered my card and it isn't here yet. I need it ASAP. When can I expect to get it?,yes,ASAP and 'when can I expect' express urgency and ask about timing.
+train-01092,unmatched,Did the rules miss a time expression?,,i need to add express delivery if that's an option,yes,Express delivery implies faster delivery; no exact time is stated.
+train-01220,unmatched,Did the rules miss a time expression?,,Can it automatically top up my account?,no,"Automatic top-up is about frequency/automation in general, not a stated time."
+train-01275,unmatched,Did the rules miss a time expression?,,How do I check security settings on my card?,no,Asks about security settings; no time reference.
+train-01305,unmatched,Did the rules miss a time expression?,,What's wrong with my card? The clerk at the grocery store said it was declined.,no,Card decline issue with no time point or duration.
+train-01506,unmatched,Did the rules miss a time expression?,,"My wallet was stolen, along with my cards. How do I put a freeze on my cards and order a new one?",no,Reports theft and asks for actions; no time reference.
+train-01883,unmatched,Did the rules miss a time expression?,,How much will it cost me for a SEPA transfer?,no,"Asks about transfer cost, not timing."
+train-01900,unmatched,Did the rules miss a time expression?,,Will I be charged for receiving the money?,no,"Asks about receiving fees, not timing."
+train-02202,unmatched,Did the rules miss a time expression?,,I made a transfer into my account and now I need to cancel it,no,Asks to cancel a transfer; no time reference.
+train-02672,unmatched,Did the rules miss a time expression?,,Why have I been charged a small fee to use my card?,no,"Asks about a card fee, not timing."
+train-02815,unmatched,Did the rules miss a time expression?,,My transfer hasn't arrived,no,Transfer not arrived describes status but gives no time point or duration.
+train-02891,unmatched,Did the rules miss a time expression?,,can i top up from a usa credit card,no,"Asks about top-up payment method, not timing."
+train-03097,unmatched,Did the rules miss a time expression?,,Is there anywhere I can't use my card?,no,"Asks where the card can be used, not timing."
+train-03108,unmatched,Did the rules miss a time expression?,,WHAT IS THE ATMOSPHERE OF IT,no,No interpretable time reference.
+train-03456,unmatched,Did the rules miss a time expression?,,My cheque is slow to cash,yes,"'Slow to cash' expresses a qualitative delay, without an exact duration."
+train-03709,unmatched,Did the rules miss a time expression?,,I need to update my demographics.,no,Demographic update request; no time reference.
+train-03861,unmatched,Did the rules miss a time expression?,,Why am I being asked to verify my identity?,no,Identity verification question; no time reference.
+train-03902,unmatched,Did the rules miss a time expression?,,Why isn't my id verified?,no,Verification failure question; no time reference.
+train-04128,unmatched,Did the rules miss a time expression?,,would a visa or mastercard be more suited to me?,no,Asks for a product recommendation; no time reference.
+train-04585,unmatched,Did the rules miss a time expression?,,Which ATMs accept Mastercard?,no,Asks which ATMs accept Mastercard; no time reference.
+train-04668,unmatched,Did the rules miss a time expression?,,A direct debit appears in the app but I didn't authorize it.,no,Unauthorized direct debit report; no time reference.
+train-04859,unmatched,Did the rules miss a time expression?,,I am entering my passcode but getting an error.,no,Passcode error report; no time reference.
+train-04923,unmatched,Did the rules miss a time expression?,,"i needed money for a night out with the girls but i was declined, why?",yes,"'Night out' refers to a time period, but not necessarily the transaction time."
+train-05004,unmatched,Did the rules miss a time expression?,,totally unacceptable. I'm stranded with no cash because the ATM wouldn't give me any money!,no,Describes being stranded without cash; no explicit time reference.
+train-05068,unmatched,Did the rules miss a time expression?,,My card wont work at an ATM,no,ATM card problem; no time reference.
+train-05348,unmatched,Did the rules miss a time expression?,,"I cannot find my phone, what should I do?",no,Lost phone question; no time reference.
+train-05493,unmatched,Did the rules miss a time expression?,,"the product is not working, can I get a refund?",no,Refund request for a product issue; no time reference.
+train-05798,unmatched,Did the rules miss a time expression?,,My refund isn't showing up on my statement.,no,Refund status question; no duration or time point is stated.
+train-05886,unmatched,Did the rules miss a time expression?,,Explain why my card payment wouldn't go through.,no,Asks why a card payment failed; no time reference.
+train-06090,unmatched,Did the rules miss a time expression?,,I did a transfer but it is still pending.,no,"Transfer pending describes a status, but no explicit time reference."
+train-06115,unmatched,Did the rules miss a time expression?,,there is a transfer pending.,no,Pending transfer status only; no duration or time point.
+train-06938,unmatched,Did the rules miss a time expression?,,Change my pin?,no,PIN change request; no time reference.
+train-06962,unmatched,Did the rules miss a time expression?,,I would like to change the the PIN on my card.,no,PIN change request; no time reference.
+train-07181,unmatched,Did the rules miss a time expression?,,"I made a transfer and the receiver said an amount was received, but less than the right amount. I now have to transfer more to get the remainder to the receiver. Can you tell me about this. What's been going on?",no,Describes a transfer amount discrepancy; no time reference.
+train-08125,unmatched,Did the rules miss a time expression?,,At which locations can I order a card?,no,Asks where a card can be ordered; no time reference.
+train-08199,unmatched,Did the rules miss a time expression?,,Can I use my virtual card for recurring monthly payments?,yes,'Recurring monthly' explicitly expresses a time frequency.
+train-08487,unmatched,Did the rules miss a time expression?,,I believe my top up has failed,no,Failed top-up report; no time reference.
+train-09201,unmatched,Did the rules miss a time expression?,,I would like to activate my card.,no,Card activation request; no time reference.
+train-09217,unmatched,Did the rules miss a time expression?,,Can you activate my card pls,no,Card activation request; no time reference.
+train-09270,unmatched,Did the rules miss a time expression?,,what are the steps to activate my card?,no,Asks for activation steps; no time reference.
+train-09486,unmatched,Did the rules miss a time expression?,,I got a strange fee when I used the ATM.,no,ATM fee issue; no time reference.
+train-09545,unmatched,Did the rules miss a time expression?,,Tell me what I should do after my card expires.,yes,'After my card expires' expresses a temporal relationship.
+train-09691,unmatched,Did the rules miss a time expression?,,"I received my American Express in Apple Pay, is there a reason why top up is not functioning properly?",no,Top-up issue with Apple Pay; no time reference.
+train-09897,unmatched,Did the rules miss a time expression?,,How does a US resident go about acquiring a new card?,no,Asks how to acquire a card; no time reference.
+train-09997,unmatched,Did the rules miss a time expression?,,I live in the US and I would like to get a card. How do I go about getting one?,no,Asks how to get a card; no time reference.

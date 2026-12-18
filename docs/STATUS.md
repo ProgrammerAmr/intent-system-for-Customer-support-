@@ -2,15 +2,15 @@
 
 Read this first in every session. It shows what is finished, what comes next, and which files to read.
 
-**Next session:** S4. Exploration, blocked on the owner's labels and mapping approval (S7 may also start)
-**State:** S3 is merged (S3a, S3b and S3c). S3c made the samples to label smaller.
+**Next session:** S4. Exploration (S7 may also start)
+**State:** S3 is done: the labels are in and the category mapping is approved.
 
 ## Project summary
 
 **Where we are**
 - S1 added the package folders, the raw Banking77 files and a hash-checked loader, with tests.
 - S2 added the audit and the prepared training set: 9,948 messages, 77 intents.
-- S3 added the draft mapping, time rules, log-odds, word-overlap similarity and samples to read. No conclusions, model or app yet.
+- S3 added the draft mapping, time rules, log-odds, word-overlap similarity and labelled samples; the mapping is approved. No conclusions, model or app yet.
 
 **Per session**
 - Setup: contract, `CLAUDE.md` working rules, venv notes (`docs/contract/`, `CLAUDE.md`).
@@ -31,7 +31,7 @@ Read this first in every session. It shows what is finished, what comes next, an
 - An approved mapping change goes in one commit: `categories.csv`, the same rows in `03`, the counts in `test_mapping_counts`, and the samples rebuilt by `analysis.build`. Tests fail until all four agree; do not loosen them.
 - Time counts are 207 / 260 / 388, below the contract's preliminary 287 / 274 / 439. The cause is not found: the contract's exploratory code is not in the repo. Do not change rules to match.
 - `analysis.build` also writes `analysis/outputs/`. Splitting apostrophes reproduces the contract's similarity counts, so lower counts come from that rule.
-- S6's report must state the sample sizes (50 + 50 time rows, 10 per Check intent) and that the 61 Draft intents were not re-read.
+- S6's report must state the sample sizes (50 + 50 time rows, 10 per Check intent), that the 61 Draft intents were not re-read, and that the labels were drafted by a tool and then reviewed and corrected by the owner (never "hand labels"). On time rules: 50 of 50 matches were correct. Most of the 8 "missed" messages are outside the three kinds; train-01045 ("when can I expect") is a real gap in the timing-question rule.
 - Until S5 is merged, a pull request needs a passing GitHub "tests" check on both Windows and Ubuntu (`.github/workflows/tests.yml`).
 
 ## Sessions
@@ -60,15 +60,7 @@ What each session delivers and leaves out is in [05-build-plan.md](contract/05-b
 
 ## Waiting on the owner
 
-Before S4:
-
-- [ ] Label `time_rules.csv` (100 rows) into `analysis/labels/`
-- [ ] Label `mapping_review.csv` (160 rows) into `analysis/labels/`
-- [ ] Skim the pairs in `analysis/samples/similarity_pairs.csv`
-- [ ] Approve the category mapping
-
-Other:
-
+- [ ] Skim the pairs in `analysis/samples/similarity_pairs.csv` (does not block S4)
 - [ ] Data Analysis submission deadline
 - [ ] NLP submission deadline
 - [ ] NLP instructor allows NLTK and scikit-learn
@@ -114,6 +106,8 @@ Add one row for each approved decision that changes or settles the contract.
 | 2026-12-18 | S3b | An overlap pair comes from a closest message with another intent; it is stored once | Matches the contract's unit |
 | 2026-12-18 | S3b | Scores are rounded to 6 decimals before ranking, ties and thresholds (`>=`) | Same files on Linux and Windows |
 | 2026-12-18 | Owner | Smaller samples: 50 + 50 time messages, and 10 for each of the 16 Check intents only; targets stay 90% and 70% | Time. The evidence is weaker and the report must say so |
+| 2026-12-19 | Owner | The label files were drafted by a tool and then reviewed and corrected by the owner. The report must describe them this way, never as hand labels | States how the evidence was made |
+| 2026-12-19 | Owner | The category mapping is approved as drafted; no category changes | All 16 Check intents scored at least 7 of 10 |
 
 ## Updating this file
 

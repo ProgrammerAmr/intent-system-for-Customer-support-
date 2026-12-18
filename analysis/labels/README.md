@@ -1,4 +1,6 @@
-# Labels filled in by hand
+# Labels reviewed by the owner
+
+The labels were drafted by a tool and then reviewed and corrected by the owner. The report must describe them this way, never as hand labels.
 
 Only the owner writes label files here. Code reads them and never changes them. Commit them, so the scores can be reproduced.
 
