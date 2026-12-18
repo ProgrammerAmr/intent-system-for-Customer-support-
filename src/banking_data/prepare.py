@@ -171,6 +171,18 @@ def prepare(train: pd.DataFrame, test: pd.DataFrame) -> Prepared:
     )
 
 
+def load_prepared(path: Path = PREPARED_DIR / "train_prepared.csv") -> pd.DataFrame:
+    """Read the prepared training set with every value as a string."""
+    return pd.read_csv(path, encoding="utf-8", dtype=str, keep_default_na=False)
+
+
+def write_csv(frame: pd.DataFrame, path: Path, encoding: str = "utf-8") -> None:
+    """Write a CSV file with the same bytes on Linux and Windows."""
+    # pandas would otherwise end lines the system's way ("\r\n" on Windows),
+    # and the same data would give different bytes.
+    frame.to_csv(path, index=False, encoding=encoding, lineterminator="\n")
+
+
 def write_outputs(result: Prepared, out_dir: Path = PREPARED_DIR) -> None:
     """Write the three CSV files with the same bytes on Linux and Windows."""
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -180,9 +192,7 @@ def write_outputs(result: Prepared, out_dir: Path = PREPARED_DIR) -> None:
         "removed_rows.csv": result.removed,
     }
     for name, frame in files.items():
-        # pandas would otherwise end lines the system's way ("\r\n" on
-        # Windows), and the same data would give different bytes.
-        frame.to_csv(out_dir / name, index=False, encoding="utf-8", lineterminator="\n")
+        write_csv(frame, out_dir / name)
 
 
 def main() -> None:

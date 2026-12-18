@@ -294,20 +294,42 @@ def test_no_test_text_in_audit_summary(test_keys, labels):
     assert leaks == 0
 
 
-def test_no_test_text_in_notebook_or_report(test_keys, labels):
-    path = ROOT / "analysis" / "notebooks" / "01_audit.ipynb"
-    notebook = json.loads(path.read_text(encoding="utf-8"))
+NOTEBOOKS = sorted((ROOT / "analysis" / "notebooks").glob("*.ipynb"))
+ANALYSIS_CSV = sorted(
+    path
+    for folder in ("samples", "outputs")
+    for path in (ROOT / "analysis" / folder).glob("*.csv")
+)
+
+
+@pytest.mark.parametrize("path", ANALYSIS_CSV, ids=lambda path: path.name)
+def test_no_test_text_in_analysis_csv(path, test_keys, labels):
+    frame = pd.read_csv(path, encoding="utf-8-sig", dtype=str, keep_default_na=False)
+    cells = [cell for column in frame for cell in frame[column]]
+
+    leaks = count_leaks(cells, test_keys, labels)
+
+    assert leaks == 0
+
+
+@pytest.mark.parametrize(
+    "path", [*NOTEBOOKS, ROOT / "analysis" / "report.md"], ids=lambda path: path.name
+)
+def test_no_test_text_in_notebook_or_report(path, test_keys, labels):
     cells: list[str] = []
-    prose = [(ROOT / "analysis" / "report.md").read_text(encoding="utf-8")]
-    for cell in notebook["cells"]:
-        prose.append("".join(cell["source"]))
-        for output in cell.get("outputs", []):
-            data = output.get("data", {})
-            html = TableCells()
-            html.feed("".join(data.get("text/html", [])))
-            cells.extend(html.cells)
-            plain = "".join(output.get("text", data.get("text/plain", [])))
-            cells.extend(plain.splitlines())
+    if path.suffix == ".ipynb":
+        prose = []
+        for cell in json.loads(path.read_text(encoding="utf-8"))["cells"]:
+            prose.append("".join(cell["source"]))
+            for output in cell.get("outputs", []):
+                data = output.get("data", {})
+                html = TableCells()
+                html.feed("".join(data.get("text/html", [])))
+                cells.extend(html.cells)
+                plain = "".join(output.get("text", data.get("text/plain", [])))
+                cells.extend(plain.splitlines())
+    else:
+        prose = [path.read_text(encoding="utf-8")]
     for text in prose:
         cells.extend(re.findall(r'"([^"\n]+)"', text))
         cells.extend(text.splitlines())

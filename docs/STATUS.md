@@ -2,32 +2,35 @@
 
 Read this first in every session. It shows what is finished, what comes next, and which files to read.
 
-**Next session:** S3. Mapping and text rules (S7 may also start)
-**State:** waiting for its plan. S2 added the audit, the prepared training data and the change log.
+**Next session:** S3b. Log-odds and word-overlap similarity, after S3a is merged (S7 may also start)
+**State:** S3a is in review. The owner can start labelling.
 
 ## Project summary
 
 **Where we are**
-- The repo has the contract, the working rules and the virtual environment setup notes.
 - S1 added the package folders, the raw Banking77 files and a hash-checked loader, with tests.
 - S2 added the audit and the prepared training set: 9,948 messages, 77 intents.
-- No mapping, model or app exists yet.
+- S3a added the draft category mapping, the time rules and the samples to label. No model or app exists yet.
 
 **Per session**
 - Setup: contract, `CLAUDE.md` working rules, venv notes (`docs/contract/`, `CLAUDE.md`).
 - S1 Setup and raw data: loader `src/banking_data/source.py`, raw files `data/raw/train.csv` and `test.csv`, provenance `data/raw/SOURCE.md`, tests in `tests/`.
 - S2 Audit and preparation: `text.py`, `audit.py`, `prepare.py`, `data/prepared/`, `analysis/notebooks/01_audit.ipynb`, `analysis/report.md`.
+- S3a Mapping and time rules: `src/analysis/` (`categories.csv`, `time_rules.py`, `samples.py`, `labels.py`, `build.py`), `analysis/samples/`, `analysis/notebooks/02_mapping_and_rules.ipynb`.
 
 **Things a new session must know**
 - Raw columns are only `text` and `category`. Values are read as strings and nothing becomes NaN (`load_raw` in `source.py`).
 - Expected SHA-256 hashes live in `EXPECTED_SHA256` in `source.py`. `data/raw/SOURCE.md` repeats them, and a test fails if they differ.
 - Raw CSV files use CRLF line endings. `.gitattributes` keeps them unchanged.
-- Check the raw files with `<venv>/bin/python -m banking_data.source`. It prints counts only.
 - Python is 3.12. Only `requirements.txt` holds versions. It was frozen on Linux, so Windows-only helpers such as `colorama` are not pinned.
 - `data/prepared/` is committed. Tests fail if it is stale: rerun `banking_data.audit` and `prepare`.
-- `matching_key` is frozen (pinned by a test). S3 text rules change `text_analysis` only. Rerun the notebook after `banking_data` changes (command in `CLAUDE.md`).
+- `matching_key` is frozen (pinned by a test). Text rules for word counts change `text_analysis` only. Rerun the notebooks after `banking_data` or `analysis` changes (command in `CLAUDE.md`).
 - Leak tests skip cells that are exactly an intent label: a label can share a key with a test message.
-- `text_analysis` turns "don't" into "don t"; S3 decides whether to change that.
+- `text_analysis` keeps "don't" as one word. A typed "dont" stays a different word (113 uses against 2,249).
+- The owner fills copies of `analysis/samples/` into `analysis/labels/` and commits them, so S4 can reproduce the scores. Code never writes there.
+- A change to a time rule, a category or `text_analysis` can make filled labels stale; `python -m analysis.build` then stops with a message.
+- Time counts are 207 / 260 / 388, below the contract's preliminary 287 / 274 / 439. The contract's exploratory code is not in the repo. Do not change rules to match.
+- S3b and S7 both add scikit-learn (1.10.0 approved for S3b): whoever merges second rebases `requirements.txt`.
 - Until S5 is merged, a pull request needs a passing GitHub "tests" check on both Windows and Ubuntu (`.github/workflows/tests.yml`).
 
 ## Sessions
@@ -38,7 +41,7 @@ States: `Not started`, `Planning`, `Approved`, `In review`, `Merged`.
 | --- | --- | --- | --- |
 | S1. Setup and raw data | Merged | Nothing | 04: work order steps 1-2, files, hashes, tests; 02: packages and repository; 05 |
 | S2. Audit and preparation | Merged | S1 merged | 04: all; 02: versions of the text, test data policy |
-| S3. Mapping and text rules | Not started | S2 merged | 03: all; 02: methods and definitions, decisions |
+| S3. Mapping and text rules | In review (S3a); S3b not started | S2 merged | 03: all; 02: methods and definitions, decisions |
 | S4. Exploration | Not started | S3 merged, owner's labels done | 02: questions, methods, test data policy |
 | S5. Tableau tables | Not started | S4 merged | 02: Tableau workbook |
 | S6. Data report | Not started | S5 merged, dashboards built by the owner | 02: all; 04: expected outputs |
@@ -85,6 +88,14 @@ Add one row for each approved decision that changes or settles the contract.
 | 2026-12-18 | S2 | `matching_key` is frozen by a test; `text_analysis` may change in S3 | S3 text rules must not change which rows are removed |
 | 2026-12-18 | S2 | `ipykernel==7.4.0` and `nbclient==0.11.0` approved; the notebook is committed with outputs | Run the notebook and show the evidence on GitHub |
 | 2026-12-18 | Owner | Owner exception: GitHub Actions runs the tests on Windows and Ubuntu for every pull request (optional polish in the contract) | Tableau and the demos run on Windows, so problems show early |
+| 2026-12-18 | S3 | Split into S3a (mapping, time rules, samples) and S3b (log-odds, similarity) | Keeps each review small and starts labelling sooner |
+| 2026-12-18 | S3 | `text_analysis` keeps an apostrophe between two letters; this changes 02's "punctuation removed" | No stray "t" word, and no "it's"/"its" collisions |
+| 2026-12-18 | S3 | Time rule word lists are in `time_rules.py`, written before any count; "a", "an", "one" count only before "ago" | A limit such as "in a day" is not a duration |
+| 2026-12-18 | S3 | The mapping is `src/analysis/categories.csv`; a test keeps it equal to 03 | pandas and Tableau can read it, and it stays apart from the S9 team map |
+| 2026-12-18 | S3 | The mapping sample asks "does it fit its category rule"; the scorer flags intents below 70% | 03's approval rule needs it |
+| 2026-12-18 | S3 | The time sample is one pool of 100 matched and 100 unmatched | Follows the contract |
+| 2026-12-18 | S3 | Similarity fits TF-IDF on all prepared training messages; the fit-inside-folds rule is for held-out evaluation | A descriptive measure has no held-out data |
+| 2026-12-18 | S3 | `scikit-learn==1.10.0` approved for S3b | TF-IDF and cosine similarity |
 
 ## Updating this file
 

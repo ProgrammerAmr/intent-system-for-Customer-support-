@@ -13,3 +13,5 @@ data/raw/*.csv -text
 
 # Generated data: keep the exact bytes, the tests compare them.
 data/prepared/* -text
+analysis/samples/* -text
+analysis/outputs/* -text

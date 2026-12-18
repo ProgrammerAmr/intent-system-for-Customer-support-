@@ -1,0 +1,78 @@
+intent,category,reason,status
+card_payment_not_recognised,Security,Reports a payment they did not make,Draft
+cash_withdrawal_not_recognised,Security,Reports a withdrawal they did not make,Draft
+compromised_card,Security,Suspects someone else is using the card,Draft
+direct_debit_payment_not_recognised,Security,Reports a debit they did not approve,Draft
+lost_or_stolen_card,Security,Card is lost or stolen,Draft
+lost_or_stolen_phone,Security,Phone lost or stolen; some simply left it somewhere,Check
+card_payment_fee_charged,Fees & amounts,Questions a fee on a card payment,Draft
+card_payment_wrong_exchange_rate,Fees & amounts,Disputes the rate on a purchase,Draft
+cash_withdrawal_charge,Fees & amounts,Questions a fee on a withdrawal,Draft
+exchange_charge,Fees & amounts,Asks what exchanging currency costs,Draft
+exchange_rate,Fees & amounts,"Asks about rates; a question, not a complaint",Check
+extra_charge_on_statement,Fees & amounts,Questions an unexpected small charge,Draft
+top_up_by_bank_transfer_charge,Fees & amounts,Asks about fees for transfer top-ups,Draft
+top_up_by_card_charge,Fees & amounts,Asks about fees for card top-ups,Draft
+transaction_charged_twice,Fees & amounts,Reports being charged twice,Draft
+transfer_fee_charged,Fees & amounts,Questions a fee on a transfer,Draft
+wrong_amount_of_cash_received,Fees & amounts,Got less cash than requested; also a machine failure,Check
+wrong_exchange_rate_for_cash_withdrawal,Fees & amounts,Disputes the rate on a withdrawal,Draft
+balance_not_updated_after_bank_transfer,Failure or delay,Transferred money has not appeared,Draft
+balance_not_updated_after_cheque_or_cash_deposit,Failure or delay,Deposit has not appeared,Draft
+beneficiary_not_allowed,Failure or delay,Adding or paying a recipient is blocked,Draft
+card_arrival,Failure or delay,New card has not arrived; some only ask for tracking,Check
+card_not_working,Failure or delay,Card does not work or is broken,Draft
+card_swallowed,Failure or delay,Machine kept the card,Draft
+contactless_not_working,Failure or delay,"Contactless fails; only 35 messages, some unrelated",Check
+declined_card_payment,Failure or delay,Card payment was declined,Draft
+declined_cash_withdrawal,Failure or delay,Withdrawal was declined,Draft
+declined_transfer,Failure or delay,Transfer was declined,Draft
+failed_transfer,Failure or delay,Transfer did not go through,Draft
+pending_card_payment,Failure or delay,Payment is stuck as pending,Draft
+pending_cash_withdrawal,Failure or delay,Withdrawal is stuck as pending,Draft
+pending_top_up,Failure or delay,Top-up is stuck as pending,Draft
+pending_transfer,Failure or delay,Transfer is stuck as pending,Draft
+pin_blocked,Failure or delay,PIN is blocked; often asks how to unblock it,Check
+Refund_not_showing_up,Failure or delay,Expected refund has not appeared,Draft
+reverted_card_payment?,Failure or delay,Payment was reversed or cancelled,Draft
+top_up_failed,Failure or delay,Top-up did not work,Draft
+top_up_reverted,Failure or delay,Top-up was returned or cancelled,Draft
+transfer_not_received_by_recipient,Failure or delay,Recipient has not received the money,Draft
+unable_to_verify_identity,Failure or delay,Identity check does not succeed,Draft
+virtual_card_not_working,Failure or delay,Virtual card does not work,Draft
+activate_my_card,Information & requests,Asks how to activate a card,Draft
+age_limit,Information & requests,Asks who may open an account,Draft
+apple_pay_or_google_pay,Information & requests,Asks about mobile pay; some report that it fails,Check
+atm_support,Information & requests,Asks which machines accept the card,Draft
+automatic_top_up,Information & requests,Asks how automatic top-up works,Draft
+cancel_transfer,Information & requests,"Requests a cancellation, often after a mistake",Check
+card_about_to_expire,Information & requests,Asks how to replace an expiring card,Draft
+card_acceptance,Information & requests,Asks where the card works,Draft
+card_delivery_estimate,Information & requests,Asks about delivery time before a delay occurs,Draft
+card_linking,Information & requests,Asks how to add or reactivate a card,Draft
+change_pin,Information & requests,Asks how to change the PIN,Draft
+country_support,Information & requests,Asks which countries are served,Draft
+disposable_card_limits,Information & requests,"Asks about usage limits, not money charged",Draft
+edit_personal_details,Information & requests,Requests a change of details,Draft
+exchange_via_app,Information & requests,Asks whether the app can exchange currency,Draft
+fiat_currency_support,Information & requests,Asks which currencies can be held,Draft
+get_disposable_virtual_card,Information & requests,Asks how to get a disposable card,Draft
+get_physical_card,Information & requests,Sampled messages ask where to find the PIN,Check
+getting_spare_card,Information & requests,Asks for an additional card; some ask its cost,Draft
+getting_virtual_card,Information & requests,Asks for a virtual card; some say it never came,Check
+order_physical_card,Information & requests,Asks how to order a card,Draft
+passcode_forgotten,Information & requests,Requests a reset; the customer is also locked out,Check
+receiving_money,Information & requests,Asks how to receive pay or transfers,Draft
+request_refund,Information & requests,Requests a refund,Draft
+supported_cards_and_currencies,Information & requests,Asks how money can be added,Draft
+terminate_account,Information & requests,Requests closure; some are complaints,Check
+top_up_by_cash_or_cheque,Information & requests,Asks whether cash or cheques are accepted,Draft
+top_up_limits,Information & requests,"Asks about maximum amounts, not money charged",Draft
+topping_up_by_card,Information & requests,Asks how to top up; some report missing money,Check
+transfer_into_account,Information & requests,Asks how to transfer money in,Draft
+transfer_timing,Information & requests,Asks how long a transfer takes before a delay occurs,Draft
+verify_my_identity,Information & requests,Asks how the identity check works,Draft
+verify_source_of_funds,Information & requests,Asks where money came from or how to prove it,Check
+verify_top_up,Information & requests,Asks about the code; some cannot find it,Check
+visa_or_mastercard,Information & requests,Asks which card type is offered,Draft
+why_verify_identity,Information & requests,Asks why the check is needed; some refuse or fail it,Check
