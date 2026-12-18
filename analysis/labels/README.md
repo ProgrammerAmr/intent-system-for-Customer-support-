@@ -1,0 +1,30 @@
+# Labels filled in by hand
+
+Only the owner writes label files here. Code reads them and never changes them. Commit them, so the scores can be reproduced.
+
+Editing `categories.csv` after labelling is expected and safe: the mapping score uses the category written in your label file, and the build lists what you changed.
+
+## How to label (Excel on Windows)
+
+1. Open a file from `analysis/samples/`.
+2. Fill the `label` column with `yes` or `no`. Use `note` for anything worth remembering.
+3. Choose **Save As**, pick **CSV UTF-8 (Comma delimited)**, and save it into this folder **with the same file name**.
+4. Do not save over the file in `samples/`, and do not use the plain "CSV" type: it breaks £ and €.
+
+Then run `python -m analysis.build` from the repository root to see the progress and the scores.
+
+## What the label means
+
+| File | Question for each row | When `note` helps |
+| --- | --- | --- |
+| `mapping_review.csv` | Does the message fit the rule in the `rule` column? | What the message is about instead |
+| `time_rules.csv`, group `matched` | Are **all** the kinds shown really in the message? | Which kind is wrong |
+| `time_rules.csv`, group `unmatched` | Did the rules **miss** a time expression? | The words that were missed |
+
+The three kinds:
+
+- `stated_duration`: an amount of time, such as "3 days" or "a week ago".
+- `time_point`: a moment, such as "yesterday" or "last Friday".
+- `timing_question`: asks how long or when, such as "how long does it take".
+
+Note that in the `unmatched` group, `yes` is the bad news: the rules missed something.
