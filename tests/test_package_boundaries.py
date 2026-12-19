@@ -5,12 +5,14 @@ from pathlib import Path
 
 import pytest
 
-SRC = Path(__file__).resolve().parents[1] / "src"
+ROOT = Path(__file__).resolve().parents[1]
+SRC = ROOT / "src"
 
 FORBIDDEN = {
     "banking_data": {"analysis", "triage"},
     "analysis": {"triage"},
     "triage": {"analysis"},
+    "app": {"analysis"},
 }
 
 
@@ -27,9 +29,10 @@ def imported_packages(path: Path) -> set[str]:
 
 @pytest.mark.parametrize("package", FORBIDDEN)
 def test_package_boundaries(package):
-    files = list((SRC / package).rglob("*.py"))
+    folder = ROOT / package if package == "app" else SRC / package
+    files = list(folder.rglob("*.py"))
     assert files, f"no Python files found for {package}"
 
     for path in files:
         bad = imported_packages(path) & FORBIDDEN[package]
-        assert not bad, f"{path.relative_to(SRC)} imports {sorted(bad)}"
+        assert not bad, f"{path.relative_to(ROOT)} imports {sorted(bad)}"

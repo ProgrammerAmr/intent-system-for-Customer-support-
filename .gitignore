@@ -9,6 +9,9 @@ venv/
 build/
 dist/
 
+# Trained model, rebuilt by `python -m triage.train`
+models/
+
 # Secrets and local settings
 .env
 .streamlit/secrets.toml
