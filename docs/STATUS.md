@@ -16,24 +16,20 @@ Read this first in every session. It shows what is finished, what comes next, an
 - Setup: contract, `CLAUDE.md` working rules, venv notes (`docs/contract/`, `CLAUDE.md`).
 - S1 Setup and raw data: loader `src/banking_data/source.py`, raw files `data/raw/train.csv` and `test.csv`, provenance `data/raw/SOURCE.md`, tests in `tests/`.
 - S2 Audit and preparation: `text.py`, `audit.py`, `prepare.py`, `data/prepared/`, `analysis/notebooks/01_audit.ipynb`, `analysis/report.md`.
-- S3a Mapping and time rules: `src/analysis/` (`categories.csv`, `time_rules.py`, `samples.py`, `labels.py`, `build.py`, `contractions.py`), `analysis/samples/`, `analysis/notebooks/02_mapping_and_rules.ipynb`.
-- S3b Log-odds and similarity: `log_odds.py`, `similarity.py`, `analysis/outputs/`, `analysis/samples/similarity_pairs.csv`, notebook 02 part 2.
-- S3c Smaller samples: `samples.py`, `labels.py`; 260 rows to label.
-- S4a Definitions: `src/analysis/questions.py`, `tests/test_questions.py`, `analysis/samples/negation_rule.csv` and `money_rule.csv`.
-- S4b Questions tested: `exploration.py`, `effects.py`, `analysis/outputs/q*.csv`, `analysis/notebooks/03_exploration.ipynb`, "Questions tested" in `analysis/report.md`.
+- S3 (a, b, c) Mapping, time rules, log-odds, similarity, smaller samples: `src/analysis/`, `analysis/samples/`, `analysis/outputs/`, `analysis/notebooks/02_mapping_and_rules.ipynb`.
+- S4 (a, b) Question rules, then results: `questions.py`, `exploration.py`, `effects.py`, `analysis/outputs/q*.csv`, `analysis/notebooks/03_exploration.ipynb`, "Questions tested" in `analysis/report.md`.
 
 **Things a new session must know**
 - Raw columns are only `text` and `category`. Values are read as strings and nothing becomes NaN (`load_raw` in `source.py`). Expected SHA-256 hashes live in `EXPECTED_SHA256` in `source.py` and in `data/raw/SOURCE.md`. Raw files keep CRLF line endings. Leak tests skip cells that are exactly an intent label: a label can share a key with a test message.
 - Python is 3.12. Only `requirements.txt` holds versions (S3b added scikit-learn: an older S7 branch rebases it). It was frozen on Linux, so Windows-only helpers such as `colorama` are not pinned.
 - `data/prepared/` is committed. Tests fail if it is stale: rerun `banking_data.audit` and `prepare`. `matching_key` is frozen (pinned by a test). Text rules for word counts change `text_analysis` only. Rerun the notebooks after `banking_data` or `analysis` changes (command in `CLAUDE.md`).
 - `text_analysis` keeps "don't" as one word. A typed "dont" stays a different word (113 uses against 2,249).
-- The owner fills copies of `analysis/samples/` into `analysis/labels/` and commits them, so scores can be reproduced. Code never writes there.
+- The owner fills copies of `analysis/samples/` into `analysis/labels/` and commits them, so scores can be reproduced. Code never writes there. A change to a time rule or `text_analysis` makes the time labels stale, and one to `negation_found` or `money_found` the skim labels. Mapping labels are scored from the label file, so editing `categories.csv` is safe.
 - `questions.py` was committed before any result (check 1): change no rule or pass rule after seeing a number. Without the intents `negation_by_name` flags, Q1 keeps 9 of 23 Failure intents.
 - Verdicts are computed in `exploration.py` and saved in `q_checks.csv`; a test keeps the report's summary table equal. Q6 is the weakest: only 3 of 12 Fees intents show an amount more often than other messages. `analysis/labels/README.md` still says all labels were tool-drafted, which is not true of the two skim files.
-- A change to a time rule or `text_analysis` makes the time labels stale, and one to `negation_found` or `money_found` the skim labels. Mapping labels are scored from the label file, so editing `categories.csv` is safe.
 - An approved mapping change goes in one commit: `categories.csv`, the same rows in `03`, the counts in `test_mapping_counts`, and the samples rebuilt by `analysis.build`. Tests fail until all four agree; do not loosen them.
 - Time counts are 207 / 260 / 388, below the contract's preliminary 287 / 274 / 439. The cause is not found: the contract's exploratory code is not in the repo. Do not change rules to match. `analysis.build` also writes `analysis/outputs/`. Splitting apostrophes reproduces the contract's similarity counts, so lower counts come from that rule.
-- S6's report must state the sample sizes (50 + 50 time rows, 10 per Check intent), that the 61 Draft intents were not re-read, and that the labels were drafted by a tool and then reviewed and corrected by the owner (never "hand labels"). On time rules: 50 of 50 matches were correct. Most of the 8 "missed" messages are outside the three kinds; train-01045 ("when can I expect") is a real gap in the timing-question rule.
+- S6's report must state the sample sizes (50 + 50 time rows, 10 per Check intent), that the 61 Draft intents were not re-read, that the time and mapping labels were drafted by a tool and then reviewed and corrected by the owner (never "hand labels"), and that the negation and money labels are the owner's alone. On time rules: 50 of 50 matches were correct. Most of the 8 "missed" messages are outside the three kinds; train-01045 ("when can I expect") is a real gap in the timing-question rule.
 - Until S5 is merged, a pull request needs a passing GitHub "tests" check on both Windows and Ubuntu (`.github/workflows/tests.yml`).
 
 ## Sessions

@@ -146,13 +146,13 @@ Differences are in percentage points, with a 95% interval. The interval treats m
 
 **Caveat:** the categories are ours, and some intent names already say that something did not happen. Without those intents, only 9 Failure or delay intents remain and the gap is 17.8 points (15.2 to 20.5).
 
-- Preliminary: 46% and 10%. The same, apart from rounding.
+- Preliminary: 46% and 10%. Here: 46.6% and 9.6%. The first would round to 47%; the preliminary code is not available, so the cause was not found.
 - Check 2: 20 of 20 matches correct.
 - Check 3: all 23 intents are above the other group's 9.6%. They range from 9.7% to 75%.
 - Check 4: without "no" and the forms typed without an apostrophe, the gap is 35.5 points.
 - Without the Check intents: 43.4 points.
 
-The other style measures are descriptive and were not tested. Median words: 10 for Failure or delay, 9 for Information & requests. Two or more sentences: 27% and 8% (preliminary 26% and 8%). Question mark: 57% and 73%.
+The other style measures are descriptive and were not tested. Median words: 10 for Failure or delay, 9 for Information & requests. Two or more sentences: 27.2% and 8.1% (preliminary 26% and 8%; the cause of the first gap was not found). Question mark: 57% and 73%.
 
 ### Q2. Stated time (approved)
 
@@ -178,7 +178,7 @@ The other style measures are descriptive and were not tested. Median words: 10 f
 
 ### Q4. Distinctive words (reworded)
 
-**Finding:** the top log-odds words describe what an intent is about, but they often do not set it apart from its neighbours. Only 35 of 77 intents have at least three words that no other intent's top ten holds.
+**Finding:** only 35 of 77 intents have three or more top log-odds words that no other intent's top ten holds, so the lists often do not set an intent apart from its neighbours.
 
 **Caveat:** the lists depend on the ranking method, and common words are hidden.
 
@@ -189,16 +189,17 @@ The other style measures are descriptive and were not tested. Median words: 10 f
 
 ### Q5. Word-overlap similarity (reworded, not validated)
 
-**Finding:** at a word-overlap similarity of 0.85, 123 messages have a closest message with another intent. They form 77 pairs, and no intent pair holds more than 7 of them. The largest is `get_disposable_virtual_card` with `getting_virtual_card`.
+**Finding:** at a word-overlap similarity of 0.85, 123 messages have a closest message with another intent, and these form 77 message pairs of which no single intent pair holds more than 7.
 
 **Caveat:** this measures shared words, not meaning, and whether these pairs really are different problems is not confirmed.
 
+- The largest intent pair is `get_disposable_virtual_card` with `getting_virtual_card`.
 - Preliminary: 128 messages. This project keeps "don't" as one word; splitting apostrophes reproduces the preliminary counts.
 - Check 2: not done. Reading the pairs was not confirmed.
 - Check 3: passes, the largest intent pair holds 7 of 77.
 - Check 4: passes at the minimum. Three of the top five intent pairs stay at 0.80, and three at 0.90. At 0.90 there are only 20 pairs.
 - At 0.80 and 0.90 there are 259 and 35 such messages.
-- Check 1 is weaker than for Q1: the similarity counts existed before the pass rules were written.
+- Check 1 is weaker than for Q1: the word-overlap similarity counts existed before the pass rules were written.
 
 ### Q6. Money amounts (reworded)
 
@@ -209,7 +210,7 @@ The other style measures are descriptive and were not tested. Median words: 10 f
 - Preliminary: 77 of 129. Here: 82 of 136. The preliminary code is not available, so the cause was not found.
 - Check 2: 20 of 20 matches correct.
 - Check 3: fails. Fees & amounts messages show an amount more often than other messages (6.7% against 0.2%), but only 3 of its 12 intents are above 0.2%. So this is not reported as a pattern of the category.
-- Check 4: passes, but it tests little: dropping bare decimals such as "12.50" changes 2 messages.
+- Check 4: passes, but it tests little: dropping bare decimals such as "12.50" changes 2 messages. Neither of them is in the manual sample, so that part of the rule was never checked.
 
 ### The weakest finding
 
