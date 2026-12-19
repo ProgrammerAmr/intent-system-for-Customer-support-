@@ -678,6 +678,12 @@ def test_two_output_builds_are_identical_and_committed(
         prepared.iloc[::-1], categories.iloc[::-1], tmp_path / "b", tmp_path / "b-s"
     )
 
+    assert {path.name for path in first} >= {"q_checks.csv", "q_differences.csv"}
+    # Every committed result is still made by the code.
+    assert {path.name for path in OUTPUTS_DIR.glob("*.csv")} == {
+        path.name for path in first if path.name != PAIRS_FILE
+    }
+
     for path in first:
         is_sample = path.name == PAIRS_FILE
         content = path.read_bytes()

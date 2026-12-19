@@ -1,0 +1,6 @@
+category,messages,negation,share_negation,negation_narrow,share_negation_narrow,median_words,share_two_sentences,share_question_mark
+Failure or delay,3082,1436,0.465931,1372,0.445165,10.0,0.272226,0.572031
+Fees & amounts,1843,297,0.16115,285,0.154639,11.0,0.197504,0.615301
+Information & requests,4225,407,0.096331,383,0.090651,9.0,0.08071,0.731124
+Security,798,461,0.577694,436,0.546366,12.0,0.278195,0.362155
+All messages,9948,2601,0.26146,2476,0.248894,10.0,0.177523,0.63078

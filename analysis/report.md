@@ -112,3 +112,113 @@ Steps 2 and 3 cannot be swapped. Keeping the first copy first would leave one ro
 - Only exact key matches are found. Near-repeats may remain, within training and between training and test; this was not measured.
 - Labels are not checked beyond the conflicting pair.
 - While the audit was planned, the punctuation characters that appear only in the test file were listed once. That is more than the test data policy allows. No message was shown, and no rule was chosen from it.
+
+## Questions tested
+
+Six questions about the 9,948 prepared training messages. Test messages were not used. The evidence is in [notebooks/03_exploration.ipynb](notebooks/03_exploration.ipynb) and in `outputs/q*.csv`.
+
+### How a question is judged
+
+1. **Defined first:** the rule was committed before the final number.
+2. **Manual sample:** labelled matches show the rule finds what it says.
+3. **Across intents:** one or two large intents do not carry the pattern.
+4. **Settings:** the result survives one reasonable change.
+5. **One sentence:** the finding can be stated with its caveat.
+
+The pass rules for checks 3 and 4 are written in `src/analysis/questions.py`. A question is **approved** if every check that applies passes. It is **reworded** if check 4 passes but check 2 was not done, check 3 fails, or the finding disappears without the Check intents. It is **dropped** if check 4 fails or check 2 is below 90%.
+
+### Summary
+
+| Question | Verdict | Checks passed | Weakest point |
+| --- | --- | --- | --- |
+| Q1 Does style differ by kind of need? (negation) | approved | 5 of 5 | About half of the gap comes from intents named after something not happening |
+| Q2 When do people state a time? | approved | 5 of 5 | The manual sample holds only 23 matches of the two kinds used |
+| Q3 How concentrated is the vocabulary? | approved | 4 of 4 | Security is close to the 5% limit once common words are removed |
+| Q4 Which words set each intent apart? | reworded | 3 of 4 | Fewer than half of the intents have three words of their own |
+| Q5 Where does similar wording carry a different intent? | reworded | 4 of 5 | No confirmed reading of the pairs; check 4 passes with nothing to spare |
+| Q6 Where do money amounts appear? | reworded | 4 of 5 | The category pattern is mostly one intent |
+
+Differences are in percentage points, with a 95% interval. The interval treats messages as independent. Messages of one intent are alike, so the real uncertainty is larger.
+
+### Q1. Negation (approved)
+
+**Finding:** negation words appear in 47% of Failure or delay messages and 10% of Information & requests messages: 37.0 points (35.0 to 38.9).
+
+**Caveat:** the categories are ours, and some intent names already say that something did not happen. Without those intents, only 9 Failure or delay intents remain and the gap is 17.8 points (15.2 to 20.5).
+
+- Preliminary: 46% and 10%. Here: 46.6% and 9.6%. The first would round to 47%; the preliminary code is not available, so the cause was not found.
+- Check 2: 20 of 20 matches correct.
+- Check 3: all 23 intents are above the other group's 9.6%. They range from 9.7% to 75%.
+- Check 4: without "no" and the forms typed without an apostrophe, the gap is 35.5 points.
+- Without the Check intents: 43.4 points.
+
+The other style measures are descriptive and were not tested. Median words: 10 for Failure or delay, 9 for Information & requests. Two or more sentences: 27.2% and 8.1% (preliminary 26% and 8%; the cause of the first gap was not found). Question mark: 57% and 73%.
+
+### Q2. Stated time (approved)
+
+**Finding:** a duration or a moment is stated in 10.1% of Failure or delay messages and 1.3% of Information & requests messages: 8.8 points (7.7 to 9.9).
+
+**Caveat:** this is what people write, not how long they really waited.
+
+- Preliminary: 34% for cheque or cash deposits and 5.5% overall. Here: 30.4% (55 of 181) and 4.6%. The time rules in this project count less than the preliminary ones (207 and 260 messages against 287 and 274). The preliminary code is not available, so the cause was not found.
+- Check 2: 50 of 50 matches correct, of which 13 were durations and 10 moments (a message can hold both). 8 of 50 unmatched messages were marked as missed.
+- Check 3: 19 of 23 intents are above 1.3%.
+- Check 4: counting timing questions ("how long") too, the gap is 12.1 points.
+- Without the Check intents: 9.4 points.
+
+### Q3. Vocabulary (approved)
+
+**Finding:** 32 of 2,381 distinct words (1.3%) cover half of all word uses, and the share is under 5% in each of the four categories.
+
+**Caveat:** these are mostly common words such as "i" and "my".
+
+- Preliminary: 31 of 2,341. Splitting words at apostrophes gives 2,341 distinct words, so that rule explains the word count. It gives 32, not 31, and that difference was not explained.
+- Check 4: with common words hidden, 65 of 2,346 words (2.8%) cover half. Security is highest at 4.7%.
+- Without the Check intents: 33 of 2,190 words.
+
+### Q4. Distinctive words (reworded)
+
+**Finding:** only 35 of 77 intents have three or more top log-odds words that no other intent's top ten holds, so the lists often do not set an intent apart from its neighbours.
+
+**Caveat:** the lists depend on the ranking method, and common words are hidden.
+
+- Preliminary example, `card_arrival`: track, delivery, sent. All three are among its top five words here.
+- Check 3: fails, 35 of 77 where 52 were needed.
+- Check 4: the raw and standardised rankings share at least 6 of 10 words for 12 of the 13 compared intents (62 of all 77).
+- Check 1 is weaker than for Q1: the word lists existed before the pass rules were written.
+
+### Q5. Word-overlap similarity (reworded, not validated)
+
+**Finding:** at a word-overlap similarity of 0.85, 123 messages have a closest message with another intent, and these form 77 message pairs of which no single intent pair holds more than 7.
+
+**Caveat:** this measures shared words, not meaning, and whether these pairs really are different problems is not confirmed.
+
+- The largest intent pair is `get_disposable_virtual_card` with `getting_virtual_card`.
+- Preliminary: 128 messages. This project keeps "don't" as one word; splitting apostrophes reproduces the preliminary counts.
+- Check 2: not done. Reading the pairs was not confirmed.
+- Check 3: passes, the largest intent pair holds 7 of 77.
+- Check 4: passes at the minimum. Three of the top five intent pairs stay at 0.80, and three at 0.90. At 0.90 there are only 20 pairs.
+- At 0.80 and 0.90 there are 259 and 35 such messages.
+- Check 1 is weaker than for Q1: the word-overlap similarity counts existed before the pass rules were written.
+
+### Q6. Money amounts (reworded)
+
+**Finding:** messages rarely show an amount of money, and most that do belong to one intent: 82 of 136 are in `extra_charge_on_statement`, which is 49% of that intent.
+
+**Caveat:** this probably reflects how the messages were collected.
+
+- Preliminary: 77 of 129. Here: 82 of 136. The preliminary code is not available, so the cause was not found.
+- Check 2: 20 of 20 matches correct.
+- Check 3: fails. Fees & amounts messages show an amount more often than other messages (6.7% against 0.2%), but only 3 of its 12 intents are above 0.2%. So this is not reported as a pattern of the category.
+- Check 4: passes, but it tests little: dropping bare decimals such as "12.50" changes 2 messages. Neither of them is in the manual sample, so that part of the rule was never checked.
+
+### The weakest finding
+
+**Q6** is the weakest. Its category comparison looks large and has a tiny p-value, yet the typical Fees & amounts intent has no amount at all. One intent holds two thirds of the category's messages with an amount (82 of 123). Its settings check could hardly fail, and its manual sample checks only what the rule finds, not what it misses.
+
+### Limits that apply to all six
+
+- Counts per intent reflect how the dataset was built. They are not customer demand.
+- The category mapping is ours. The 16 intents marked Check were read on 10 messages each; the 61 others were not read again.
+- The time and mapping labels were drafted by a tool, then reviewed and corrected by the owner. The negation and money samples (20 messages each) were labelled by the owner alone.
+

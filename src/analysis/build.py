@@ -10,6 +10,7 @@ from pathlib import Path
 import pandas as pd
 
 from analysis.categories import load_categories
+from analysis.exploration import explore
 from analysis.labels import (
     LabelError,
     mapping_changes,
@@ -42,20 +43,23 @@ def write_outputs(
     categories: pd.DataFrame,
     outputs_dir: Path = OUTPUTS_DIR,
     samples_dir: Path = SAMPLES_DIR,
+    labels_dir: Path = LABELS_DIR,
 ) -> dict[Path, pd.DataFrame]:
-    """Write the log-odds and similarity files and return them by path."""
+    """Write the log-odds, similarity and question files; return them by path."""
     closest = {name: closest_table(prepared, name) for name in SETTINGS}
     combined = pd.concat(
         [table.assign(setting=name) for name, table in closest.items()],
         ignore_index=True,
     )
+    terms = intent_terms(prepared)
     tables = {
-        "intent_terms.csv": intent_terms(prepared),
+        "intent_terms.csv": terms,
         "log_odds_settings.csv": compare_settings(
             prepared, settings_intents(prepared, categories)
         ),
         "closest_messages.csv": combined[["setting", *closest["words"].columns]],
         "similarity_counts.csv": different_intent_counts(closest),
+        **explore(prepared, categories, closest, terms, labels_dir),
     }
     files = {outputs_dir / name: table for name, table in tables.items()}
     files[samples_dir / PAIRS_FILE] = pair_sample(prepared, closest)
@@ -171,7 +175,9 @@ def main(
     samples = write_samples(prepared, categories, samples_dir)
     for name, frame in samples.items():
         print(f"analysis/samples/{name}: {len(frame)} rows")
-    files = write_outputs(prepared, categories, outputs_dir, samples_dir)
+    files = write_outputs(
+        prepared, categories, outputs_dir, samples_dir, labels_dir
+    )
     for path, table in files.items():
         print(f"analysis/{path.parent.name}/{path.name}: {len(table)} rows")
     lines, trusted = label_report(samples, prepared, categories, labels_dir)
