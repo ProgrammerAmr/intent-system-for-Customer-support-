@@ -8,11 +8,9 @@ Read this first in every session. It shows what is finished, what comes next, an
 ## Project summary
 
 **Where we are**
-- S1 and S2 added the hash-checked raw loader, the audit and the prepared training set: 9,948 messages, 77 intents.
-- S3 added the draft mapping, time rules, log-odds, word-overlap similarity and labelled samples; the mapping is approved.
-- S4 fixed the rules first, then tested the six questions: 3 approved, 3 reworded.
-- S5 exported six tables for Tableau. No dashboards yet.
-- S7 added an untuned TF-IDF and Logistic Regression baseline and a one-screen app.
+- Data: a hash-checked loader, an audit and the prepared training set (9,948 messages, 77 intents).
+- Analysis (S3-S5): mapping approved; six questions tested (3 approved, 3 reworded); six Tableau tables exported; no dashboards yet.
+- NLP (S7): an untuned TF-IDF and Logistic Regression baseline with a one-screen app; no decision policy yet.
 
 **Per session**
 - Setup: contract, `CLAUDE.md` working rules, venv notes (`docs/contract/`, `CLAUDE.md`).
@@ -25,7 +23,7 @@ Read this first in every session. It shows what is finished, what comes next, an
 
 **Things a new session must know**
 - Raw columns are only `text` and `category`. Values are read as strings and nothing becomes NaN (`load_raw` in `source.py`). Expected SHA-256 hashes live in `EXPECTED_SHA256` in `source.py` and in `data/raw/SOURCE.md`. Raw files keep CRLF line endings. Leak tests skip cells that are exactly an intent label: a label can share a key with a test message.
-- Python is 3.12. Only `requirements.txt` holds versions (S3b added scikit-learn: an older S7 branch rebases it). It was frozen on Linux, so Windows-only helpers such as `colorama` are not pinned.
+- Python is 3.12. Only `requirements.txt` holds versions. It was frozen on Linux, so Windows-only helpers such as `colorama` are not pinned.
 - `data/prepared/` is committed. Tests fail if it is stale: rerun `banking_data.audit` and `prepare`. `matching_key` is frozen (pinned by a test). Text rules for word counts change `text_analysis` only. Rerun the notebooks after `banking_data` or `analysis` changes (command in `CLAUDE.md`).
 - `text_analysis` keeps "don't" as one word. A typed "dont" stays a different word (113 uses against 2,249).
 - The owner fills copies of `analysis/samples/` into `analysis/labels/` and commits them, so scores can be reproduced. Code never writes there. A change to a time rule or `text_analysis` makes the time labels stale, and one to `negation_found` or `money_found` the skim labels. Mapping labels are scored from the label file, so editing `categories.csv` is safe.
@@ -35,11 +33,8 @@ Read this first in every session. It shows what is finished, what comes next, an
 - Time counts are 207 / 260 / 388, below the contract's preliminary 287 / 274 / 439. The cause is not found: the contract's exploratory code is not in the repo. Do not change rules to match. `analysis.build` also writes `analysis/outputs/`. Splitting apostrophes reproduces the contract's similarity counts, so lower counts come from that rule.
 - S6's report must state the sample sizes (50 + 50 time rows, 10 per Check intent), that the 61 Draft intents were not re-read, that the time and mapping labels were drafted by a tool and then reviewed and corrected by the owner (never "hand labels"), and that the negation and money labels are the owner's alone. On time rules: 50 of 50 matches were correct. Most of the 8 "missed" messages are outside the three kinds; train-01045 ("when can I expect") is a real gap in the timing-question rule.
 - For S6: the report's dashboard part must match `analysis/tableau/README.md`: Q1-Q3 as approved, Q4-Q6 only in their reworded wording with caveats, Q5 marked "not validated", no money view by category, and no "customer demand" reading of counts. A test keeps the report's Finding and Caveat lines quoted in that README, so change both together.
-- The model is not committed: run `python -m triage.train` once per clone (writes `models/`, about 2 minutes). The app loads only that folder, after checking the scikit-learn version and the model file's hash.
-- Baseline CV macro-F1 is 0.834; the contract's exploratory value for this setup is 0.883. A training-only diagnosis gave 0.875 with C=10, 0.843 with balanced class weights and 0.835 with `sublinear_tf`, so regularisation is the likely main cause (not proven: the exploratory code is not in the repo). No code was changed to match.
-- scikit-learn 1.10 deprecates `C` in `LogisticRegression` (removed in 1.14): S8 must tune `alpha` (= 1/C).
-- `teams.csv` is a draft: S9 freezes it after the owner reads the nine ambiguous intents. Its test compares it with 01's table, so change both together.
-- Tableau pairs are 77 at 0.85 (02's preliminary 80): the apostrophe rule again. `analysis.build` writes `analysis/tableau/`; only pairs at 0.80 or higher are exported.
+- The model is not committed: run `python -m triage.train` once per clone (about 2 minutes on 12 cores, longer on a small laptop). The app loads only `models/`, after checking the scikit-learn version and file hash. `teams.csv` is a draft until S9; a test ties it to 01's table.
+- Baseline CV macro-F1 is 0.834, the contract's exploratory value 0.883. On training data only, C=10 gave 0.875, so regularisation is the likely cause (unproven). S8 tunes `alpha` (= 1/C): scikit-learn 1.10 deprecates `C`.
 
 ## Sessions
 
