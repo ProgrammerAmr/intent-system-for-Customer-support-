@@ -1,0 +1,78 @@
+﻿intent,category,status,negation_in_name,messages,median_words,negation,share_negation,states_time,share_states_time,stated_duration,share_stated_duration,time_point,share_time_point,timing_question,share_timing_question,question_mark,share_question_mark,two_or_more_sentences,share_two_or_more_sentences,money,share_money,own_words
+Refund_not_showing_up,Failure or delay,Draft,True,162,10.0,114,0.703704,11,0.067901,8,0.049383,5,0.030864,9,0.055556,72,0.444444,51,0.314815,0,0.0,4
+activate_my_card,Information & requests,Draft,False,159,9.0,21,0.132075,0,0.0,0,0.0,0,0.0,3,0.018868,94,0.591195,9,0.056604,0,0.0,7
+age_limit,Information & requests,Draft,False,110,9.0,0,0.0,1,0.009091,1,0.009091,0,0.0,0,0.0,99,0.9,2,0.018182,0,0.0,6
+apple_pay_or_google_pay,Information & requests,Check,False,123,9.0,38,0.308943,0,0.0,0,0.0,0,0.0,0,0.0,96,0.780488,11,0.089431,0,0.0,2
+atm_support,Information & requests,Draft,False,85,7.0,0,0.0,0,0.0,0,0.0,0,0.0,0,0.0,76,0.894118,1,0.011765,0,0.0,2
+automatic_top_up,Information & requests,Draft,False,125,9.0,6,0.048,1,0.008,1,0.008,0,0.0,0,0.0,111,0.888,7,0.056,0,0.0,6
+balance_not_updated_after_bank_transfer,Failure or delay,Draft,True,171,11.0,108,0.631579,29,0.169591,28,0.163743,1,0.005848,42,0.245614,94,0.549708,47,0.274854,0,0.0,1
+balance_not_updated_after_cheque_or_cash_deposit,Failure or delay,Draft,True,181,13.0,136,0.751381,55,0.303867,21,0.116022,34,0.187845,16,0.088398,95,0.524862,50,0.276243,1,0.005525,1
+beneficiary_not_allowed,Failure or delay,Draft,True,156,9.5,112,0.717949,0,0.0,0,0.0,0,0.0,0,0.0,95,0.608974,38,0.24359,0,0.0,3
+cancel_transfer,Information & requests,Check,False,157,10.0,26,0.165605,25,0.159236,0,0.0,25,0.159236,0,0.0,62,0.394904,46,0.292994,0,0.0,2
+card_about_to_expire,Information & requests,Draft,False,129,11.0,0,0.0,0,0.0,0,0.0,0,0.0,7,0.054264,105,0.813953,19,0.147287,0,0.0,2
+card_acceptance,Information & requests,Draft,False,57,8.0,4,0.070175,0,0.0,0,0.0,0,0.0,0,0.0,53,0.929825,0,0.0,0,0.0,1
+card_arrival,Failure or delay,Check,False,153,10.0,54,0.352941,16,0.104575,15,0.098039,1,0.006536,13,0.084967,120,0.784314,16,0.104575,0,0.0,2
+card_delivery_estimate,Information & requests,Draft,False,112,8.0,4,0.035714,5,0.044643,3,0.026786,2,0.017857,45,0.401786,94,0.839286,10,0.089286,0,0.0,3
+card_linking,Information & requests,Draft,False,139,12.0,7,0.05036,12,0.086331,0,0.0,12,0.086331,0,0.0,105,0.755396,20,0.143885,0,0.0,4
+card_not_working,Failure or delay,Draft,True,111,9.0,73,0.657658,13,0.117117,0,0.0,13,0.117117,2,0.018018,51,0.459459,24,0.216216,0,0.0,3
+card_payment_fee_charged,Fees & amounts,Draft,False,187,12.0,40,0.213904,2,0.010695,1,0.005348,1,0.005348,0,0.0,121,0.647059,45,0.240642,1,0.005348,1
+card_payment_not_recognised,Security,Draft,True,168,11.0,136,0.809524,8,0.047619,7,0.041667,1,0.005952,0,0.0,47,0.279762,46,0.27381,0,0.0,1
+card_payment_wrong_exchange_rate,Fees & amounts,Draft,False,167,12.0,26,0.155689,15,0.08982,0,0.0,15,0.08982,0,0.0,46,0.275449,36,0.215569,0,0.0,2
+card_swallowed,Failure or delay,Draft,False,61,10.0,15,0.245902,0,0.0,0,0.0,0,0.0,0,0.0,35,0.57377,5,0.081967,0,0.0,2
+cash_withdrawal_charge,Fees & amounts,Draft,False,177,11.0,27,0.152542,5,0.028249,0,0.0,5,0.028249,0,0.0,144,0.813559,51,0.288136,0,0.0,2
+cash_withdrawal_not_recognised,Security,Draft,True,160,12.5,111,0.69375,4,0.025,4,0.025,0,0.0,0,0.0,38,0.2375,48,0.3,11,0.06875,3
+change_pin,Information & requests,Draft,False,120,9.0,3,0.025,0,0.0,0,0.0,0,0.0,0,0.0,97,0.808333,10,0.083333,0,0.0,2
+compromised_card,Security,Draft,False,85,12.0,30,0.352941,0,0.0,0,0.0,0,0.0,0,0.0,36,0.423529,23,0.270588,0,0.0,4
+contactless_not_working,Failure or delay,Check,True,35,8.0,19,0.542857,6,0.171429,0,0.0,6,0.171429,0,0.0,24,0.685714,7,0.2,0,0.0,1
+country_support,Information & requests,Draft,False,128,8.5,13,0.101562,0,0.0,0,0.0,0,0.0,0,0.0,108,0.84375,10,0.078125,0,0.0,3
+declined_card_payment,Failure or delay,Draft,True,152,9.0,68,0.447368,10,0.065789,0,0.0,10,0.065789,1,0.006579,82,0.539474,42,0.276316,0,0.0,4
+declined_cash_withdrawal,Failure or delay,Draft,True,172,11.0,97,0.563953,11,0.063953,0,0.0,11,0.063953,0,0.0,97,0.563953,57,0.331395,0,0.0,2
+declined_transfer,Failure or delay,Draft,True,132,10.0,32,0.242424,10,0.075758,0,0.0,10,0.075758,0,0.0,59,0.44697,44,0.333333,0,0.0,3
+direct_debit_payment_not_recognised,Security,Draft,True,182,12.0,135,0.741758,21,0.115385,18,0.098901,3,0.016484,2,0.010989,59,0.324176,41,0.225275,0,0.0,3
+disposable_card_limits,Information & requests,Draft,False,121,10.0,5,0.041322,0,0.0,0,0.0,0,0.0,0,0.0,100,0.826446,4,0.033058,0,0.0,3
+edit_personal_details,Information & requests,Draft,False,120,8.0,5,0.041667,0,0.0,0,0.0,0,0.0,0,0.0,52,0.433333,3,0.025,0,0.0,7
+exchange_charge,Fees & amounts,Draft,False,121,8.0,0,0.0,0,0.0,0,0.0,0,0.0,0,0.0,112,0.92562,3,0.024793,0,0.0,2
+exchange_rate,Fees & amounts,Check,False,112,7.0,0,0.0,0,0.0,0,0.0,0,0.0,0,0.0,95,0.848214,0,0.0,0,0.0,2
+exchange_via_app,Information & requests,Draft,False,118,8.0,5,0.042373,0,0.0,0,0.0,0,0.0,0,0.0,103,0.872881,5,0.042373,0,0.0,2
+extra_charge_on_statement,Fees & amounts,Draft,False,166,11.0,33,0.198795,1,0.006024,0,0.0,1,0.006024,1,0.006024,112,0.674699,28,0.168675,82,0.493976,3
+failed_transfer,Failure or delay,Draft,True,136,10.0,64,0.470588,7,0.051471,0,0.0,7,0.051471,0,0.0,90,0.661765,56,0.411765,1,0.007353,2
+fiat_currency_support,Information & requests,Draft,False,126,8.0,2,0.015873,0,0.0,0,0.0,0,0.0,0,0.0,110,0.873016,1,0.007937,0,0.0,4
+get_disposable_virtual_card,Information & requests,Draft,False,96,8.0,5,0.052083,0,0.0,0,0.0,0,0.0,1,0.010417,79,0.822917,3,0.03125,0,0.0,1
+get_physical_card,Information & requests,Check,False,106,7.0,30,0.283019,0,0.0,0,0.0,0,0.0,3,0.028302,73,0.688679,6,0.056604,0,0.0,0
+getting_spare_card,Information & requests,Draft,False,129,8.0,0,0.0,0,0.0,0,0.0,0,0.0,1,0.007752,106,0.821705,10,0.077519,0,0.0,3
+getting_virtual_card,Information & requests,Check,False,98,9.0,19,0.193878,0,0.0,0,0.0,0,0.0,4,0.040816,67,0.683673,5,0.05102,0,0.0,0
+lost_or_stolen_card,Security,Draft,False,82,9.0,10,0.121951,3,0.036585,0,0.0,3,0.036585,0,0.0,40,0.487805,33,0.402439,0,0.0,2
+lost_or_stolen_phone,Security,Check,False,121,11.0,39,0.322314,16,0.132231,0,0.0,16,0.132231,0,0.0,69,0.570248,31,0.256198,0,0.0,3
+order_physical_card,Information & requests,Draft,False,120,7.0,3,0.025,0,0.0,0,0.0,0,0.0,0,0.0,90,0.75,8,0.066667,0,0.0,1
+passcode_forgotten,Information & requests,Check,False,104,7.0,46,0.442308,0,0.0,0,0.0,0,0.0,0,0.0,43,0.413462,11,0.105769,0,0.0,5
+pending_card_payment,Failure or delay,Draft,False,159,11.0,43,0.27044,23,0.144654,10,0.062893,13,0.081761,27,0.169811,110,0.691824,44,0.27673,0,0.0,2
+pending_cash_withdrawal,Failure or delay,Draft,False,143,11.0,42,0.293706,7,0.048951,2,0.013986,5,0.034965,19,0.132867,99,0.692308,35,0.244755,0,0.0,3
+pending_top_up,Failure or delay,Draft,False,143,10.0,58,0.405594,11,0.076923,3,0.020979,9,0.062937,27,0.188811,79,0.552448,37,0.258741,0,0.0,3
+pending_transfer,Failure or delay,Draft,False,148,10.0,33,0.222973,14,0.094595,12,0.081081,2,0.013514,50,0.337838,95,0.641892,45,0.304054,0,0.0,2
+pin_blocked,Failure or delay,Check,False,113,9.0,11,0.097345,0,0.0,0,0.0,0,0.0,0,0.0,77,0.681416,24,0.212389,0,0.0,4
+receiving_money,Information & requests,Draft,False,95,10.0,1,0.010526,0,0.0,0,0.0,0,0.0,0,0.0,87,0.915789,8,0.084211,0,0.0,3
+request_refund,Information & requests,Draft,False,169,10.0,44,0.260355,5,0.029586,5,0.029586,0,0.0,1,0.005917,88,0.52071,44,0.260355,0,0.0,1
+reverted_card_payment?,Failure or delay,Draft,False,160,10.0,41,0.25625,20,0.125,19,0.11875,4,0.025,0,0.0,76,0.475,40,0.25,0,0.0,5
+supported_cards_and_currencies,Information & requests,Draft,False,129,10.0,3,0.023256,0,0.0,0,0.0,0,0.0,0,0.0,108,0.837209,12,0.093023,0,0.0,0
+terminate_account,Information & requests,Check,False,108,8.0,25,0.231481,0,0.0,0,0.0,0,0.0,0,0.0,24,0.222222,21,0.194444,0,0.0,6
+top_up_by_bank_transfer_charge,Fees & amounts,Draft,False,111,9.0,0,0.0,0,0.0,0,0.0,0,0.0,0,0.0,104,0.936937,0,0.0,0,0.0,3
+top_up_by_card_charge,Fees & amounts,Draft,False,114,11.0,0,0.0,0,0.0,0,0.0,0,0.0,0,0.0,101,0.885965,1,0.008772,0,0.0,2
+top_up_by_cash_or_cheque,Information & requests,Draft,False,113,9.0,9,0.079646,0,0.0,0,0.0,0,0.0,1,0.00885,87,0.769912,5,0.044248,0,0.0,0
+top_up_failed,Failure or delay,Draft,True,139,10.0,66,0.47482,19,0.136691,9,0.064748,13,0.093525,0,0.0,69,0.496403,51,0.366906,0,0.0,4
+top_up_limits,Information & requests,Draft,False,90,8.0,0,0.0,0,0.0,0,0.0,0,0.0,0,0.0,77,0.855556,0,0.0,0,0.0,1
+top_up_reverted,Failure or delay,Draft,False,141,11.0,38,0.269504,3,0.021277,2,0.014184,1,0.007092,0,0.0,89,0.631206,54,0.382979,0,0.0,2
+topping_up_by_card,Information & requests,Check,False,103,10.0,25,0.242718,1,0.009709,1,0.009709,0,0.0,0,0.0,58,0.563107,4,0.038835,0,0.0,2
+transaction_charged_twice,Fees & amounts,Draft,False,175,10.0,11,0.062857,2,0.011429,1,0.005714,1,0.005714,1,0.005714,74,0.422857,48,0.274286,0,0.0,5
+transfer_fee_charged,Fees & amounts,Draft,False,170,11.0,44,0.258824,3,0.017647,0,0.0,3,0.017647,0,0.0,125,0.735294,62,0.364706,0,0.0,0
+transfer_into_account,Information & requests,Draft,False,113,11.0,5,0.044248,0,0.0,0,0.0,0,0.0,0,0.0,77,0.681416,13,0.115044,0,0.0,2
+transfer_not_received_by_recipient,Failure or delay,Draft,True,171,12.0,124,0.725146,40,0.233918,28,0.163743,13,0.076023,26,0.152047,107,0.625731,58,0.339181,0,0.0,5
+transfer_timing,Information & requests,Draft,False,128,11.0,4,0.03125,3,0.023438,3,0.023438,0,0.0,81,0.632812,118,0.921875,18,0.140625,0,0.0,1
+unable_to_verify_identity,Failure or delay,Draft,True,102,8.0,60,0.588235,5,0.04902,5,0.04902,0,0.0,4,0.039216,30,0.294118,9,0.088235,0,0.0,4
+verify_my_identity,Information & requests,Draft,False,104,8.0,5,0.048077,0,0.0,0,0.0,0,0.0,0,0.0,86,0.826923,3,0.028846,0,0.0,2
+verify_source_of_funds,Information & requests,Check,False,113,9.0,0,0.0,0,0.0,0,0.0,0,0.0,0,0.0,79,0.699115,0,0.0,0,0.0,5
+verify_top_up,Information & requests,Check,False,122,9.0,13,0.106557,0,0.0,0,0.0,0,0.0,0,0.0,94,0.770492,4,0.032787,0,0.0,0
+virtual_card_not_working,Failure or delay,Draft,True,41,8.0,28,0.682927,0,0.0,0,0.0,0,0.0,0,0.0,18,0.439024,5,0.121951,0,0.0,1
+visa_or_mastercard,Information & requests,Draft,False,135,8.0,6,0.044444,1,0.007407,0,0.0,1,0.007407,0,0.0,86,0.637037,3,0.022222,0,0.0,6
+why_verify_identity,Information & requests,Check,False,121,9.0,25,0.206612,0,0.0,0,0.0,0,0.0,1,0.008264,97,0.801653,5,0.041322,0,0.0,2
+wrong_amount_of_cash_received,Fees & amounts,Check,False,180,12.0,75,0.416667,13,0.072222,0,0.0,13,0.072222,0,0.0,62,0.344444,52,0.288889,40,0.222222,4
+wrong_exchange_rate_for_cash_withdrawal,Fees & amounts,Draft,False,163,12.0,41,0.251534,0,0.0,0,0.0,0,0.0,0,0.0,38,0.233129,38,0.233129,0,0.0,1

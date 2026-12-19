@@ -15,3 +15,4 @@ data/raw/*.csv -text
 data/prepared/* -text
 analysis/samples/* -text
 analysis/outputs/* -text
+analysis/tableau/*.csv -text

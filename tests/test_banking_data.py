@@ -297,7 +297,7 @@ def test_no_test_text_in_audit_summary(test_keys, labels):
 NOTEBOOKS = sorted((ROOT / "analysis" / "notebooks").glob("*.ipynb"))
 ANALYSIS_CSV = sorted(
     path
-    for folder in ("samples", "outputs")
+    for folder in ("samples", "outputs", "tableau")
     for path in (ROOT / "analysis" / folder).glob("*.csv")
 )
 

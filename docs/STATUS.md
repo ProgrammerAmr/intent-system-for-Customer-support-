@@ -2,15 +2,16 @@
 
 Read this first in every session. It shows what is finished, what comes next, and which files to read.
 
-**Next session:** S5. Tableau tables (S7 may also start)
-**State:** S4b tested the six questions: Q1, Q2 and Q3 approved; Q4, Q5 and Q6 reworded.
+**Next session:** S6. Data report, after the owner builds the dashboards (S7 may also start)
+**State:** S5 exported the Tableau tables and wrote the dashboard specification. No workbook yet.
 
 ## Project summary
 
 **Where we are**
 - S1 and S2 added the hash-checked raw loader, the audit and the prepared training set: 9,948 messages, 77 intents.
 - S3 added the draft mapping, time rules, log-odds, word-overlap similarity and labelled samples; the mapping is approved.
-- S4 fixed the rules first, then tested the six questions: 3 approved, 3 reworded. No Tableau tables, model or app yet.
+- S4 fixed the rules first, then tested the six questions: 3 approved, 3 reworded.
+- S5 exported six tables for Tableau. No dashboards, model or app yet.
 
 **Per session**
 - Setup: contract, `CLAUDE.md` working rules, venv notes (`docs/contract/`, `CLAUDE.md`).
@@ -18,6 +19,7 @@ Read this first in every session. It shows what is finished, what comes next, an
 - S2 Audit and preparation: `text.py`, `audit.py`, `prepare.py`, `data/prepared/`, `analysis/notebooks/01_audit.ipynb`, `analysis/report.md`.
 - S3 (a, b, c) Mapping, time rules, log-odds, similarity, smaller samples: `src/analysis/`, `analysis/samples/`, `analysis/outputs/`, `analysis/notebooks/02_mapping_and_rules.ipynb`.
 - S4 (a, b) Question rules, then results: `questions.py`, `exploration.py`, `effects.py`, `analysis/outputs/q*.csv`, `analysis/notebooks/03_exploration.ipynb`, "Questions tested" in `analysis/report.md`.
+- S5 Tableau tables: `src/analysis/tableau.py`, `analysis/tableau/` (six CSV files and the dashboard spec), `tests/test_tableau.py`.
 
 **Things a new session must know**
 - Raw columns are only `text` and `category`. Values are read as strings and nothing becomes NaN (`load_raw` in `source.py`). Expected SHA-256 hashes live in `EXPECTED_SHA256` in `source.py` and in `data/raw/SOURCE.md`. Raw files keep CRLF line endings. Leak tests skip cells that are exactly an intent label: a label can share a key with a test message.
@@ -30,7 +32,8 @@ Read this first in every session. It shows what is finished, what comes next, an
 - An approved mapping change goes in one commit: `categories.csv`, the same rows in `03`, the counts in `test_mapping_counts`, and the samples rebuilt by `analysis.build`. Tests fail until all four agree; do not loosen them.
 - Time counts are 207 / 260 / 388, below the contract's preliminary 287 / 274 / 439. The cause is not found: the contract's exploratory code is not in the repo. Do not change rules to match. `analysis.build` also writes `analysis/outputs/`. Splitting apostrophes reproduces the contract's similarity counts, so lower counts come from that rule.
 - S6's report must state the sample sizes (50 + 50 time rows, 10 per Check intent), that the 61 Draft intents were not re-read, that the time and mapping labels were drafted by a tool and then reviewed and corrected by the owner (never "hand labels"), and that the negation and money labels are the owner's alone. On time rules: 50 of 50 matches were correct. Most of the 8 "missed" messages are outside the three kinds; train-01045 ("when can I expect") is a real gap in the timing-question rule.
-- Until S5 is merged, a pull request needs a passing GitHub "tests" check on both Windows and Ubuntu (`.github/workflows/tests.yml`).
+- For S6: the report's dashboard part must match `analysis/tableau/README.md`: Q1-Q3 as approved, Q4-Q6 only in their reworded wording with caveats, Q5 marked "not validated", no money view by category, and no "customer demand" reading of counts. A test keeps the report's Finding and Caveat lines quoted in that README, so change both together.
+- Tableau pairs are 77 at 0.85 (02's preliminary 80): the apostrophe rule again. `analysis.build` writes `analysis/tableau/`; only pairs at 0.80 or higher are exported.
 
 ## Sessions
 
@@ -45,7 +48,7 @@ States: `Not started`, `Planning`, `Approved`, `In review`, `Merged`.
 | S3c. Smaller label samples | Merged | S3b merged | 02: time expressions; 03: how to approve |
 | S4a. Question definitions | Merged | S3a to S3c merged, owner's labels done | 02: questions, methods, test data policy |
 | S4b. Questions tested | Merged | S4a merged, skim samples labelled or declined | 02: questions, methods; 03: how to approve |
-| S5. Tableau tables | Not started | S4b merged | 02: Tableau workbook |
+| S5. Tableau tables | Merged | S4b merged | 02: Tableau workbook |
 | S6. Data report | Not started | S5 merged, dashboards built by the owner | 02: all; 04: expected outputs |
 | S7. Thin NLP version | Not started | S2 merged | 01: inputs and outputs, data and ML plan, architecture |
 | S8. Experiments | Not started | S7 merged | 01: data and ML plan, evaluation |
@@ -59,6 +62,7 @@ What each session delivers and leaves out is in [05-build-plan.md](contract/05-b
 
 ## Waiting on the owner
 
+- [ ] Build the three dashboards from `analysis/tableau/README.md` (needed before S6), in Tableau Public or Desktop
 - [ ] Confirm the reading of `similarity_pairs.csv`, if Q5 should be validated
 - [ ] Data Analysis submission deadline
 - [ ] NLP submission deadline
@@ -66,7 +70,7 @@ What each session delivers and leaves out is in [05-build-plan.md](contract/05-b
 - [ ] Both instructors know the courses share a dataset and repository
 - [ ] Each course's policy on AI coding tools
 
-None of these blocks S5. Dashboards use approved findings, or reworded ones in their narrowed wording.
+Only the dashboards block S6. They use approved findings, or reworded ones in their narrowed wording.
 
 ## Decision log
 
@@ -116,6 +120,11 @@ Add one row for each approved decision that changes or settles the contract.
 | 2026-12-19 | Owner | Check 2 does not apply to Q3 and Q4; for Q5 it needs the owner's confirmed reading of the pairs (not done) | Q3 and Q4 only count words |
 | 2026-12-19 | Owner | A finding disappears without the Check intents if the sign flips, the interval includes 0 or check 3 starts to fail | 03 step 4 did not define it |
 | 2026-12-19 | Owner | The negation and money samples were labelled by the owner alone | The report must say how each label was made |
+| 2026-12-19 | Owner | A sixth table, `vocabulary_coverage`, is added; this changes 02's list of five tables | Q3 is approved and needs its curve |
+| 2026-12-19 | S5 | `analysis.build` also writes the Tableau tables, from the same closest-message and log-odds results | One command keeps outputs and tables in step |
+| 2026-12-19 | S5 | `overlap_pairs` holds only pairs at 0.80 or higher, single words | Lower scores were never checked |
+| 2026-12-19 | S5 | `intents` holds counts beside shares; a category share in Tableau is SUM(count) / SUM(messages) | Averaging intent shares gives a different number |
+| 2026-12-19 | S5 | Tableau CSV files have a byte order mark | Excel on Windows then reads £ and € correctly |
 
 ## Updating this file
 

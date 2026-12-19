@@ -1,4 +1,4 @@
-"""Rebuild every sample and output file from the prepared training data.
+"""Rebuild every sample, output file and Tableau table from the prepared training data.
 
 Run ``python -m analysis.build``. It prints counts only, then how far the
 owner's labelling is and, when a sample is fully labelled, its score. It exits
@@ -32,6 +32,7 @@ from analysis.samples import (
     write_samples,
 )
 from analysis.similarity import SETTINGS, closest_table, different_intent_counts
+from analysis.tableau import TABLEAU_DIR, write_tableau
 from banking_data.prepare import load_prepared, write_csv
 
 LABELS_DIR = ROOT / "analysis" / "labels"
@@ -170,6 +171,7 @@ def main(
     labels_dir: Path = LABELS_DIR,
     samples_dir: Path = SAMPLES_DIR,
     outputs_dir: Path = OUTPUTS_DIR,
+    tableau_dir: Path = TABLEAU_DIR,
 ) -> None:
     prepared, categories = load_prepared(), load_categories()
     samples = write_samples(prepared, categories, samples_dir)
@@ -179,6 +181,17 @@ def main(
         prepared, categories, outputs_dir, samples_dir, labels_dir
     )
     for path, table in files.items():
+        print(f"analysis/{path.parent.name}/{path.name}: {len(table)} rows")
+    # Reuse the two slow results instead of computing them again.
+    closest = files[outputs_dir / "closest_messages.csv"]
+    tables = write_tableau(
+        prepared,
+        categories,
+        closest[closest["setting"] == "words"],
+        files[outputs_dir / "intent_terms.csv"],
+        tableau_dir,
+    )
+    for path, table in tables.items():
         print(f"analysis/{path.parent.name}/{path.name}: {len(table)} rows")
     lines, trusted = label_report(samples, prepared, categories, labels_dir)
     print("\n".join(lines))
