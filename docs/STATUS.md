@@ -33,6 +33,7 @@ Read this first in every session. It shows what is finished, what comes next, an
 - Time counts are 207 / 260 / 388, below the contract's preliminary 287 / 274 / 439. The cause is not found: the contract's exploratory code is not in the repo. Do not change rules to match. `analysis.build` also writes `analysis/outputs/`. Splitting apostrophes reproduces the contract's similarity counts, so lower counts come from that rule.
 - S6's report must state the sample sizes (50 + 50 time rows, 10 per Check intent), that the 61 Draft intents were not re-read, that the time and mapping labels were drafted by a tool and then reviewed and corrected by the owner (never "hand labels"), and that the negation and money labels are the owner's alone. On time rules: 50 of 50 matches were correct. Most of the 8 "missed" messages are outside the three kinds; train-01045 ("when can I expect") is a real gap in the timing-question rule.
 - For S6: the report's dashboard part must match `analysis/tableau/README.md`: Q1-Q3 as approved, Q4-Q6 only in their reworded wording with caveats, Q5 marked "not validated", no money view by category, and no "customer demand" reading of counts. A test keeps the report's Finding and Caveat lines quoted in that README, so change both together.
+- Tableau pairs are 77 at 0.85 (02's preliminary 80): the apostrophe rule again. `analysis.build` writes `analysis/tableau/`; only pairs at 0.80 or higher are exported.
 - The model is not committed: run `python -m triage.train` once per clone (about 2 minutes on 12 cores, longer on a small laptop). The app loads only `models/`, after checking the scikit-learn version and file hash. `teams.csv` is a draft until S9; a test ties it to 01's table.
 - Baseline CV macro-F1 is 0.834, the contract's exploratory value 0.883. On training data only, C=10 gave 0.875, so regularisation is the likely cause (unproven). S8 tunes `alpha` (= 1/C): scikit-learn 1.10 deprecates `C`.
 
@@ -131,6 +132,7 @@ Add one row for each approved decision that changes or settles the contract.
 | 2026-12-20 | Owner | `streamlit==1.68.0` approved, with its 21 indirect packages | The app's screen |
 | 2026-12-20 | Owner | The metadata records the model file's SHA-256, checked before `joblib.load` | A damaged or swapped file is refused before it can run code |
 | 2026-12-20 | S7 | Baseline: default regularisation, `max_iter=1000`, 5 shuffled stratified folds with seed 42 | The contract's common starting point; repeatable |
+| 2026-12-20 | Owner | `LogisticRegression` sets `solver="lbfgs"` explicitly | scikit-learn 1.10's default "auto" may change without a warning |
 
 ## Updating this file
 

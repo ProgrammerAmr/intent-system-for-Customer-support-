@@ -33,8 +33,9 @@ def build_pipeline() -> Pipeline:
     return Pipeline(
         [
             ("tfidf", TfidfVectorizer(lowercase=True, ngram_range=(1, 2))),
-            # More iterations only let the solver finish; the model is the same.
-            ("classifier", LogisticRegression(max_iter=1000)),
+            # The solver is named because the default, "auto", may choose another
+            # one in a later scikit-learn. More iterations only let it finish.
+            ("classifier", LogisticRegression(solver="lbfgs", max_iter=1000)),
         ]
     )
 
