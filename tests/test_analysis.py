@@ -519,6 +519,7 @@ def test_broken_mapping_file_does_not_hide_the_time_report(tmp_path, capsys):
             labels_dir=labels,
             samples_dir=tmp_path / "samples",
             outputs_dir=tmp_path / "outputs",
+            tableau_dir=tmp_path / "tableau",
         )
 
     printed = capsys.readouterr().out
