@@ -1,7 +1,7 @@
 # Tableau tables and dashboard specification
 
 Python calculates every value. Tableau only filters, counts and divides those
-counts. `python -m analysis.build` rewrites the CSV files here; never edit them
+counts. `<python> -m analysis.build` rewrites the CSV files here; never edit them
 by hand.
 
 ## The tables
@@ -53,7 +53,8 @@ For every category filter in the first data source, use `category` from
 ## Step list (Windows, free Tableau Public app)
 
 1. Get the latest repository files on Windows.
-2. Install and open Tableau Public.
+2. Install and open Tableau Public (Tableau's help calls the free app "Tableau
+   Desktop Public Edition").
 3. Under **Connect**, choose **Text file** and open `analysis/tableau/intents.csv`.
 4. From the file list on the left, drag `messages.csv` next to `intents`. In the
    relationship box, match `intent` to `intent`.
@@ -105,7 +106,8 @@ Also check once:
 - **Saving locally:** Tableau's help says the free Desktop Public Edition can
   also save workbooks on your computer. If your version offers
   **File > Save As**, choose "Tableau Packaged Workbook (.twbx)", which holds
-  the data too. If it does not, update the app.
+  the data too. This was not tried in every version: if the option is missing,
+  update the app, or use Save to Tableau Public.
 - **Tableau Desktop** (the paid product) saves a `.twbx` file locally.
 
 Publish only with the credit below on the dashboard.
@@ -175,7 +177,9 @@ Filter: `intents.category` (views 1 and 2).
 ## Dashboard 2: Intent Explorer
 
 Add filter actions (**Dashboard > Actions > Filter**): selecting a category in
-view 1 filters the intents, and selecting an intent filters views 2 and 3.
+view 1 filters the intents, and selecting an intent filters views 2 and 3. If
+you show a category filter, set it to **Apply to Worksheets > Only This
+Worksheet** on view 1, so it never filters the money view.
 
 ### 1. Which intents are in each category?
 
@@ -217,9 +221,13 @@ view 1 filters the intents, and selecting an intent filters views 2 and 3.
 
 ## Dashboard 3: Where Wording Overlaps
 
-All three views use Overlap pairs. Add one filter on `score`, **At least**,
-default 0.85, and apply it to all three sheets. Use the values 0.80, 0.85 and
-0.90.
+All three views use Overlap pairs. Give the threshold three fixed choices:
+
+1. Create a parameter named `Threshold`: type Float, allowable values **List**
+   0.80, 0.85, 0.90, current value 0.85.
+2. Create a calculated field `Above threshold`: `[score] >= [Threshold]`.
+3. Put it on **Filters** of all three sheets and keep True.
+4. Show the parameter on the dashboard.
 
 Put this caption on the dashboard: "at a word-overlap similarity of 0.85, 123
 messages have a closest message with another intent, and these form 77 message
@@ -231,7 +239,7 @@ rebuild it from the pairs.
 ### 1. Which intent pairs share wording most often? (not validated)
 
 - **Fields:** `intent_pair`, `COUNTD(pair_id)`; ranked bars, top rows first.
-- **Filter:** `score`.
+- **Filter:** `Above threshold`.
 - **Caption:** "Word-overlap similarity measures shared words, not meaning. Not
   validated."
 
@@ -239,7 +247,7 @@ rebuild it from the pairs.
 
 - **Fields:** `intent_a`, `text_display_a`, `intent_b`, `text_display_b`,
   `score`; a text table with the two messages side by side.
-- **Filter:** `score`; a filter action from view 1 on `intent_pair`.
+- **Filter:** `Above threshold`; a filter action from view 1 on `intent_pair`.
 - **Caption:** "Word-overlap similarity measures shared words, not meaning.
   Whether these pairs are different problems is not confirmed."
 
@@ -247,6 +255,6 @@ rebuild it from the pairs.
 
 - **Fields:** `COUNTD(pair_id)` as one large number. It reads 172 at 0.80, 77 at
   0.85 and 20 at 0.90.
-- **Filter:** `score`.
+- **Filter:** `Above threshold`.
 - **Caption:** "The threshold is a choice. Word-overlap similarity measures
   shared words, not meaning."
