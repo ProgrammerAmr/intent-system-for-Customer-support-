@@ -1,6 +1,6 @@
 # Labels reviewed by the owner
 
-The labels were drafted by a tool and then reviewed and corrected by the owner. The report must describe them this way, never as hand labels.
+The time and mapping labels were drafted by a tool, then reviewed and corrected by the owner; the report must describe them this way, never as hand labels. `negation_rule.csv` and `money_rule.csv` were labelled by the owner alone.
 
 Only the owner writes label files here. Code reads them and never changes them. Commit them, so the scores can be reproduced.
 
