@@ -2,16 +2,15 @@
 
 Read this first in every session. It shows what is finished, what comes next, and which files to read.
 
-**Next session:** S6. Data report, after the owner builds the dashboards (S7 may also start)
-**State:** S5 exported the Tableau tables and wrote the dashboard specification. No workbook yet.
+**Next session:** S6. Data report, after the owner builds the dashboards (S8 may also start)
+**State:** S5 specified the dashboards (no workbook yet). S7 added a baseline model and a one-message app.
 
 ## Project summary
 
 **Where we are**
-- S1 and S2 added the hash-checked raw loader, the audit and the prepared training set: 9,948 messages, 77 intents.
-- S3 added the draft mapping, time rules, log-odds, word-overlap similarity and labelled samples; the mapping is approved.
-- S4 fixed the rules first, then tested the six questions: 3 approved, 3 reworded.
-- S5 exported six tables for Tableau. No dashboards, model or app yet.
+- Data: a hash-checked loader, an audit and the prepared training set (9,948 messages, 77 intents).
+- Analysis (S3-S5): mapping approved; six questions tested (3 approved, 3 reworded); six Tableau tables exported; no dashboards yet.
+- NLP (S7): an untuned TF-IDF and Logistic Regression baseline with a one-screen app; no decision policy yet.
 
 **Per session**
 - Setup: contract, `CLAUDE.md` working rules, venv notes (`docs/contract/`, `CLAUDE.md`).
@@ -20,10 +19,11 @@ Read this first in every session. It shows what is finished, what comes next, an
 - S3 (a, b, c) Mapping, time rules, log-odds, similarity, smaller samples: `src/analysis/`, `analysis/samples/`, `analysis/outputs/`, `analysis/notebooks/02_mapping_and_rules.ipynb`.
 - S4 (a, b) Question rules, then results: `questions.py`, `exploration.py`, `effects.py`, `analysis/outputs/q*.csv`, `analysis/notebooks/03_exploration.ipynb`, "Questions tested" in `analysis/report.md`.
 - S5 Tableau tables: `src/analysis/tableau.py`, `analysis/tableau/` (six CSV files and the dashboard spec), `tests/test_tableau.py`.
+- S7 Thin NLP version: `src/triage/` (`train.py`, `predictor.py`, `teams.py`, draft `teams.csv`), `app/streamlit_app.py`, `tests/test_triage.py`.
 
 **Things a new session must know**
 - Raw columns are only `text` and `category`. Values are read as strings and nothing becomes NaN (`load_raw` in `source.py`). Expected SHA-256 hashes live in `EXPECTED_SHA256` in `source.py` and in `data/raw/SOURCE.md`. Raw files keep CRLF line endings. Leak tests skip cells that are exactly an intent label: a label can share a key with a test message.
-- Python is 3.12. Only `requirements.txt` holds versions (S3b added scikit-learn: an older S7 branch rebases it). It was frozen on Linux, so Windows-only helpers such as `colorama` are not pinned.
+- Python is 3.12. Only `requirements.txt` holds versions. It was frozen on Linux, so Windows-only helpers such as `colorama` are not pinned.
 - `data/prepared/` is committed. Tests fail if it is stale: rerun `banking_data.audit` and `prepare`. `matching_key` is frozen (pinned by a test). Text rules for word counts change `text_analysis` only. Rerun the notebooks after `banking_data` or `analysis` changes (command in `CLAUDE.md`).
 - `text_analysis` keeps "don't" as one word. A typed "dont" stays a different word (113 uses against 2,249).
 - The owner fills copies of `analysis/samples/` into `analysis/labels/` and commits them, so scores can be reproduced. Code never writes there. A change to a time rule or `text_analysis` makes the time labels stale, and one to `negation_found` or `money_found` the skim labels. Mapping labels are scored from the label file, so editing `categories.csv` is safe.
@@ -34,6 +34,8 @@ Read this first in every session. It shows what is finished, what comes next, an
 - S6's report must state the sample sizes (50 + 50 time rows, 10 per Check intent), that the 61 Draft intents were not re-read, that the time and mapping labels were drafted by a tool and then reviewed and corrected by the owner (never "hand labels"), and that the negation and money labels are the owner's alone. On time rules: 50 of 50 matches were correct. Most of the 8 "missed" messages are outside the three kinds; train-01045 ("when can I expect") is a real gap in the timing-question rule.
 - For S6: the report's dashboard part must match `analysis/tableau/README.md`: Q1-Q3 as approved, Q4-Q6 only in their reworded wording with caveats, Q5 marked "not validated", no money view by category, and no "customer demand" reading of counts. A test keeps the report's Finding and Caveat lines quoted in that README, so change both together.
 - Tableau pairs are 77 at 0.85 (02's preliminary 80): the apostrophe rule again. `analysis.build` writes `analysis/tableau/`; only pairs at 0.80 or higher are exported.
+- The model is not committed: run `python -m triage.train` once per clone (about 2 minutes on 12 cores, longer on a small laptop). The app loads only `models/`, after checking the scikit-learn version and file hash. `teams.csv` is a draft until S9; a test ties it to 01's table.
+- Baseline CV macro-F1 is 0.834, the contract's exploratory value 0.883. On training data only, C=10 gave 0.875, so regularisation is the likely cause (unproven). S8 tunes `alpha` (= 1/C): scikit-learn 1.10 deprecates `C`.
 
 ## Sessions
 
@@ -50,7 +52,7 @@ States: `Not started`, `Planning`, `Approved`, `In review`, `Merged`.
 | S4b. Questions tested | Merged | S4a merged, skim samples labelled or declined | 02: questions, methods; 03: how to approve |
 | S5. Tableau tables | Merged | S4b merged | 02: Tableau workbook |
 | S6. Data report | Not started | S5 merged, dashboards built by the owner | 02: all; 04: expected outputs |
-| S7. Thin NLP version | Not started | S2 merged | 01: inputs and outputs, data and ML plan, architecture |
+| S7. Thin NLP version | Merged | S2 merged | 01: inputs and outputs, data and ML plan, architecture |
 | S8. Experiments | Not started | S7 merged | 01: data and ML plan, evaluation |
 | S9. Decision policy | Not started | S8 merged | 01: teams, decision policy, evaluation |
 | S10. Full app | Not started | S9 merged | 01: inputs and outputs, screens, decision policy |
@@ -125,6 +127,12 @@ Add one row for each approved decision that changes or settles the contract.
 | 2026-12-19 | S5 | `overlap_pairs` holds only pairs at 0.80 or higher, single words | Lower scores were never checked |
 | 2026-12-19 | S5 | `intents` holds counts beside shares; a category share in Tableau is SUM(count) / SUM(messages) | Averaging intent shares gives a different number |
 | 2026-12-19 | S5 | Tableau CSV files have a byte order mark | Excel on Windows then reads £ and € correctly |
+| 2026-12-20 | Owner | A draft team map (`src/triage/teams.csv`) arrives in S7, not S9; S9 freezes it | Milestone 2 says the app returns a team |
+| 2026-12-20 | Owner | The model files are not committed; `python -m triage.train` rebuilds them | About 15 MB per retrain would stay in Git history |
+| 2026-12-20 | Owner | `streamlit==1.68.0` approved, with its 21 indirect packages | The app's screen |
+| 2026-12-20 | Owner | The metadata records the model file's SHA-256, checked before `joblib.load` | A damaged or swapped file is refused before it can run code |
+| 2026-12-20 | S7 | Baseline: default regularisation, `max_iter=1000`, 5 shuffled stratified folds with seed 42 | The contract's common starting point; repeatable |
+| 2026-12-20 | Owner | `LogisticRegression` sets `solver="lbfgs"` explicitly | scikit-learn 1.10's default "auto" may change without a warning |
 
 ## Updating this file
 

@@ -127,6 +127,15 @@ for `02_mapping_and_rules.ipynb`). No test checks that its outputs are current:
 <python> -c "import nbformat; from nbclient import NotebookClient as C; p='analysis/notebooks/01_audit.ipynb'; nb=nbformat.read(p, 4); C(nb, record_timing=False).execute(); nbformat.write(nb, p)"
 ```
 
+Train the model (about 2 minutes on 12 cores, longer on a small laptop). It writes `models/`, which Git
+ignores, so run this once after cloning and again when the prepared data or the
+scikit-learn version changes. Then start the app:
+
+```text
+<python> -m triage.train
+<python> -m streamlit run app/streamlit_app.py
+```
+
 After an approved dependency change, rebuild the pins and save the output to
 `requirements.txt` as UTF-8:
 
