@@ -266,7 +266,9 @@ Where they differ from this report, this report is right.
 ![How People Write dashboard](tableau/screenshots/how-people-write.jpg)
 
 - **Answers:** how often do Failure or delay messages use a negation word (Q1) and state a time (Q2), compared with Information & requests? How few words cover half of all word uses (Q3)? What did preparation remove?
-- **Caveat:** the categories are ours, and some intent names already say that something did not happen. A stated time is not a real waiting time. The words that cover half of all uses are mostly common ones.
+- **Caveat for [Q1](#q1-negation-approved) (approved):** the categories are ours, and some intent names already say that something did not happen. Without those intents, only 9 Failure or delay intents remain and the gap is 17.8 points (15.2 to 20.5).
+- **Caveat for [Q2](#q2-stated-time-approved) (approved):** this is what people write, not how long they really waited.
+- **Caveat for [Q3](#q3-vocabulary-approved) (approved):** these are mostly common words such as "i" and "my".
 
 ### Intent Explorer
 
@@ -274,15 +276,16 @@ Where they differ from this report, this report is right.
 
 - **Answers:** which intents are in a category, which words are over-represented in one intent (Q4), what its messages say, and which intents show an amount of money (Q6).
 - **In this screenshot:** no intent is selected, so the word and message views are empty; they fill when you select one. The money view is also scrolled past `extra_charge_on_statement`, so the largest bar in the picture is not the largest in the data.
-- **Caveat (Q4, reworded):** the word lists often do not set an intent apart. They depend on the ranking method, and common words are hidden.
-- **Caveat (Q6, reworded):** amounts are mostly in one intent, which probably reflects how the messages were collected. It is not a pattern of the Fees & amounts category, so this view is by intent only.
+- **Caveat for [Q4](#q4-distinctive-words-reworded) (reworded):** the lists depend on the ranking method, and common words are hidden.
+- **Caveat for [Q6](#q6-money-amounts-reworded) (reworded):** this probably reflects how the messages were collected.
+- The money view is by intent only, because the pattern does not hold across the Fees & amounts category.
 
 ### Where Wording Overlaps
 
 ![Where Wording Overlaps dashboard](tableau/screenshots/where-wording-overlaps.png)
 
 - **Answers:** which intent pairs share wording, what the two messages of each pair say, and how many pairs reach the chosen threshold (Q5).
-- **Caveat (Q5, reworded, not validated):** this measures shared words, not meaning. Whether these pairs really are different problems is not confirmed.
+- **Caveat for [Q5](#q5-word-overlap-similarity-reworded-not-validated) (reworded, not validated):** this measures shared words, not meaning, and whether these pairs really are different problems is not confirmed.
 
 ## What each finding influenced
 
@@ -311,7 +314,7 @@ Each finding has one label:
 
 ## Preliminary and project numbers
 
-The [plan for this track](../docs/contract/02-data-analysis-track.md) holds preliminary numbers from exploratory code that is not in the repository. These are the ones this project did not reproduce. No rule was changed to match them.
+The [plan for this track](../docs/contract/02-data-analysis-track.md) holds preliminary numbers from exploratory code that is not in the repository. These are the ones this project calculated and did not reproduce. No rule was changed to match them. The two example pair scores (0.82 and 0.90) and the "9% to 51%" range there were not recalculated.
 
 | Measure | Preliminary | Project | Cause |
 | --- | --: | --: | --- |

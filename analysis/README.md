@@ -4,7 +4,7 @@ This is a complete data analysis project on Banking77, a public set of short Eng
 
 ## What to read, in order
 
-1. [report.md](report.md): the question, methods, results, dashboards and limits. About 15 minutes.
+1. [report.md](report.md): the question, methods, results, dashboards and limits. About 20 minutes.
 2. The notebooks, which show how each result was produced:
    - [01_audit.ipynb](notebooks/01_audit.ipynb): checking and preparing the data.
    - [02_mapping_and_rules.ipynb](notebooks/02_mapping_and_rules.ipynb): categories, time rules, log-odds and similarity.

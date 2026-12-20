@@ -9,7 +9,7 @@ Read this first in every session. It shows what is finished, what comes next, an
 
 **Where we are**
 - Data: a hash-checked loader, an audit and the prepared training set (9,948 messages, 77 intents).
-- Analysis (S3-S5): mapping approved; six questions tested (3 approved, 3 reworded); six Tableau tables; three reviewed dashboards; report, `analysis/README.md` and Dataset Card.
+- Analysis (S3-S6): mapping approved; six questions tested (3 approved, 3 reworded); six Tableau tables; three reviewed dashboards; report, `analysis/README.md` and Dataset Card.
 - NLP (S7-S10): the chosen pipeline with the decision policy (security 0.18, routing 0.652), in an app with three screens. Test results come in S11.
 
 **Per session**
@@ -31,7 +31,7 @@ Read this first in every session. It shows what is finished, what comes next, an
 - The workbook also holds a Summary page and a story that are not approved results (one story caption is false); the report says so. If the owner changes the workbook or retakes the Intent Explorer screenshot, update the "Dashboards" part of the report, `analysis/README.md` and 02 to match.
 - The model is not committed: run `python -m triage.train` once per clone (about 20 seconds on 12 cores). The app loads only `models/`, after checking the scikit-learn version and file hash. `teams.csv` is frozen (S9); a test ties it to 01's table. After a change to `policy.toml`, `teams.csv`, the settings or the prepared data, run `python -m triage.thresholds`; the app and tests refuse stale thresholds.
 - S8 and S9 vs 01: macro-F1 0.888 and team accuracy 96.2% (01: 0.893, 96.5%); security 0.18 (about 0.22), routing 0.652 (0.636-0.657), coverage 82.2% (82.9%), urgent 9.5% (8.9%), security caught 97.2% (96.9%). Folds miss the targets sometimes (wrong team up to 1.3%, caught down to 94.9%). The wording rule alone catches 49% (01: 55%), and Naive Bayes is 0.071 below 01; neither cause is proven. Never pass `C` (deprecated in 1.10). On 01's example "What's the weather?" the app says Review with Fees & FX at 0.257 (01: Cards, 0.37). `FINAL_SETTINGS` must equal the CSV's choice (a test). WordNet data is only for `triage.experiments`.
-- For S11: the replication check runs the analysis code unchanged and replaces "Replication on test data" in `analysis/report.md`. The unsupported check matches words, not meaning (14 of 15 training matches are `failed_transfer`). Fill the Model Insights test placeholder (`insights.py`, `app/screens/model_insights.py`).
+- For S11: the replication check runs the analysis code unchanged and replaces "Replication on test data" in `analysis/report.md`; tests read every `**Finding:**` or `**Caveat:**` line there (12, quoted in the Tableau README) and every `| Q` row below "Questions tested". The unsupported check matches words, not meaning (14 of 15 training matches are `failed_transfer`). Fill the Model Insights test placeholder (`insights.py`, `app/screens/model_insights.py`).
 - Screens go in `app/screens/` (never `app/pages/`); CSV logic is in `batch.py`, results reading in `insights.py`, and screens only draw. The inbox keeps the batch in the session, because the uploader empties when the user changes screen. Keep `disableDataExport` on: the table's own CSV button skips formula escaping (a test checks it). AppTest cannot edit a table cell; S10a checked editing by driving headless Chrome.
 
 ## Sessions
