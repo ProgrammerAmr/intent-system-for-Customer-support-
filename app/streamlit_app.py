@@ -1,4 +1,4 @@
-"""Try a Message: one message in, a suggested team out.
+"""Try a Message: one message in, a status, a reason and a team out.
 
 The message is never logged or saved.
 
@@ -7,38 +7,36 @@ Run ``python -m streamlit run app/streamlit_app.py``.
 
 import streamlit as st
 
-from triage.predictor import (
-    InvalidMessageError,
-    ModelLoadError,
-    Predictor,
-    load_predictor,
-)
+from triage.policy import PolicyError, shown
+from triage.predictor import ModelLoadError
+from triage.service import TriageService, load_triage_service
 
 
 @st.cache_resource
-def get_predictor() -> Predictor:
+def get_service() -> TriageService:
     """Load the model once per process, not on every click."""
-    return load_predictor()
+    return load_triage_service()
 
 
 st.title("Try a Message")
 
 try:
-    predictor = get_predictor()
-except ModelLoadError as error:
+    service = get_service()
+except (ModelLoadError, PolicyError) as error:
     st.error(str(error))
     st.stop()
 
 message = st.text_area("Customer message")
 
-if st.button("Suggest a team"):
-    try:
-        result = predictor.predict(message)
-    except InvalidMessageError as error:
-        st.error(str(error))
-    else:
-        st.subheader(f"Suggested team: {result.suggested_team}")
-        st.write(f"Team score: {result.team_score:.2f}")
+if st.button("Check message"):
+    result = service.triage(message)
+    st.subheader(result.status)
+    st.write(result.reason)
+    if result.suggested_team:
+        st.write(
+            f"Suggested team: {result.suggested_team} "
+            f"(team score {shown(result.team_score, 3)})"
+        )
         with st.expander("Technical details"):
             st.text(f"Intent: {result.predicted_intent}")
             st.table(
@@ -48,4 +46,4 @@ if st.button("Suggest a team"):
                 ]
             )
 
-st.caption(f"Model version: {predictor.model_version}")
+st.caption(f"Model version: {service.predictor.model_version}")

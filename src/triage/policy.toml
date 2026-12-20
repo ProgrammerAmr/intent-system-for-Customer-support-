@@ -1,0 +1,110 @@
+# Rules and targets of the decision policy. People edit this file.
+#
+# After any change here, run `python -m triage.thresholds`: the chosen thresholds
+# depend on these lists. The model is not retrained.
+#
+# Matching: the message is lowercased, curly apostrophes become straight ones,
+# and it is split into whole words.
+#   phrases  these words, next to each other, in this order.
+#   near     [first, second]: `second` comes at most `within` words after `first`.
+
+[targets]
+security_caught = 0.97  # share of security messages the security check must catch
+max_wrong_team = 0.01   # share of auto-route messages that may have the wrong team
+
+[language]
+min_latin_share = 0.5   # fewer Latin letters than this: "Language not supported"
+
+# Security wording. Any match makes the message Urgent review. The first table
+# that matches gives the reason.
+
+[[security]]
+reason = "Mentions something stolen."
+phrases = ["stolen", "theft", "stole", "steal", "thief"]
+
+[[security]]
+reason = "Mentions a mugging."
+phrases = ["mugged"]
+
+[[security]]
+reason = "Mentions fraud."
+phrases = ["fraud", "fraudulent", "fraudster"]
+
+[[security]]
+reason = "Mentions hacking."
+phrases = ["hacked", "hacker"]
+
+[[security]]
+reason = "Says something is compromised."
+phrases = ["compromised"]
+
+[[security]]
+reason = "Says a payment was not authorised."
+phrases = [
+    "unauthorised", "unauthorized",
+    "didn't authorise", "didnt authorise", "did not authorise",
+    "didn't authorize", "didnt authorize", "did not authorize",
+]
+
+[[security]]
+reason = "Mentions a lost card or phone."
+within = 3
+near = [
+    ["lost", "card"], ["lost", "cards"], ["lost", "phone"], ["lost", "mobile"],
+    ["card", "lost"], ["cards", "lost"], ["phone", "lost"], ["mobile", "lost"],
+]
+
+[[security]]
+reason = "Says the customer did not make it."
+phrases = ["didn't make", "didnt make", "did not make"]
+
+[[security]]
+reason = "Says the customer does not recognise something."
+phrases = [
+    "unrecognised", "unrecognized",
+    "don't recognise", "dont recognise", "do not recognise",
+    "don't recognize", "dont recognize", "do not recognize",
+    "didn't recognise", "didnt recognise", "did not recognise",
+    "didn't recognize", "didnt recognize", "did not recognize",
+]
+
+# Only the request form: "my card is blocked" is a different problem.
+[[security]]
+reason = "Asks to freeze or block a card."
+within = 3
+near = [["freeze", "card"], ["freeze", "cards"], ["block", "card"], ["block", "cards"]]
+
+# Known unsupported requests. Any match makes the message Review. Kept short on
+# purpose: the routing threshold handles the rest.
+
+[[unsupported]]
+topic = "loans"
+phrases = ["loan", "loans"]
+
+[[unsupported]]
+topic = "mortgages"
+phrases = ["mortgage", "mortgages"]
+
+[[unsupported]]
+topic = "a credit score"
+phrases = ["credit score", "credit scores"]
+
+[[unsupported]]
+topic = "a credit limit"
+phrases = ["credit limit", "credit limits"]
+
+[[unsupported]]
+topic = "an overdraft"
+phrases = ["overdraft", "overdrafts"]
+
+[[unsupported]]
+topic = "interest rates"
+phrases = ["interest rate", "interest rates"]
+
+[[unsupported]]
+topic = "insurance"
+phrases = ["insurance"]
+
+[[unsupported]]
+topic = "investments"
+phrases = ["investment", "investments"]

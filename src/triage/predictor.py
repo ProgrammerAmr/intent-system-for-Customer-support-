@@ -37,6 +37,8 @@ class Prediction:
     suggested_team: str
     team_score: float
     model_version: str
+    intent_scores: dict[str, float]  # all intents, for the security check
+    known_words: int  # distinct words of the message that the model knows
 
 
 class Predictor:
@@ -81,6 +83,10 @@ class Predictor:
             suggested_team=team,
             team_score=teams[team],
             model_version=self.model_version,
+            intent_scores=scores,
+            known_words=self.pipeline.named_steps["vectorizer"]
+            .transform([message])
+            .nnz,
         )
 
 

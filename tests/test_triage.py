@@ -247,7 +247,9 @@ def test_app_answers_a_message(model_dir, clear_app_cache):
     app.button[0].click().run()
 
     assert not app.exception and not app.error
-    assert app.subheader[0].value.startswith("Suggested team: ")
+    assert app.subheader[0].value in {"Urgent review", "Review", "Auto-route eligible"}
+    shown = [element.value for element in app.markdown]
+    assert any(text.startswith("Suggested team: ") for text in shown)
 
 
 def test_app_reports_a_missing_model(tmp_path, monkeypatch, clear_app_cache):
