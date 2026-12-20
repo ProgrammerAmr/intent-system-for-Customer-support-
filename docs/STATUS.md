@@ -2,15 +2,15 @@
 
 Read this first in every session. It shows what is finished, what comes next, and which files to read.
 
-**Next session:** S6. Data report, after the owner reviews the dashboards (S9 may also start)
-**State:** the dashboards are built on the owner's Windows computer, not yet reviewed or in the repository. S8 chose the final pipeline (CV macro-F1 0.888).
+**Next session:** S6. Data report, after the owner reviews the dashboards (S10 may also start)
+**State:** S9 added the decision policy. Training, out-of-fold: 82.2% auto-route eligible, 0.99% wrong team, 97.2% of security messages urgent.
 
 ## Project summary
 
 **Where we are**
 - Data: a hash-checked loader, an audit and the prepared training set (9,948 messages, 77 intents).
-- Analysis (S3-S5): mapping approved; six questions tested (3 approved, 3 reworded); six Tableau tables exported; three dashboards built and saved on the owner's Windows computer, not yet reviewed by the owner and not in the repository.
-- NLP (S7-S8): the chosen pipeline (Porter, 1-gram TF-IDF, Logistic Regression, alpha 0.1) behind a one-screen app; no decision policy yet.
+- Analysis (S3-S5): mapping approved; six questions tested (3 approved, 3 reworded); six Tableau tables exported; three dashboards built; workbook and screenshots are in `analysis/tableau/`, not yet reviewed.
+- NLP (S7-S9): the chosen pipeline (Porter, 1-gram TF-IDF, Logistic Regression, alpha 0.1) behind a one-screen app, with the S9 decision policy (security threshold 0.18, routing 0.652).
 
 **Per session**
 - Setup: contract, `CLAUDE.md` working rules, venv notes (`docs/contract/`, `CLAUDE.md`).
@@ -19,8 +19,9 @@ Read this first in every session. It shows what is finished, what comes next, an
 - S3 (a, b, c) Mapping, time rules, log-odds, similarity, smaller samples: `src/analysis/`, `analysis/samples/`, `analysis/outputs/`, `analysis/notebooks/02_mapping_and_rules.ipynb`.
 - S4 (a, b) Question rules, then results: `questions.py`, `exploration.py`, `effects.py`, `analysis/outputs/q*.csv`, `analysis/notebooks/03_exploration.ipynb`, "Questions tested" in `analysis/report.md`.
 - S5 Tableau tables: `src/analysis/tableau.py`, `analysis/tableau/` (six CSV files and the dashboard spec), `tests/test_tableau.py`.
-- S7 Thin NLP version: `src/triage/` (`train.py`, `predictor.py`, `teams.py`, draft `teams.csv`), `app/streamlit_app.py`, `tests/test_triage.py`.
+- S7 Thin NLP version: `src/triage/` (`train.py`, `predictor.py`, `teams.py`, `teams.csv`), `app/streamlit_app.py`, `tests/test_triage.py`.
 - S8 Experiments: `src/triage/text.py`, `experiments.py`, `Settings` in `train.py`, `results/experiments.csv`, `docs/experiments.md`, `tests/test_experiments.py`.
+- S9 Decision policy: `src/triage/policy.toml`, `policy.py`, `thresholds.py`, `service.py`, frozen `teams.csv`, `results/threshold*`, `docs/decision-policy.md`, `tests/test_policy.py`, `test_thresholds.py`.
 
 **Things a new session must know**
 - Raw columns are only `text` and `category`. Values are read as strings and nothing becomes NaN (`load_raw` in `source.py`). Expected SHA-256 hashes live in `EXPECTED_SHA256` in `source.py` and in `data/raw/SOURCE.md`. Raw files keep CRLF line endings. Leak tests skip cells that are exactly an intent label: a label can share a key with a test message.
@@ -35,7 +36,10 @@ Read this first in every session. It shows what is finished, what comes next, an
 - S6's report must state the sample sizes (50 + 50 time rows, 10 per Check intent), that the 61 Draft intents were not re-read, that the time and mapping labels were drafted by a tool and then reviewed and corrected by the owner (never "hand labels"), and that the negation and money labels are the owner's alone. On time rules: 50 of 50 matches were correct. Most of the 8 "missed" messages are outside the three kinds; train-01045 ("when can I expect") is a real gap in the timing-question rule.
 - For S6: the report's dashboard part must match `analysis/tableau/README.md`: Q1-Q3 as approved, Q4-Q6 only in their reworded wording with caveats, Q5 marked "not validated", no money view by category, and no "customer demand" reading of counts. A test keeps the report's Finding and Caveat lines quoted in that README, so change both together.
 - Tableau pairs are 77 at 0.85 (02's preliminary 80): the apostrophe rule again. `analysis.build` writes `analysis/tableau/`; only pairs at 0.80 or higher are exported.
-- The model is not committed: run `python -m triage.train` once per clone (about 20 seconds on 12 cores). The app loads only `models/`, after checking the scikit-learn version and file hash. `teams.csv` is a draft until S9; a test ties it to 01's table.
+- The model is not committed: run `python -m triage.train` once per clone (about 20 seconds on 12 cores). The app loads only `models/`, after checking the scikit-learn version and file hash. `teams.csv` is frozen (S9); a test ties it to 01's table.
+- After a change to `policy.toml`, `teams.csv`, the settings or the prepared data, run `python -m triage.thresholds`; the app and tests refuse stale thresholds.
+- S9 vs 01: security threshold 0.18 (01 about 0.22), routing 0.652 (0.636-0.657), coverage 82.2% (82.9%), urgent 9.5% (8.9%), security caught 97.2% (96.9%). Folds miss the targets sometimes (wrong team up to 1.3%, caught down to 94.9%). The wording rule alone catches 49% (01: 55%), cause not proven.
+- For S11: the unsupported check matches words, not meaning (14 of 15 training matches are `failed_transfer`).
 - S8 final: macro-F1 0.888 and team accuracy 96.2% (01: 0.893, 96.5%); the S7 gap was regularisation (alpha 1 to 0.1: 0.834 to 0.875). Never pass `C` (deprecated in 1.10). `FINAL_SETTINGS` must equal the CSV's choice (a test). WordNet data is only for `triage.experiments`. Naive Bayes is 0.071 below 01 at its defaults, cause unproven.
 - Every session updates README.md and any other document its change makes false, in the same pull request (`CLAUDE.md`, "Before saying done").
 
@@ -56,7 +60,7 @@ States: `Not started`, `Planning`, `Approved`, `In review`, `Merged`.
 | S6. Data report | Not started | S5 merged, dashboards built by the owner | 02: all; 04: expected outputs |
 | S7. Thin NLP version | Merged | S2 merged | 01: inputs and outputs, data and ML plan, architecture |
 | S8. Experiments | Merged | S7 merged | 01: data and ML plan, evaluation |
-| S9. Decision policy | Not started | S8 merged | 01: teams, decision policy, evaluation |
+| S9. Decision policy | Merged | S8 merged | 01: teams, decision policy, evaluation |
 | S10. Full app | Not started | S9 merged | 01: inputs and outputs, screens, decision policy |
 | S11. Frozen test and release | Not started | S1 to S10 merged | 01: evaluation, limitations; 02: test data policy |
 
@@ -66,7 +70,7 @@ What each session delivers and leaves out is in [05-build-plan.md](contract/05-b
 
 ## Waiting on the owner
 
-- [ ] Review the three dashboards (built and saved on the owner's Windows computer, not yet reviewed, not in the repository), then share screenshots and the link (needed before S6)
+- [ ] Review the three dashboards (workbook and screenshots are in `analysis/tableau/`), then share the link (needed before S6)
 - [ ] Confirm the reading of `similarity_pairs.csv`, if Q5 should be validated
 - [ ] Data Analysis submission deadline
 - [ ] NLP submission deadline
@@ -152,6 +156,12 @@ Add one row for each approved decision that changes or settles the contract.
 | 2026-12-20 | Owner | 05: the Claude Project text says plain English; sessions run in the cloud or on Linux | Matches the 2026-12-18 language change and how sessions run |
 | 2026-12-20 | Owner | 02: the time-rule sample is described as labels drafted by a tool, then reviewed and corrected by the owner, not "by hand" | States how the evidence was made, as the 2026-12-19 row requires |
 | 2026-12-20 | Owner | Team mapping frozen as drafted: all nine ambiguous intents keep their drafted team; every `teams.csv` row is `Final` | The owner read training messages for the nine; frozen before any threshold |
+| 2026-12-20 | Owner | Security wording adds stole, steal, thief, mugged, fraudulent, fraudster, hacker, unrecognised, didn't recognise, didn't authorise and lost mobile to 01's list | Common word forms the list missed; approved before any run |
+| 2026-12-20 | S9 | Step 4 order: language, unsupported, no known word. Routing is chosen with every step 3 and step 4 message set aside | The more precise reason wins; the choice follows the flowchart |
+| 2026-12-20 | S9 | Thresholds are generated by `triage.thresholds`; rules and targets are in `policy.toml`. Security 0.18, routing 0.652 | Generated values are never typed |
+| 2026-12-20 | Owner | 01: chosen thresholds are generated into `results/thresholds.json` | The config sentence now matches the build |
+| 2026-12-20 | Owner | 01: the six teams and nine mappings are accepted | Frozen in S9 |
+| 2026-12-20 | Owner | 01: the 1% wrong-team and 97% security targets are accepted as stated assumptions | Used to choose the thresholds |
 
 ## Updating this file
 

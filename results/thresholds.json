@@ -1,0 +1,98 @@
+{
+  "security_threshold": 0.18,
+  "routing_threshold": 0.652,
+  "targets": {
+    "security_caught": 0.97,
+    "max_wrong_team": 0.01
+  },
+  "computed_from": {
+    "settings": {
+      "alpha": 0.1,
+      "ngram_max": 1,
+      "weighting": "tfidf",
+      "drop_stop_words": false,
+      "stemmer": "porter",
+      "number_placeholder": false,
+      "classifier": "logreg",
+      "porter_mode": "NLTK_EXTENSIONS"
+    },
+    "teams_csv_sha256": "058780d2467c723eabcacbf40ad28bd0220e6e08f95fbe8f427852f237c09dd7",
+    "policy_toml_sha256": "89d9b76de937d6663e6d0f81b3ccbff674c295783c2d0b1003a3b7cc179087e7",
+    "train_data_sha256": "16e329701e970ee259f3b340c0cf0e176017f6511b4bba34b9510179e3039a6b"
+  },
+  "folds": 5,
+  "seed": 42,
+  "summary": {
+    "messages": 9948,
+    "coverage": 0.822477,
+    "wrong_team_rate": 0.0099,
+    "security_caught": 0.972431,
+    "urgent_share": 0.094592,
+    "security_auto_routed": 0.008772,
+    "status_counts": {
+      "Urgent review": 941,
+      "Review": 825,
+      "Auto-route eligible": 8182
+    },
+    "review_reasons": {
+      "Asks about mortgages, which no team here handles.": 12,
+      "Asks about investments, which no team here handles.": 1,
+      "Asks about loans, which no team here handles.": 1,
+      "Team score below the routing threshold": 811
+    },
+    "wording_rule_fired": 426,
+    "wording_rule_top_intents": [
+      {
+        "intent": "card_payment_not_recognised",
+        "fired": 88,
+        "messages": 168
+      },
+      {
+        "intent": "lost_or_stolen_phone",
+        "fired": 79,
+        "messages": 121
+      },
+      {
+        "intent": "direct_debit_payment_not_recognised",
+        "fired": 66,
+        "messages": 182
+      },
+      {
+        "intent": "lost_or_stolen_card",
+        "fired": 60,
+        "messages": 82
+      },
+      {
+        "intent": "cash_withdrawal_not_recognised",
+        "fired": 58,
+        "messages": 160
+      },
+      {
+        "intent": "compromised_card",
+        "fired": 40,
+        "messages": 85
+      },
+      {
+        "intent": "card_linking",
+        "fired": 12,
+        "messages": 139
+      },
+      {
+        "intent": "extra_charge_on_statement",
+        "fired": 6,
+        "messages": 166
+      },
+      {
+        "intent": "card_swallowed",
+        "fired": 3,
+        "messages": 61
+      },
+      {
+        "intent": "card_arrival",
+        "fired": 2,
+        "messages": 153
+      }
+    ],
+    "empty_row_security_score": 0.091391
+  }
+}

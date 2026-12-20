@@ -231,7 +231,7 @@ flowchart TD
 **Rules that keep the design simple**
 
 - Preprocessing, TF-IDF and the classifier are saved together, so training and the app treat text identically.
-- Teams, security wording, unsupported requests and both thresholds live in config. Changing a threshold needs no retraining.
+- Teams, security wording, unsupported requests and both thresholds live in config (chosen thresholds are generated into `results/thresholds.json`). Changing a threshold needs no retraining.
 - Model metadata records the version, training date, data fingerprint and scikit-learn version. The app refuses to start if the library version does not match.
 - The app loads only its own saved model file, because loading an untrusted `joblib` file can run code.
 
@@ -274,8 +274,8 @@ Effort guide for the NLP track only: 40% ML and decision policy, 20% app and int
 ## Decisions to approve
 
 - [ ] Banking77 is final.
-- [ ] The six teams and the nine ambiguous mappings are accepted or corrected.
-- [ ] The 1% wrong-team and 97% security targets are accepted as stated assumptions.
+- [x] The six teams and the nine ambiguous mappings are accepted or corrected.
+- [x] The 1% wrong-team and 97% security targets are accepted as stated assumptions.
 - [ ] The app has three screens, with batch work and review combined in the inbox.
 - [ ] The instructor allows NLTK and scikit-learn, rather than requiring algorithms written from scratch.
 - [ ] The submission deadline is confirmed.

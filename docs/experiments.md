@@ -9,7 +9,7 @@ All numbers come from `python -m triage.experiments`, saved in [results/experime
 - **Data:** the 9,948 prepared training messages (`text_raw`, `intent`), and nothing else.
 - **Folds:** the same 5 shuffled, stratified folds (seed 42) for every setting. The whole pipeline, tokenizer and TF-IDF included, is fitted inside each fold, so no setting learns from the messages it is scored on.
 - **Score:** macro-F1, the mean F1 over the 77 intents, so small intents count as much as large ones. "Std" is the spread across the 5 folds.
-- **Team accuracy:** for each held-out message, the team with the highest summed intent score is compared with the intent's team in the draft `src/triage/teams.csv`. The app chooses a team the same way.
+- **Team accuracy:** for each held-out message, the team with the highest summed intent score is compared with the intent's team in `src/triage/teams.csv` (a draft then). The app chooses a team the same way.
 - **Rule, committed before any run:** a gap of 0.003 or less is a tie, and a tie goes to the simpler option. The simpler options are stronger regularisation, keeping stop words, no stemming over Porter over WordNet, fewer n-grams, counts over TF-IDF, and Logistic Regression over the others. The fold spread is about 0.006, so gaps smaller than that are close to noise.
 - **Order:**
   1. Tune the regularisation on the contract's starting point (lowercase, 1–2-gram TF-IDF, Logistic Regression).
@@ -78,6 +78,6 @@ The final choice is the same as the contract's. Our final score is 0.005 lower. 
 ## Limits
 
 - These are cross-validation scores on training data. The one test-set run is S11.
-- The team map is a draft until S9. Team accuracy can change when the map is frozen.
+- The S8 team accuracy used the map that was later frozen unchanged in S9.
 - WordNet uses its default part of speech (noun), with no tagger. This may undersell it.
 - Running the experiments takes about 7 minutes on 12 cores, and longer on a small laptop.
