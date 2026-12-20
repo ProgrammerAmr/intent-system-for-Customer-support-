@@ -2,14 +2,14 @@
 
 Read this first in every session. It shows what is finished, what comes next, and which files to read.
 
-**Next session:** S6. Data report, after the owner reviews the dashboards (S10 may also start)
+**Next session:** S6. Data report, once the owner shares the dashboard link (S10 may also start)
 **State:** S9 added the decision policy. Training, out-of-fold: 82.2% auto-route eligible, 0.99% wrong team, 97.2% of security messages urgent.
 
 ## Project summary
 
 **Where we are**
 - Data: a hash-checked loader, an audit and the prepared training set (9,948 messages, 77 intents).
-- Analysis (S3-S5): mapping approved; six questions tested (3 approved, 3 reworded); six Tableau tables exported; three dashboards built; workbook and screenshots are in `analysis/tableau/`, not yet reviewed.
+- Analysis (S3-S5): mapping approved; six questions tested (3 approved, 3 reworded); six Tableau tables exported; three dashboards built; workbook and screenshots are in `analysis/tableau/`, reviewed by the owner.
 - NLP (S7-S9): the chosen pipeline (Porter, 1-gram TF-IDF, Logistic Regression, alpha 0.1) behind a one-screen app, with the S9 decision policy (security threshold 0.18, routing 0.652).
 
 **Per session**
@@ -70,7 +70,7 @@ What each session delivers and leaves out is in [05-build-plan.md](contract/05-b
 
 ## Waiting on the owner
 
-- [ ] Review the three dashboards (workbook and screenshots are in `analysis/tableau/`), then share the link (needed before S6)
+- [ ] Share the dashboard link (needed before S6); the dashboards are reviewed, and the workbook and screenshots are in `analysis/tableau/`
 - [ ] Confirm the reading of `similarity_pairs.csv`, if Q5 should be validated
 - [ ] Data Analysis submission deadline
 - [ ] NLP submission deadline
@@ -78,7 +78,7 @@ What each session delivers and leaves out is in [05-build-plan.md](contract/05-b
 - [ ] Both instructors know the courses share a dataset and repository
 - [ ] Each course's policy on AI coding tools
 
-Only the dashboards block S6. They use approved findings, or reworded ones in their narrowed wording.
+Only the dashboard link blocks S6. The dashboards use approved findings, or reworded ones in their narrowed wording.
 
 ## Decision log
 
@@ -162,6 +162,7 @@ Add one row for each approved decision that changes or settles the contract.
 | 2026-12-20 | Owner | 01: chosen thresholds are generated into `results/thresholds.json` | The config sentence now matches the build |
 | 2026-12-20 | Owner | 01: the six teams and nine mappings are accepted | Frozen in S9 |
 | 2026-12-20 | Owner | 01: the 1% wrong-team and 97% security targets are accepted as stated assumptions | Used to choose the thresholds |
+| 2026-12-20 | Owner | The dashboards are reviewed; 02's "Provisional" note says the workbook and three screenshots are in `analysis/tableau/` | The owner uploaded them and reviewed them |
 
 ## Updating this file
 

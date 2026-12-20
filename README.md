@@ -7,7 +7,7 @@ This repository answers both questions from one dataset, [Banking77](https://git
 - **Data Analysis project:** audits and prepares the data, then explores how people write and where similar wording hides a different problem. Results will be shown in Tableau.
 - **Smart Support Triage:** reads a short support message, suggests a team, and sends urgent or uncertain messages to a person.
 
-> **Status:** sessions S1–S5 and S7–S9 are finished: data audit and preparation, the analysis questions, the Tableau tables, the model experiments, and a one-message app with the decision policy. The Tableau workbook and screenshots are in `analysis/tableau/`, not yet reviewed. Next: S6 (data report) and S10 (full app). Progress is in [docs/STATUS.md](docs/STATUS.md).
+> **Status:** sessions S1–S5 and S7–S9 are finished: data audit and preparation, the analysis questions, the Tableau tables, the model experiments, and a one-message app with the decision policy. The Tableau workbook and screenshots are in `analysis/tableau/`, reviewed by the owner. Next: S6 (data report) and S10 (full app). Progress is in [docs/STATUS.md](docs/STATUS.md).
 
 ## How the parts connect
 
