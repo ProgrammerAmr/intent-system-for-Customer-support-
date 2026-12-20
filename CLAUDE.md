@@ -74,7 +74,7 @@ If something is missing or blocked, say exactly what and stop. Do not guess, moc
 
 ## Left to the owner
 
-Labelling samples, approving the category mapping, building the Tableau dashboards, and merging.
+Labelling samples, approving the category mapping, reviewing the Tableau dashboards, and merging.
 
 ## Language
 

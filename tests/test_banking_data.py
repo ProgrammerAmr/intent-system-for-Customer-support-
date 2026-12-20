@@ -313,7 +313,14 @@ def test_no_test_text_in_analysis_csv(path, test_keys, labels):
 
 
 @pytest.mark.parametrize(
-    "path", [*NOTEBOOKS, ROOT / "analysis" / "report.md"], ids=lambda path: path.name
+    "path",
+    [
+        *NOTEBOOKS,
+        ROOT / "analysis" / "report.md",
+        ROOT / "analysis" / "README.md",
+        ROOT / "docs" / "dataset-card.md",
+    ],
+    ids=lambda path: path.relative_to(ROOT).as_posix(),
 )
 def test_no_test_text_in_notebook_or_report(path, test_keys, labels):
     cells: list[str] = []

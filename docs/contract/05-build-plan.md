@@ -1,6 +1,6 @@
 # Build Plan
 
-Claude Code builds the project in 11 medium-sized sessions. Each session plans first, waits for approval, then builds on its own branch. You build the Tableau dashboards yourself on Windows.
+Claude Code builds the project in 11 medium-sized sessions. Each session plans first, waits for approval, then builds on its own branch. The Tableau dashboards were built on Windows by Claude under your direction, and you reviewed them.
 
 ## How every session runs
 
@@ -36,8 +36,8 @@ S1 to S6 complete the Data Analysis project. S7 to S11 complete the NLP product.
 **Your work between sessions**
 
 - **During S3:** label the time-expression samples and review the 16 intents marked Check. Claude must not label them for you.
-- **After S5:** build the three dashboards on Windows from the exported tables.
-- **Before S6:** send the dashboard screenshots and link, so the report can use them.
+- **After S5:** have the three dashboards built on Windows from the exported tables, and review them.
+- **Before S6:** send the dashboard screenshots, so the report can use them. A public dashboard link is optional.
 
 **Order.** Run one session at a time through S2. After S2 is merged, one analysis session and one NLP session may run together, for example S3 with S7. Never run two sessions that change `banking_data`.
 
@@ -66,7 +66,7 @@ Use Linux to review and run code, and Windows for Tableau and every demo. GitHub
 
 | Instructor | Show | Backup |
 | --- | --- | --- |
-| Data Analysis | Tableau workbook on Windows, then the report | Tableau Public link, and a PDF or screenshots |
+| Data Analysis | Tableau workbook on Windows, then the report | A PDF or screenshots; a Tableau Public link is optional |
 | NLP | Streamlit app on Windows, then the evaluation results | Screenshots and a short recording |
 
 Rehearse both on Windows at least one day early. Run the app from a fresh clone, and turn off the internet once to see what still works.

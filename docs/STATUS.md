@@ -2,19 +2,20 @@
 
 Read this first in every session. It shows what is finished, what comes next, and which files to read.
 
-**Next session:** S6. Data report, once the owner shares the dashboard link
-**State:** S10b finished the app: a Triage Inbox, Try a Message with examples, and Model Insights with the training results. No test result exists yet (S11).
+**Next session:** S11. Frozen test and release
+**State:** S6 finished the Data Analysis documents; S1 to S10 are done. No test result exists yet (S11).
 
 ## Project summary
 
 **Where we are**
 - Data: a hash-checked loader, an audit and the prepared training set (9,948 messages, 77 intents).
-- Analysis (S3-S5): mapping approved; six questions tested (3 approved, 3 reworded); six Tableau tables; three dashboards reviewed by the owner, workbook in `analysis/tableau/`.
+- Analysis (S3-S6): mapping approved; six questions tested (3 approved, 3 reworded); six Tableau tables; three reviewed dashboards; report, `analysis/README.md` and Dataset Card.
 - NLP (S7-S10): the chosen pipeline with the decision policy (security 0.18, routing 0.652), in an app with three screens. Test results come in S11.
 
 **Per session**
 - Setup, S1, S2: contract (`docs/contract/`, `CLAUDE.md`), loader `banking_data/source.py`, `data/raw/` (`SOURCE.md`), `text.py`, `audit.py`, `prepare.py`, `data/prepared/`, `01_audit.ipynb`, `analysis/report.md`, `tests/`.
 - S3, S4, S5: `src/analysis/` (`questions.py`, `exploration.py`, `effects.py`, `tableau.py`), `analysis/samples/`, `outputs/`, notebooks `02` and `03`, `analysis/tableau/`, "Questions tested" in `analysis/report.md`, `test_tableau.py`.
+- S6: `analysis/report.md` completed, `analysis/README.md`, `docs/dataset-card.md`, `analysis/tableau/screenshots/`, `test_docs.py`.
 - S7, S8: `src/triage/` (`train.py`, `predictor.py`, `teams.py`, `teams.csv`, `text.py`, `experiments.py`), `Settings` in `train.py`, `app/streamlit_app.py`, `results/experiments.csv`, `docs/experiments.md`, `test_triage.py`, `test_experiments.py`.
 - S9: `policy.toml`, `policy.py`, `thresholds.py`, `service.py`, frozen `teams.csv`, `results/threshold*`, `docs/decision-policy.md`, `test_policy.py`, `test_thresholds.py`.
 - S10 (a, b): `batch.py`, `insights.py`, `examples.py`, `app/screens/`, `app/shared.py`, `app/sample_messages.csv`, `.streamlit/config.toml`, `docs/app.md`, `tests/conftest.py`, `test_batch.py`, `test_app.py`, `test_insights.py`.
@@ -27,10 +28,10 @@ Read this first in every session. It shows what is finished, what comes next, an
 - `questions.py` was committed before any result (check 1): change no rule or pass rule after seeing a number. Without the intents `negation_by_name` flags, Q1 keeps 9 of 23 Failure intents. Verdicts are computed in `exploration.py` and saved in `q_checks.csv`; a test keeps the report's summary table equal. Q6 is the weakest: only 3 of 12 Fees intents show an amount more often than other messages.
 - An approved mapping change goes in one commit: `categories.csv`, the same rows in `03`, the counts in `test_mapping_counts`, and the samples rebuilt by `analysis.build`. Tests fail until all four agree; do not loosen them.
 - Splitting apostrophes reproduces the contract's similarity counts, so ours are lower: Tableau pairs are 77 at 0.85 (02's preliminary 80), and time counts are 207 / 260 / 388, below the contract's preliminary 287 / 274 / 439 (that cause is not found: the exploratory code is not in the repo). Do not change rules to match. `analysis.build` writes `analysis/outputs/` and `analysis/tableau/`; only pairs at 0.80 or higher are exported.
-- S6's report must state the sample sizes (50 + 50 time rows, 10 per Check intent), that the 61 Draft intents were not re-read, that the time and mapping labels were drafted by a tool and then reviewed and corrected by the owner (never "hand labels"), and that the negation and money labels are the owner's alone. On time rules: 50 of 50 matches were correct. Most of the 8 "missed" messages are outside the three kinds; train-01045 ("when can I expect") is a real gap in the timing-question rule. The report's dashboard part must match `analysis/tableau/README.md`: Q1-Q3 as approved, Q4-Q6 only in their reworded wording with caveats, Q5 marked "not validated", no money view by category, and no "customer demand" reading of counts. A test keeps the report's Finding and Caveat lines quoted in that README, so change both together.
+- The workbook also holds a Summary page and a story that are not approved results (one story caption is false); the report says so. If the owner changes the workbook or retakes the Intent Explorer screenshot, update the "Dashboards" part of the report, `analysis/README.md` and 02 to match.
 - The model is not committed: run `python -m triage.train` once per clone (about 20 seconds on 12 cores). The app loads only `models/`, after checking the scikit-learn version and file hash. `teams.csv` is frozen (S9); a test ties it to 01's table. After a change to `policy.toml`, `teams.csv`, the settings or the prepared data, run `python -m triage.thresholds`; the app and tests refuse stale thresholds.
 - S8 and S9 vs 01: macro-F1 0.888 and team accuracy 96.2% (01: 0.893, 96.5%); security 0.18 (about 0.22), routing 0.652 (0.636-0.657), coverage 82.2% (82.9%), urgent 9.5% (8.9%), security caught 97.2% (96.9%). Folds miss the targets sometimes (wrong team up to 1.3%, caught down to 94.9%). The wording rule alone catches 49% (01: 55%), and Naive Bayes is 0.071 below 01; neither cause is proven. Never pass `C` (deprecated in 1.10). On 01's example "What's the weather?" the app says Review with Fees & FX at 0.257 (01: Cards, 0.37). `FINAL_SETTINGS` must equal the CSV's choice (a test). WordNet data is only for `triage.experiments`.
-- For S11: the unsupported check matches words, not meaning (14 of 15 training matches are `failed_transfer`). Fill the Model Insights test placeholder (`insights.py`, `app/screens/model_insights.py`).
+- For S11: the replication check runs the analysis code unchanged and replaces "Replication on test data" in `analysis/report.md`; tests read every `**Finding:**` or `**Caveat:**` line there (12, quoted in the Tableau README) and every `| Q` row below "Questions tested". The unsupported check matches words, not meaning (14 of 15 training matches are `failed_transfer`). Fill the Model Insights test placeholder (`insights.py`, `app/screens/model_insights.py`).
 - Screens go in `app/screens/` (never `app/pages/`); CSV logic is in `batch.py`, results reading in `insights.py`, and screens only draw. The inbox keeps the batch in the session, because the uploader empties when the user changes screen. Keep `disableDataExport` on: the table's own CSV button skips formula escaping (a test checks it). AppTest cannot edit a table cell; S10a checked editing by driving headless Chrome.
 
 ## Sessions
@@ -47,7 +48,7 @@ States: `Not started`, `Planning`, `Approved`, `In review`, `Merged`.
 | S4a. Question definitions | Merged | S3a to S3c merged, owner's labels done | 02: questions, methods, test data policy |
 | S4b. Questions tested | Merged | S4a merged, skim samples labelled or declined | 02: questions, methods; 03: how to approve |
 | S5. Tableau tables | Merged | S4b merged | 02: Tableau workbook |
-| S6. Data report | Not started | S5 merged, dashboards built by the owner | 02: all; 04: expected outputs |
+| S6. Data report | Merged | S5 merged, dashboards reviewed by the owner | 02: all; 04: expected outputs |
 | S7. Thin NLP version | Merged | S2 merged | 01: inputs and outputs, data and ML plan, architecture |
 | S8. Experiments | Merged | S7 merged | 01: data and ML plan, evaluation |
 | S9. Decision policy | Merged | S8 merged | 01: teams, decision policy, evaluation |
@@ -60,7 +61,7 @@ What each session delivers and leaves out is in [05-build-plan.md](contract/05-b
 
 ## Waiting on the owner
 
-- [ ] Share the dashboard link (needed before S6); the dashboards are reviewed, and the workbook and screenshots are in `analysis/tableau/`
+- [ ] Optional: commit a retaken Intent Explorer screenshot (`analysis/tableau/screenshots/intent-explorer.png`) with an intent selected and the money view at the top
 - [ ] Confirm the reading of `similarity_pairs.csv`, if Q5 should be validated
 - [ ] Data Analysis submission deadline
 - [ ] NLP submission deadline
@@ -68,7 +69,7 @@ What each session delivers and leaves out is in [05-build-plan.md](contract/05-b
 - [ ] Both instructors know the courses share a dataset and repository
 - [ ] Each course's policy on AI coding tools
 
-Only the dashboard link blocks S6. The dashboards use approved findings, or reworded ones in their narrowed wording.
+The dashboards use approved findings, or reworded ones in their narrowed wording.
 
 ## Decision log
 
@@ -167,6 +168,15 @@ Add one row for each approved decision that changes or settles the contract.
 | 2026-12-20 | S10b | The routing curve leaves out the threshold that routes nothing | It has no wrong-team rate to draw |
 | 2026-12-20 | Owner | Inbox title is "Triage Inbox sys" and the customer-data warning is replaced by the owner's credit | The owner's choice for the screen |
 | 2026-12-20 | Owner | 01: "the public demo asks users not to upload real customer data" removed | The screen no longer shows that warning |
+| 2026-12-20 | Owner | The workbook's Summary page and story are kept and disclosed as not approved; 02: "It also holds a Summary page and a story that are not part of the approved results." | The workbook holds more than the three specified dashboards |
+| 2026-12-20 | Owner | 02: publishing to Tableau Public is optional and has not been done | The report uses the file in the repository |
+| 2026-12-20 | Owner | 02: the repository layout lists screenshots; a public link is optional | No link exists |
+| 2026-12-20 | Owner | 02: the dashboards were built by Claude under the owner's direction | The old sentences could be read as the owner building them |
+| 2026-12-20 | Owner | 05: the introduction says Claude built the dashboards under the owner's direction | The sentence said the owner builds them |
+| 2026-12-20 | Owner | 05: "After S5" asks the owner to have the dashboards built and to review them | The same reason |
+| 2026-12-20 | Owner | 05: "Before S6" needs screenshots; a public link is optional | No link exists or is needed |
+| 2026-12-20 | Owner | 05: the Data Analysis demo backup no longer requires a public link | No link exists |
+| 2026-12-20 | Owner | `CLAUDE.md`: "reviewing" the Tableau dashboards is left to the owner | The same reason as 05 |
 
 ## Updating this file
 

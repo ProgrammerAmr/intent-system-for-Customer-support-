@@ -4,10 +4,10 @@ How do people phrase banking requests, and can a small, explainable model help a
 
 This repository answers both questions from one dataset, [Banking77](https://github.com/PolyAI-LDN/task-specific-datasets):
 
-- **Data Analysis project:** audits and prepares the data, then explores how people write and where similar wording hides a different problem. Results will be shown in Tableau.
+- **Data Analysis project:** audits and prepares the data, then explores how people write and where similar wording hides a different problem. Results are shown in Tableau.
 - **Smart Support Triage:** reads a short support message, suggests a team, and sends urgent or uncertain messages to a person.
 
-> **Status:** sessions S1–S5 and S7–S10 are finished: data audit and preparation, the analysis questions, the Tableau tables, the model experiments, the decision policy, and an app with a Triage Inbox (CSV in and out), Try a Message and Model Insights. The Tableau workbook and screenshots are in `analysis/tableau/`, reviewed by the owner. Next: S6 (data report), then S11 (frozen test and release). Progress is in [docs/STATUS.md](docs/STATUS.md).
+> **Status:** sessions S1–S10 are finished: data audit and preparation, the analysis questions, the Tableau tables, the data report, the model experiments, the decision policy, and an app with a Triage Inbox (CSV in and out), Try a Message and Model Insights. The Tableau workbook and screenshots are in `analysis/tableau/`, reviewed by the owner. Next: S11 (frozen test and release). Progress is in [docs/STATUS.md](docs/STATUS.md).
 
 ## How the parts connect
 
@@ -25,6 +25,8 @@ The two tracks share the preparation step and are independent after it.
 | Looking for | Go to |
 | --- | --- |
 | What the product does, and its limits | [Product contract](docs/contract/01-product-contract.md) |
+| The data analysis project: report, notebooks and dashboards | [analysis/README.md](analysis/README.md) |
+| The data: source, removals and risks | [Dataset Card](docs/dataset-card.md) |
 | Analysis questions and methods | [Data Analysis Track](docs/contract/02-data-analysis-track.md) |
 | How the work is split | [Build plan](docs/contract/05-build-plan.md) |
 | Progress and decisions | [Status](docs/STATUS.md) |
