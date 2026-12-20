@@ -1,0 +1,9 @@
+status,reason,count
+Urgent review,Security score reaches the security threshold,84
+Review,Team score below the routing threshold,854
+Review,"Asks about an overdraft, which no team here handles.",2
+Review,"Asks about loans, which no team here handles.",2
+Review,"Asks about mortgages, which no team here handles.",2
+Review,Not enough recognisable text: the model knows none of these words.,2
+Review,"Asks about insurance, which no team here handles.",1
+Auto-route eligible,Team score reaches the routing threshold,53
