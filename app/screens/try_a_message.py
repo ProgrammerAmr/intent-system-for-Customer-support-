@@ -1,17 +1,37 @@
-"""Try a Message: one message in, a status, a reason and a team out."""
+"""Try a Message: one message in, a status, a reason and a team out.
+
+The result belongs to the text it was computed for: it is kept in the session
+and shown only while the box still holds that text.
+"""
 
 import streamlit as st
 
 from shared import get_service
+from triage.examples import EXAMPLES
 from triage.policy import shown
 
 service = get_service()
+state = st.session_state
+
+
+def use_example() -> None:
+    """Fill the box and check it at once. The pill is cleared, so the same
+    example can be picked again."""
+    example = state["example"]
+    if example:
+        state["message"] = state["checked"] = example
+        state["example"] = None
+
 
 st.title("Try a Message")
 
-message = st.text_area("Customer message")
+st.pills("Examples", EXAMPLES, key="example", on_change=use_example)
+message = st.text_area("Customer message", key="message")
 
 if st.button("Check message"):
+    state["checked"] = message
+
+if state.get("checked") == message:
     result = service.triage(message)
     st.subheader(result.status)
     st.write(result.reason)

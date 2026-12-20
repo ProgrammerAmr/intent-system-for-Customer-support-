@@ -1,4 +1,4 @@
-"""Both screens through Streamlit's AppTest, with the small slice model.
+"""The three screens through Streamlit's AppTest, with the small slice model.
 
 Editing a table cell cannot be driven here; the correction logic is tested in
 test_batch.py.
@@ -10,7 +10,8 @@ import pytest
 import streamlit as st
 from streamlit.testing.v1 import AppTest
 
-from triage import predictor
+from triage import insights, predictor
+from triage.examples import EXAMPLES
 
 APP = Path(__file__).resolve().parents[1] / "app" / "streamlit_app.py"
 
@@ -37,7 +38,7 @@ def metrics(app) -> int:
 
 
 def test_inbox_opens_with_the_sample(app):
-    assert app.title[0].value == "Triage Inbox"
+    assert app.title[0].value == "Triage Inbox sys"
     assert app.info[0].value.startswith("Sample data")
     assert metrics(app) == 29
     assert len(app.download_button) == 1
@@ -78,6 +79,58 @@ def test_try_a_message(app):
     assert app.subheader[0].value in {"Urgent review", "Review", "Auto-route eligible"}
     shown = [element.value for element in app.markdown]
     assert any(text.startswith("Suggested team: ") for text in shown)
+
+
+def open_try_a_message(app):
+    app.switch_page("screens/try_a_message.py").run()
+
+
+@pytest.mark.parametrize("example", EXAMPLES)
+def test_clicking_an_example_fills_the_box_and_gives_a_result(app, example):
+    open_try_a_message(app)
+    app.pills[0].set_value(example).run()
+
+    assert not app.exception and not app.error
+    assert app.text_area[0].value == example
+    assert app.subheader[0].value in {"Urgent review", "Review", "Auto-route eligible"}
+
+
+def test_stolen_card_example_is_urgent_and_an_edit_clears_it(app):
+    open_try_a_message(app)
+    app.pills[0].set_value(EXAMPLES[1]).run()
+    assert app.subheader[0].value == "Urgent review"
+
+    app.text_area[0].input("Something else").run()
+    assert not app.subheader
+
+
+def open_model_insights(app):
+    app.switch_page("screens/model_insights.py").run()
+    assert not app.exception
+
+
+def test_model_insights_opens(app):
+    open_model_insights(app)
+    assert app.title[0].value == "Model Insights"
+    assert not app.error
+    assert "S11" in app.info[0].value
+
+
+def test_model_insights_with_a_broken_results_file(app, tmp_path, monkeypatch):
+    broken = tmp_path / "threshold_curve.csv"
+    broken.write_text("a,b\n1,2\n", encoding="utf-8")
+    monkeypatch.setattr(insights, "CURVE_PATH", broken)
+    open_model_insights(app)
+
+    assert "wrong columns" in app.error[0].value
+    # The other sections and the placeholder are still there.
+    assert "Stability" in [element.value for element in app.subheader]
+    assert "S11" in app.info[0].value
+
+
+def test_screens_never_say_probability():
+    for path in (APP.parent / "screens").glob("*.py"):
+        assert "probability" not in path.read_text(encoding="utf-8").lower()
 
 
 def test_refuses_to_run_without_its_settings(model_dir, clear_app_cache):

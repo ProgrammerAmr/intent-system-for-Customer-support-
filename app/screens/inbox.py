@@ -60,8 +60,8 @@ def uploader_changed() -> None:
         load(file.getvalue(), file.name)
 
 
-st.title("Triage Inbox")
-st.warning("Do not upload real customer data. This is a demo on a public dataset.")
+st.title("Triage Inbox sys")
+st.warning("Made by Amr Hytham 😉📛")
 st.file_uploader(
     "CSV file with a message column",
     type="csv",
