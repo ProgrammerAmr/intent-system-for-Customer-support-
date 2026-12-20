@@ -21,6 +21,50 @@ EXPERIMENTS_PATH = RESULTS_PATH
 EXPERIMENTS_COMMAND = "python -m triage.experiments"
 THRESHOLDS_COMMAND = "python -m triage.thresholds"
 
+# The frozen test results (S11), written once by `python -m triage.evaluate`.
+# triage.evaluate imports this module, so its names are repeated here rather
+# than imported; a test keeps the copies equal.
+TEST_DIR = THRESHOLDS_PATH.parent / "test"
+EXPECTATION_COLUMNS = [
+    "measure",
+    "direction",
+    "bound",
+    "training_ours",
+    "training_contract",
+    "test_value",
+    "ci_low",
+    "ci_high",
+    "n",
+    "met",
+]
+CALIBRATION_COLUMNS = ["bin_low", "bin_high", "count", "mean_score", "accuracy"]
+FAILURE_COLUMNS = [
+    "rule",
+    "message_id",
+    "text",
+    "true_intent",
+    "predicted_intent",
+    "true_team",
+    "suggested_team",
+    "top_intent_score",
+    "team_score",
+    "security_score",
+    "status",
+    "reason",
+]
+OOS_COLUMNS = ["status", "reason", "count"]
+TEST_METRICS_PATH = TEST_DIR / "metrics.json"
+TEST_EXPECTATIONS_PATH = TEST_DIR / "expectations.csv"
+TEST_CONFUSION_PATH = TEST_DIR / "team_confusion.csv"
+TEST_CALIBRATION_PATH = TEST_DIR / "calibration.csv"
+TEST_FAILURES_PATH = TEST_DIR / "failures.csv"
+TEST_OOS_PATH = TEST_DIR / "oos.csv"
+NO_RERUN = (
+    "The frozen test results come from S11's one run; restore the file from Git "
+    "and do not rerun it."
+)
+TEST_METRICS_KEYS = ("frozen", "test", "dummy", "oos", "sensitivity")
+
 CLASSIFIERS = ("logistic regression", "naive bayes", "linear svm", "dummy")
 
 EXPERIMENT_COLUMNS = [
@@ -66,26 +110,30 @@ class InsightsError(Exception):
 
 
 def _name(path: Path) -> str:
-    return f"results/{path.name}"
+    folder = "results/test" if path.parent == TEST_DIR else "results"
+    return f"{folder}/{path.name}"
 
 
-def _read_csv(path: Path, columns: list[str], command: str, **options) -> pd.DataFrame:
+def _read_csv(
+    path: Path, columns: list[str], command: str | None, **options
+) -> pd.DataFrame:
+    """``command`` rebuilds the file; None for the test results, which must
+    never be rebuilt."""
+    hint = f"Run `{command}`." if command else NO_RERUN
     if not path.is_file():
-        raise InsightsError(f"{_name(path)} is missing. Run `{command}`.")
+        raise InsightsError(f"{_name(path)} is missing. {hint}")
     try:
         table = pd.read_csv(path, encoding="utf-8", **options)
     except (ValueError, OSError) as error:
-        raise InsightsError(
-            f"{_name(path)} could not be read. Run `{command}`."
-        ) from error
+        raise InsightsError(f"{_name(path)} could not be read. {hint}") from error
     missing = [column for column in columns if column not in table.columns]
     if missing:
         raise InsightsError(
             f"{_name(path)} has the wrong columns: missing {', '.join(missing)}. "
-            f"Run `{command}`."
+            f"{hint}"
         )
     if table.empty:
-        raise InsightsError(f"{_name(path)} has no rows. Run `{command}`.")
+        raise InsightsError(f"{_name(path)} has no rows. {hint}")
     return table
 
 
@@ -182,3 +230,54 @@ def chosen_point(curve: pd.DataFrame, summary: dict) -> pd.Series:
 def stability() -> pd.DataFrame:
     """Thresholds chosen on four folds, measured on the fifth."""
     return _read_csv(STABILITY_PATH, STABILITY_COLUMNS, THRESHOLDS_COMMAND)
+
+
+# --- Frozen test results (S11) ------------------------------------------------
+
+
+def test_metrics() -> dict:
+    """Everything ``metrics.json`` holds: identity, measures, baseline,
+    CLINC150 and the sensitivity run."""
+    path = TEST_METRICS_PATH
+    if not path.is_file():
+        raise InsightsError(f"{_name(path)} is missing. {NO_RERUN}")
+    try:
+        saved = json.loads(path.read_text(encoding="utf-8"))
+        missing = [key for key in TEST_METRICS_KEYS if key not in saved]
+    except (ValueError, OSError, TypeError) as error:
+        raise InsightsError(f"{_name(path)} is damaged. {NO_RERUN}") from error
+    if missing:
+        raise InsightsError(
+            f"{_name(path)} is damaged: missing {', '.join(missing)}. {NO_RERUN}"
+        )
+    return saved
+
+
+def test_expectations() -> pd.DataFrame:
+    """01's seven expectations beside the test values and intervals."""
+    return _read_csv(TEST_EXPECTATIONS_PATH, EXPECTATION_COLUMNS, None)
+
+
+def team_confusion() -> pd.DataFrame:
+    """6x6 counts: rows the true team, columns the suggested team."""
+    return _read_csv(TEST_CONFUSION_PATH, ["true_team"], None)
+
+
+def calibration() -> pd.DataFrame:
+    """Top-intent score bins with their accuracy; empty bins are left out,
+    because they have no accuracy to draw."""
+    table = _read_csv(TEST_CALIBRATION_PATH, CALIBRATION_COLUMNS, None)
+    return table[table["count"] > 0].reset_index(drop=True)
+
+
+def failures() -> pd.DataFrame:
+    """The failure examples chosen by the rules fixed before the run."""
+    text = {name: str for name in ("message_id", "text", "reason")}
+    return _read_csv(
+        TEST_FAILURES_PATH, FAILURE_COLUMNS, None, dtype=text, keep_default_na=False
+    )
+
+
+def oos_reasons() -> pd.DataFrame:
+    """CLINC150 status and reason counts."""
+    return _read_csv(TEST_OOS_PATH, OOS_COLUMNS, None, keep_default_na=False)
