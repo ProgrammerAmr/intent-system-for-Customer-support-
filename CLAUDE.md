@@ -137,6 +137,14 @@ scikit-learn version changes. Then start the app:
 <python> -m streamlit run app/streamlit_app.py
 ```
 
+Choose the decision thresholds again (about 10 seconds on 12 cores) after a change
+to `src/triage/policy.toml`, `teams.csv`, the model settings or the prepared data.
+It rewrites the threshold files in `results/`; commit them. The model is not retrained:
+
+```text
+<python> -m triage.thresholds
+```
+
 Rerun the experiments, which rewrite `results/experiments.csv` (about 7 minutes on
 12 cores, perhaps 20 to 30 on a 4-core laptop). They need the WordNet data once, in
 NLTK's own folder outside the repository; tests and the app never need it:

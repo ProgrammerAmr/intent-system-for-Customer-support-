@@ -258,7 +258,7 @@ Milestone 1 is shared with the NLP track. The rest of this track can finish befo
 | Similarity threshold of 0.85 | Reading the pairs found at 0.80, 0.85 and 0.90 |
 | Handling of numbers and currency in `text_analysis` | Audit results |
 
-Now settled (see the decision log in [STATUS.md](../STATUS.md)): the mapping, the six questions, the time rules, and the handling of numbers and currency. Still open: the three dashboards are built and saved on the owner's Windows computer, but not yet reviewed by the owner and not in the repository; and the reading of the similarity pairs is not confirmed (Q5 is not validated).
+Now settled (see the decision log in [STATUS.md](../STATUS.md)): the mapping, the six questions, the time rules, and the handling of numbers and currency. The three dashboards are also built and reviewed by the owner, and the workbook (`.twbx`) and three screenshots are in `analysis/tableau/`. Still open: the reading of the similarity pairs is not confirmed (Q5 is not validated).
 
 ### Still needed
 

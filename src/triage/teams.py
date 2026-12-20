@@ -1,7 +1,8 @@
 """Which support team handles each intent.
 
 The map is our own business rule, not part of Banking77, so it lives in
-``teams.csv`` and can change without retraining. It is a draft until S9.
+``teams.csv`` and can change without retraining. It was frozen in S9, before any threshold was
+chosen: the thresholds depend on it.
 """
 
 import csv
