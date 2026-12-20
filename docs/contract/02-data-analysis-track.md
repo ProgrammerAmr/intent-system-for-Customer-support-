@@ -138,7 +138,7 @@ Analysis that uses model predictions, such as which intents the model confuses, 
 
 ## Tableau workbook
 
-One workbook holds three dashboards. The views were chosen in S5, after the questions were tested; they are in `analysis/tableau/README.md`.
+One workbook holds three dashboards. It also holds a Summary page and a story that are not part of the approved results. The views were chosen in S5, after the questions were tested; they are in `analysis/tableau/README.md`.
 
 | Dashboard | Question | Candidate views | Interaction |
 | --- | --- | --- | --- |
@@ -168,7 +168,7 @@ Grain means what one row represents. Python calculates everything below; Tableau
 - Store each pair once, with the smaller `message_id` first.
 - **Check:** with no filters, the workbook must show 9,948 messages, 77 intents and 4 categories.
 
-Publishing to Tableau Public makes the workbook and its data [available to anyone](https://help.tableau.com/v0.0/pro/desktop/en-gb/publish_workbooks_tableaupublic.htm). That suits this public dataset, as long as the source and CC-BY-4.0 licence are credited.
+Publishing is optional and has not been done: the workbook is read from the `.twbx` file in the repository. Publishing to Tableau Public makes the workbook and its data [available to anyone](https://help.tableau.com/v0.0/pro/desktop/en-gb/publish_workbooks_tableaupublic.htm). That suits this public dataset, as long as the source and CC-BY-4.0 licence are credited.
 
 ## Packages and repository
 
@@ -215,7 +215,7 @@ analysis/               entry point for the university project
   README.md
   notebooks/
   report.md
-  tableau/              exported tables, workbook, link
+  tableau/              exported tables, workbook, screenshots (a public link is optional)
 app/                    Streamlit
 docs/                   dataset card, model card
 tests/
@@ -258,7 +258,7 @@ Milestone 1 is shared with the NLP track. The rest of this track can finish befo
 | Similarity threshold of 0.85 | Reading the pairs found at 0.80, 0.85 and 0.90 |
 | Handling of numbers and currency in `text_analysis` | Audit results |
 
-Now settled (see the decision log in [STATUS.md](../STATUS.md)): the mapping, the six questions, the time rules, and the handling of numbers and currency. The three dashboards are also built and reviewed by the owner, and the workbook (`.twbx`) and three screenshots are in `analysis/tableau/`. Still open: the reading of the similarity pairs is not confirmed (Q5 is not validated).
+Now settled (see the decision log in [STATUS.md](../STATUS.md)): the mapping, the six questions, the time rules, and the handling of numbers and currency. The three dashboards are also built (by Claude, under the owner's direction) and reviewed by the owner, and the workbook (`.twbx`) and three screenshots are in `analysis/tableau/`. Still open: the reading of the similarity pairs is not confirmed (Q5 is not validated).
 
 ### Still needed
 

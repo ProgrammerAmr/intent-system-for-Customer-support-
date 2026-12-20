@@ -1,5 +1,44 @@
 # How people phrase banking requests
 
+This report asks: **how do people phrase banking requests, and where does similar wording hide a different problem?**
+
+- **Data:** [Banking77](../docs/dataset-card.md), short English banking messages, each labelled with one of 77 intents (an intent is what the writer wants).
+- **What was analysed:** training messages only, 9,948 after preparation.
+- **What Banking77 cannot show:** it has no dates, no customers, no money amounts as data and no satisfaction scores. The number of messages per intent reflects how the dataset was built. It is not customer demand.
+
+You can read this report on its own. It does not depend on the support triage app in the same repository.
+
+## Methods in brief
+
+| Method | What it does | Settings used | Code |
+| --- | --- | --- | --- |
+| Categories | Groups the 77 intents into Information & requests, Failure or delay, Fees & amounts, and Security | [The mapping and the reason for each intent](../docs/contract/03-category-mapping.md) | [categories.csv](../src/analysis/categories.csv) |
+| Time rules | Finds a stated duration ("3 days"), a time point ("yesterday") or a timing question ("how long") | Fixed word patterns. "Stated time" means a duration or a time point | [time_rules.py](../src/analysis/time_rules.py) |
+| Log-odds | Finds words that are more common inside one intent than in all the others | A word counts once per message; at least 10 messages overall and 5 in the intent; smoothing 0.5; ranked by log-odds divided by its standard error; common words hidden in the shown lists | [log_odds.py](../src/analysis/log_odds.py) |
+| Word-overlap similarity | Measures how much wording two messages share, from 0 to 1. It does not measure meaning | TF-IDF (rarer words weigh more) on single words, fitted on the 9,948 messages; cosine similarity; each message's closest message; main threshold 0.85, also 0.80 and 0.90 | [similarity.py](../src/analysis/similarity.py) |
+
+The exact definition of each question is in [questions.py](../src/analysis/questions.py). The results are in the notebooks [02](notebooks/02_mapping_and_rules.ipynb) and [03](notebooks/03_exploration.ipynb).
+
+## How the evidence was made
+
+| Evidence | Size | Who made it |
+| --- | --- | --- |
+| Time labels | 50 messages the rules matched and 50 they did not | Drafted by a tool, then reviewed and corrected by the owner |
+| Mapping labels | 10 messages for each of the 16 intents marked Check | Drafted by a tool, then reviewed and corrected by the owner |
+| Negation labels | 20 matched messages | The owner alone |
+| Money labels | 20 matched messages | The owner alone |
+
+- The other 61 intents, marked Draft, were not read again.
+- The label files are in [labels/](labels/README.md).
+- The analysis code was written with Claude Code and reviewed by the owner.
+- The three Tableau dashboards were built by Claude (computer use on the owner's computer) under the owner's direction, from [this specification](tableau/README.md), and reviewed by the owner.
+
+### Time rules result
+
+- **Matches:** 50 of 50 were correct.
+- **Misses:** 8 of 50 unmatched messages were marked as missed. Most of them are outside the three kinds, for example a request for faster delivery with no time stated.
+- **A real gap:** `train-01045` asks "when can I expect" to get a card. The timing-question rule looks for "how long", "how soon" and "when will", so it misses this wording. The rule was not changed afterwards.
+
 ## Data audit and preparation
 
 The raw training file has 10,003 messages and 77 intents. The preparation removes 55 rows and keeps 9,948. No label is changed, and the raw files are never edited.
@@ -107,12 +146,6 @@ The test overlap goes first because it is the leakage risk, and each such row is
 
 Steps 2 and 3 cannot be swapped. Keeping the first copy first would leave one row of the conflicting pair in the data.
 
-### Limits
-
-- Only exact key matches are found. Near-repeats may remain, within training and between training and test; this was not measured.
-- Labels are not checked beyond the conflicting pair.
-- While the audit was planned, the punctuation characters that appear only in the test file were listed once. That is more than the test data policy allows. No message was shown, and no rule was chosen from it.
-
 ## Questions tested
 
 Six questions about the 9,948 prepared training messages. Test messages were not used. The evidence is in [notebooks/03_exploration.ipynb](notebooks/03_exploration.ipynb) and in `outputs/q*.csv`.
@@ -216,9 +249,132 @@ The other style measures are descriptive and were not tested. Median words: 10 f
 
 **Q6** is the weakest. Its category comparison looks large and has a tiny p-value, yet the typical Fees & amounts intent has no amount at all. One intent holds two thirds of the category's messages with an amount (82 of 123). Its settings check could hardly fail, and its manual sample checks only what the rule finds, not what it misses.
 
-### Limits that apply to all six
+## Dashboards
+
+The workbook is [tableau/Banking77_analysis.twbx](tableau/Banking77_analysis.twbx). It opens in the free Tableau Public app. It is not published online. Tableau only filters, counts and divides; Python calculates the values ([specification](tableau/README.md)).
+
+**The workbook also holds a Summary page and a four-point story, "Banking77 Story". They are not part of the approved results.**
+
+- One story caption is false: it says "failure messages use negation words most often". Security messages use them more often (57.8% against 46.6% for Failure or delay).
+- The Summary page leaves out caveats, among them the ones on intent names (Q1), on waiting time (Q2) and on how money messages were collected (Q6).
+- The Summary page words the Q4 finding more strongly than this report does, and never says that Q5 is "not validated".
+
+Where they differ from this report, this report is right.
+
+### How People Write
+
+![How People Write dashboard](tableau/screenshots/how-people-write.jpg)
+
+- **Answers:** how often do Failure or delay messages use a negation word (Q1) and state a time (Q2), compared with Information & requests? How few words cover half of all word uses (Q3)? What did preparation remove?
+- **Caveat:** the categories are ours, and some intent names already say that something did not happen. A stated time is not a real waiting time. The words that cover half of all uses are mostly common ones.
+
+### Intent Explorer
+
+![Intent Explorer dashboard](tableau/screenshots/intent-explorer.png)
+
+- **Answers:** which intents are in a category, which words are over-represented in one intent (Q4), what its messages say, and which intents show an amount of money (Q6).
+- **In this screenshot:** no intent is selected, so the word and message views are empty; they fill when you select one. The money view is also scrolled past `extra_charge_on_statement`, so the largest bar in the picture is not the largest in the data.
+- **Caveat (Q4, reworded):** the word lists often do not set an intent apart. They depend on the ranking method, and common words are hidden.
+- **Caveat (Q6, reworded):** amounts are mostly in one intent, which probably reflects how the messages were collected. It is not a pattern of the Fees & amounts category, so this view is by intent only.
+
+### Where Wording Overlaps
+
+![Where Wording Overlaps dashboard](tableau/screenshots/where-wording-overlaps.png)
+
+- **Answers:** which intent pairs share wording, what the two messages of each pair say, and how many pairs reach the chosen threshold (Q5).
+- **Caveat (Q5, reworded, not validated):** this measures shared words, not meaning. Whether these pairs really are different problems is not confirmed.
+
+## What each finding influenced
+
+Each finding has one label:
+
+- **Understand:** it explains the dataset only.
+- **Decide:** it informed a preprocessing or model decision.
+- **Transform:** it changed the prepared data.
+
+| Finding | Label | Why |
+| --- | --- | --- |
+| Imbalance between intents | Understand | Every row was kept |
+| Message length | Understand | Every row was kept |
+| Extra whitespace and line breaks | Transform | `text_display` in the prepared data was changed |
+| Currency symbols | Transform | They are written as words in `text_analysis` and the matching key |
+| Digits | Decide | The digit count led to the digits check in the model experiments ([decision log](../docs/STATUS.md#decision-log)) |
+| Training rows that match a test message | Transform | 25 rows removed |
+| Repeats with conflicting labels | Transform | 2 rows removed |
+| Other repeats | Transform | 28 rows removed |
+| Negation (Q1) | Understand | No preprocessing or model decision came from it |
+| Stated time (Q2) | Understand | No preprocessing or model decision came from it |
+| Vocabulary (Q3) | Understand | It added a Tableau table, not a model or preprocessing change |
+| Distinctive words (Q4) | Understand | No preprocessing or model decision came from it |
+| Word-overlap similarity (Q5) | Understand | No preprocessing or model decision came from it |
+| Money amounts (Q6) | Understand | No preprocessing or model decision came from it |
+
+## Preliminary and project numbers
+
+The [plan for this track](../docs/contract/02-data-analysis-track.md) holds preliminary numbers from exploratory code that is not in the repository. These are the ones this project did not reproduce. No rule was changed to match them.
+
+| Measure | Preliminary | Project | Cause |
+| --- | --: | --: | --- |
+| Negation, Failure or delay | 46% | 46.6% | Cause not found |
+| Two or more sentences, Failure or delay | 26% | 27.2% | Cause not found |
+| Two or more sentences, Fees & amounts | 19% | 19.8% | Cause not found |
+| Stated durations (messages) | 287 | 207 | Cause not found |
+| Time points (messages) | 274 | 260 | Cause not found |
+| Timing questions (messages) | 439 | 388 | Cause not found |
+| Stated time, cheque or cash deposits | 34% | 30.4% | Cause not found |
+| Stated time, all messages | 5.5% | 4.6% | Cause not found |
+| Words covering half of all uses | 31 of 2,341 | 32 of 2,381 | Splitting at apostrophes gives 2,341; why 31 and not 32 is not known |
+| Similar messages, single words, at 0.80 | 268 | 259 | Apostrophes: we keep "don't" as one word |
+| Similar messages, single words, at 0.85 | 128 | 123 | Apostrophes |
+| Similar messages, single words, at 0.90 | 38 | 35 | Apostrophes |
+| Similar messages, words and word pairs, at 0.80 | 90 | 88 | Apostrophes |
+| Similar messages, words and word pairs, at 0.90 | 4 | 2 | Apostrophes |
+| Message pairs at 0.85 | 80 | 77 | Apostrophes |
+| Messages with a money amount, in `extra_charge_on_statement` and in all | 77 of 129 | 82 of 136 | Cause not found |
+
+## Replication on test data
+
+Not done yet. It runs only after S11's frozen test run of the model, with the same analysis code, unchanged. No rule or category may change because of its result. This project is complete without it.
+
+## Limits
+
+### The data and its preparation
+
+- Only exact key matches are found. Near-repeats may remain, within training and between training and test; this was not measured.
+- Labels are not checked beyond the conflicting pair.
+- While the audit was planned, the punctuation characters that appear only in the test file were listed once. That is more than the test data policy allows. No message was shown, and no rule was chosen from it.
+
+### The six questions
 
 - Counts per intent reflect how the dataset was built. They are not customer demand.
 - The category mapping is ours. The 16 intents marked Check were read on 10 messages each; the 61 others were not read again.
 - The time and mapping labels were drafted by a tool, then reviewed and corrected by the owner. The negation and money samples (20 messages each) were labelled by the owner alone.
 
+### The whole report
+
+- Only training messages were analysed.
+- The origin of the messages is unclear: the source does not appear to say whether they came from real customers.
+- Word-overlap similarity measures shared words, not meaning.
+
+## Reproduce
+
+Run from the repository root with Python 3.12, on Linux or Windows. `<python>` is the Python of your virtual environment ([how to create one](../CLAUDE.md#commands)).
+
+```text
+<python> -m pip install -r requirements.txt
+<python> -m pip install -e . --no-deps
+<python> -m banking_data.source
+<python> -m banking_data.audit
+<python> -m banking_data.prepare
+<python> -m analysis.build
+<python> -m pytest
+```
+
+- `source` checks the raw files. `audit` and `prepare` rebuild `data/prepared/`; the audit writes today's date into `audit_summary.json`.
+- `analysis.build` rebuilds `outputs/`, the Tableau tables and the samples.
+
+To rerun a notebook, use this command, and change the file name for the other two:
+
+```text
+<python> -c "import nbformat; from nbclient import NotebookClient as C; p='analysis/notebooks/01_audit.ipynb'; nb=nbformat.read(p, 4); C(nb, record_timing=False).execute(); nbformat.write(nb, p)"
+```
