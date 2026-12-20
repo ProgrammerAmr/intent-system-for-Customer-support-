@@ -183,7 +183,7 @@ The 1% and 97% targets are business assumptions, not scientific constants. Model
 | Wrong team among auto-route eligible | 1.0% | at most 1.5% |
 | Security messages marked Urgent | 96.9% | at least 93% |
 | Security messages marked auto-route eligible | 0.8% | at most 2% |
-| Out-of-scope messages marked auto-route eligible | 7% (200 CLINC150 messages) | at most 10% |
+| Out-of-scope messages marked auto-route eligible | 7% (200 CLINC150 messages; the test uses all 1,000) | at most 10% |
 
 These are expectations written down in advance, not pass-or-fail gates. A missed one is reported and explained, with no retuning and no second test run. Report a 95% confidence interval beside each rate: with 240 security messages in the test set, a true rate near 95.5% could show as roughly 92% to 97.5%.
 

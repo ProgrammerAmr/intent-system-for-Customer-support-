@@ -2,15 +2,15 @@
 
 Read this first in every session. It shows what is finished, what comes next, and which files to read.
 
-**Next session:** S11. Frozen test and release
-**State:** S6 finished the Data Analysis documents; S1 to S10 are done. No test result exists yet (S11).
+**Next session:** S11b. Tag `s11-frozen`, run the test once, release
+**State:** S1 to S10 and S11a are done. The evaluation code is frozen; no test result exists yet.
 
 ## Project summary
 
 **Where we are**
 - Data: a hash-checked loader, an audit and the prepared training set (9,948 messages, 77 intents).
 - Analysis (S3-S6): mapping approved; six questions tested (3 approved, 3 reworded); six Tableau tables; three reviewed dashboards; report, `analysis/README.md` and Dataset Card.
-- NLP (S7-S10): the chosen pipeline with the decision policy (security 0.18, routing 0.652), in an app with three screens. Test results come in S11.
+- NLP (S7-S11a): the chosen pipeline with the decision policy (security 0.18, routing 0.652), in an app with three screens; the frozen test evaluation (`docs/evaluation.md`) with 1,000 CLINC150 messages, tested before any run. Test results come in S11b.
 
 **Per session**
 - Setup, S1, S2: contract (`docs/contract/`, `CLAUDE.md`), loader `banking_data/source.py`, `data/raw/` (`SOURCE.md`), `text.py`, `audit.py`, `prepare.py`, `data/prepared/`, `01_audit.ipynb`, `analysis/report.md`, `tests/`.
@@ -19,6 +19,7 @@ Read this first in every session. It shows what is finished, what comes next, an
 - S7, S8: `src/triage/` (`train.py`, `predictor.py`, `teams.py`, `teams.csv`, `text.py`, `experiments.py`), `Settings` in `train.py`, `app/streamlit_app.py`, `results/experiments.csv`, `docs/experiments.md`, `test_triage.py`, `test_experiments.py`.
 - S9: `policy.toml`, `policy.py`, `thresholds.py`, `service.py`, frozen `teams.csv`, `results/threshold*`, `docs/decision-policy.md`, `test_policy.py`, `test_thresholds.py`.
 - S10 (a, b): `batch.py`, `insights.py`, `examples.py`, `app/screens/`, `app/shared.py`, `app/sample_messages.csv`, `.streamlit/config.toml`, `docs/app.md`, `tests/conftest.py`, `test_batch.py`, `test_app.py`, `test_insights.py`.
+- S11a: `evaluate.py`, `docs/evaluation.md`, `data/external/clinc150/` (`oos_test.csv`, `SOURCE.md`), `test_evaluate.py`, the test-split allowlist in `test_package_boundaries.py`.
 
 **Things a new session must know**
 - Raw columns are only `text` and `category`. Values are read as strings and nothing becomes NaN (`load_raw` in `source.py`). Expected SHA-256 hashes live in `EXPECTED_SHA256` in `source.py` and in `data/raw/SOURCE.md`. Raw files keep CRLF line endings. Leak tests skip cells that are exactly an intent label: a label can share a key with a test message.
@@ -31,7 +32,8 @@ Read this first in every session. It shows what is finished, what comes next, an
 - The workbook also holds a Summary page and a story that are not approved results (one story caption is false); the report says so. If the owner changes the workbook or retakes the Intent Explorer screenshot, update the "Dashboards" part of the report, `analysis/README.md` and 02 to match.
 - The model is not committed: run `python -m triage.train` once per clone (about 20 seconds on 12 cores). The app loads only `models/`, after checking the scikit-learn version and file hash. `teams.csv` is frozen (S9); a test ties it to 01's table. After a change to `policy.toml`, `teams.csv`, the settings or the prepared data, run `python -m triage.thresholds`; the app and tests refuse stale thresholds.
 - S8 and S9 vs 01: macro-F1 0.888 and team accuracy 96.2% (01: 0.893, 96.5%); security 0.18 (about 0.22), routing 0.652 (0.636-0.657), coverage 82.2% (82.9%), urgent 9.5% (8.9%), security caught 97.2% (96.9%). Folds miss the targets sometimes (wrong team up to 1.3%, caught down to 94.9%). The wording rule alone catches 49% (01: 55%), and Naive Bayes is 0.071 below 01; neither cause is proven. Never pass `C` (deprecated in 1.10). On 01's example "What's the weather?" the app says Review with Fees & FX at 0.257 (01: Cards, 0.37). `FINAL_SETTINGS` must equal the CSV's choice (a test). WordNet data is only for `triage.experiments`.
-- For S11: the replication check runs the analysis code unchanged and replaces "Replication on test data" in `analysis/report.md`; tests read every `**Finding:**` or `**Caveat:**` line there (12, quoted in the Tableau README) and every `| Q` row below "Questions tested". The unsupported check matches words, not meaning (14 of 15 training matches are `failed_transfer`). Fill the Model Insights test placeholder (`insights.py`, `app/screens/model_insights.py`).
+- S11b: tag the S11a merge commit `s11-frozen` on `main`, check it out, create `s11b-results` there, run `python -m triage.evaluate` once and commit `results/test/` unchanged. The run refuses a dirty tree, another commit or existing results; a stopped run is reported, never fixed and rerun quietly. After the run nothing that changes a result may change. The run also rewrites `models/` with the same settings.
+- For S11c: the replication check runs the analysis code unchanged and replaces "Replication on test data" in `analysis/report.md`; tests read every `**Finding:**` or `**Caveat:**` line there (12, quoted in the Tableau README) and every `| Q` row below "Questions tested". The unsupported check matches words, not meaning (14 of 15 training matches are `failed_transfer`). Fill the Model Insights test placeholder (`insights.py`, `app/screens/model_insights.py`).
 - Screens go in `app/screens/` (never `app/pages/`); CSV logic is in `batch.py`, results reading in `insights.py`, and screens only draw. The inbox keeps the batch in the session, because the uploader empties when the user changes screen. Keep `disableDataExport` on: the table's own CSV button skips formula escaping (a test checks it). AppTest cannot edit a table cell; S10a checked editing by driving headless Chrome.
 
 ## Sessions
@@ -53,7 +55,9 @@ States: `Not started`, `Planning`, `Approved`, `In review`, `Merged`.
 | S8. Experiments | Merged | S7 merged | 01: data and ML plan, evaluation |
 | S9. Decision policy | Merged | S8 merged | 01: teams, decision policy, evaluation |
 | S10. Full app | Merged | S9 merged | 01: inputs and outputs, screens, decision policy |
-| S11. Frozen test and release | Not started | S1 to S10 merged | 01: evaluation, limitations; 02: test data policy |
+| S11a. Freeze the evaluation | Merged | S1 to S10 merged | 01: evaluation, limitations; 02: test data policy |
+| S11b. Test run and release | Not started | S11a merged, tag `s11-frozen` pushed | `docs/evaluation.md`; 01: evaluation, limitations, milestone 6 |
+| S11c. Replication check (optional) | Not started | S11b merged, owner says go | 02: test data policy |
 
 What each session delivers and leaves out is in [05-build-plan.md](contract/05-build-plan.md).
 
@@ -177,6 +181,15 @@ Add one row for each approved decision that changes or settles the contract.
 | 2026-12-20 | Owner | 05: "Before S6" needs screenshots; a public link is optional | No link exists or is needed |
 | 2026-12-20 | Owner | 05: the Data Analysis demo backup no longer requires a public link | No link exists |
 | 2026-12-20 | Owner | `CLAUDE.md`: "reviewing" the Tableau dashboards is left to the owner | The same reason as 05 |
+| 2026-12-20 | Owner | S11 is split: S11a (evaluation code, CLINC150 file, no test number), S11b (tag, one run, results, Model Card, README), S11c (optional replication) | Everything that decides a result is merged before the run |
+| 2026-12-20 | Owner | Only `main()` of `banking_data.source`, `prepare`, `audit` and `triage.evaluate` may load the raw test split; a test scans `src/` and `app/` | Counts and overlap detection were already allowed by 02 |
+| 2026-12-20 | Owner | The sensitivity run (25 overlap rows kept in, thresholds unchanged) runs in the same command at the same frozen commit; its model stays in memory | 01 asks for it; it is part of the one run and never used to choose |
+| 2026-12-20 | Owner | CLINC150: all 1,000 `oos_test` messages, not 01's 200; 01's row now says so | A narrower interval and no sampling choice |
+| 2026-12-20 | S11a | CLINC150 is saved in `data/external/clinc150/` (CC BY 3.0, commit `828f809`), hash in `CLINC_SHA256` in `evaluate.py`; no download script | Same as the Banking77 files |
+| 2026-12-20 | S11a | Shares get 95% Wilson intervals; macro-F1 a percentile bootstrap (1,000 resamples within intents, seed 42); "met" is judged on the point value | Fixed before the run; no new dependency |
+| 2026-12-20 | S11a | Rates reuse `thresholds.measure` and `summary` on a test `Scored`; a message-by-message check against `TriageService` stops the run, writing nothing, if they differ | One definition for training and test |
+| 2026-12-20 | S11a | Three failure rules: wrong team among auto-routed (10), security auto-routed (all), most confident wrong intent (10) | Fixed before any test message is seen |
+| 2026-12-20 | Owner | `analysis/tableau/Banking77_analysis/` is Git-ignored | The clean-tree guard would refuse on the owner's computer |
 
 ## Updating this file
 

@@ -16,3 +16,5 @@ data/prepared/* -text
 analysis/samples/* -text
 analysis/outputs/* -text
 analysis/tableau/*.csv -text
+data/external/**/*.csv -text
+results/test/* -text

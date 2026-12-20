@@ -25,6 +25,7 @@ CLAUDE.local.md
 Thumbs.db
 desktop.ini
 
-# Tableau temporary files
+# Tableau temporary files, and the unpacked copy of the workbook (not committed)
 *.twbr
 *~*.twbx
+analysis/tableau/Banking77_analysis/
