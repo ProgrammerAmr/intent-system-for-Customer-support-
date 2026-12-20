@@ -5,10 +5,7 @@ import json
 
 import pytest
 
-from banking_data.prepare import load_prepared
-from triage import policy, train
-from triage.predictor import Predictor
-from triage.service import TriageService
+from triage import policy
 from triage.teams import load_team_map
 
 # Written before the rules were ever run. If one fails, tell the owner; do not
@@ -176,15 +173,7 @@ def test_line_endings_do_not_change_a_fingerprint(tmp_path):
     assert policy.text_sha256(tmp_path / "lf") == policy.text_sha256(tmp_path / "crlf")
 
 
-# The real model: one fit on all training data, shared by the tests below.
-
-
-@pytest.fixture(scope="module")
-def service():
-    data = load_prepared(policy.DATA_PATH)
-    pipeline = train.build_pipeline().fit(data["text_raw"], data["intent"])
-    predictor = Predictor(pipeline, "test", load_team_map())
-    return TriageService(predictor, policy.load_decision_policy())
+# The real model, from conftest.py.
 
 
 @pytest.mark.parametrize(

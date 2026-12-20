@@ -1,4 +1,4 @@
-"""Load the saved model once and answer one message at a time.
+"""Load the saved model once and answer messages.
 
 Loading a ``joblib`` file can run code, so only the files in ``MODEL_DIR`` are
 ever loaded, and they are checked first. No caller passes a path.
@@ -55,21 +55,28 @@ class Predictor:
         self.team_map = team_map
 
     def predict(self, message: str) -> Prediction:
-        """Score one message.
+        """Score one message, on the same code path as a batch."""
+        return self.predict_many([message])[0]
 
-        The length is checked after trimming, but the model gets the message as
+    def predict_many(self, messages: list[str]) -> list[Prediction]:
+        """Score messages with one call to the model, which is far faster than
+        one call each.
+
+        The length is checked after trimming, but the model gets each message as
         typed: all text changes belong to the pipeline.
         """
-        length = len(message.strip())
-        if length == 0:
-            raise InvalidMessageError("Type a message first.")
-        if length > MAX_CHARACTERS:
-            raise InvalidMessageError(
-                f"The message has {length} characters; "
-                f"the limit is {MAX_CHARACTERS}."
-            )
+        for message in messages:
+            _check_length(message)
+        if not messages:
+            return []
+        rows = self.pipeline.predict_proba(messages)
+        counts = self.pipeline.named_steps["vectorizer"].transform(messages)
+        return [
+            self._prediction(row, int(known))
+            for row, known in zip(rows, counts.getnnz(axis=1))
+        ]
 
-        row = self.pipeline.predict_proba([message])[0]
+    def _prediction(self, row, known_words: int) -> Prediction:
         scores = {
             str(intent): float(score)
             for intent, score in zip(self.pipeline.classes_, row)
@@ -84,9 +91,18 @@ class Predictor:
             team_score=teams[team],
             model_version=self.model_version,
             intent_scores=scores,
-            known_words=self.pipeline.named_steps["vectorizer"]
-            .transform([message])
-            .nnz,
+            known_words=known_words,
+        )
+
+
+def _check_length(message: str) -> None:
+    length = len(message.strip())
+    if length == 0:
+        raise InvalidMessageError("Type a message first.")
+    if length > MAX_CHARACTERS:
+        raise InvalidMessageError(
+            f"The message has {length} characters; "
+            f"the limit is {MAX_CHARACTERS}."
         )
 
 

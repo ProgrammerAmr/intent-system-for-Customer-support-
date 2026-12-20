@@ -276,6 +276,6 @@ Effort guide for the NLP track only: 40% ML and decision policy, 20% app and int
 - [ ] Banking77 is final.
 - [x] The six teams and the nine ambiguous mappings are accepted or corrected.
 - [x] The 1% wrong-team and 97% security targets are accepted as stated assumptions.
-- [ ] The app has three screens, with batch work and review combined in the inbox.
+- [x] The app has three screens, with batch work and review combined in the inbox.
 - [ ] The instructor allows NLTK and scikit-learn, rather than requiring algorithms written from scratch.
 - [ ] The submission deadline is confirmed.
