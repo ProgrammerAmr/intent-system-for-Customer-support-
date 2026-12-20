@@ -1,4 +1,4 @@
-"""The thin triage path: team map, training, loading, prediction and the app.
+"""The thin triage path: team map, training, loading and prediction.
 
 The model is trained here on a small training slice, so no saved model has to
 exist. Test messages are never read.
@@ -6,7 +6,6 @@ exist. Test messages are never read.
 
 import json
 import re
-import shutil
 from dataclasses import asdict
 from pathlib import Path
 
@@ -15,40 +14,14 @@ import nltk
 import numpy as np
 import pytest
 import sklearn
-import streamlit as st
-from streamlit.testing.v1 import AppTest
 
-from banking_data.prepare import PREPARED_DIR, load_prepared
+from banking_data.prepare import PREPARED_DIR
 from triage import predictor, train
 from triage.teams import load_team_map, team_scores
 
 ROOT = Path(__file__).resolve().parents[1]
-APP = ROOT / "app" / "streamlit_app.py"
 DATA_PATH = PREPARED_DIR / "train_prepared.csv"
 MESSAGE = "Why is my transfer still pending?"
-
-
-@pytest.fixture(scope="module")
-def data():
-    return load_prepared(DATA_PATH)
-
-
-@pytest.fixture(scope="module")
-def model_slice(data, tmp_path_factory):
-    """Train on the first 20 messages of each intent."""
-    rows = data.groupby("intent").head(20)
-    folder = tmp_path_factory.mktemp("model")
-    metadata = train.train_and_save(rows, folder, DATA_PATH, folds=3)
-    return rows, folder, metadata
-
-
-@pytest.fixture
-def model_dir(model_slice, tmp_path, monkeypatch):
-    """A private copy of the model, so a test may damage it."""
-    folder = tmp_path / "models"
-    shutil.copytree(model_slice[1], folder)
-    monkeypatch.setattr(predictor, "MODEL_DIR", folder)
-    return folder
 
 
 def edit_metadata(folder, **changes):
@@ -221,42 +194,3 @@ def test_bad_input_is_rejected(model_dir, message):
 @pytest.mark.parametrize("message", ["a", "a" * 1000, "  " + "a" * 1000 + "  "])
 def test_input_within_the_limits_is_accepted(model_dir, message):
     assert predictor.load_predictor().predict(message).suggested_team
-
-
-# App.
-
-
-@pytest.fixture
-def clear_app_cache():
-    """The cached model would otherwise leak from one app test into the next."""
-    st.cache_resource.clear()
-    yield
-    st.cache_resource.clear()
-
-
-def run_app():
-    # The default limit of 3 seconds can be too short on a Windows runner.
-    return AppTest.from_file(str(APP), default_timeout=30).run()
-
-
-def test_app_answers_a_message(model_dir, clear_app_cache):
-    app = run_app()
-    assert not app.exception and not app.error
-
-    app.text_area[0].input(MESSAGE)
-    app.button[0].click().run()
-
-    assert not app.exception and not app.error
-    assert app.subheader[0].value in {"Urgent review", "Review", "Auto-route eligible"}
-    shown = [element.value for element in app.markdown]
-    assert any(text.startswith("Suggested team: ") for text in shown)
-
-
-def test_app_reports_a_missing_model(tmp_path, monkeypatch, clear_app_cache):
-    monkeypatch.setattr(predictor, "MODEL_DIR", tmp_path)
-
-    app = run_app()
-
-    assert not app.exception
-    assert "No saved model" in app.error[0].value
-    assert not app.button

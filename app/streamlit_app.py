@@ -1,24 +1,25 @@
-"""Try a Message: one message in, a status, a reason and a team out.
+"""The app: a Triage Inbox and Try a Message.
 
-The message is never logged or saved.
+The model is loaded before any screen is offered, so a missing or stale model
+shows one clear error. No message is logged or saved.
 
 Run ``python -m streamlit run app/streamlit_app.py``.
 """
 
 import streamlit as st
 
-from triage.policy import PolicyError, shown
+from shared import get_service
+from triage.policy import PolicyError
 from triage.predictor import ModelLoadError
-from triage.service import TriageService, load_triage_service
 
+st.set_page_config(page_title="Smart Support Triage", layout="wide")
 
-@st.cache_resource
-def get_service() -> TriageService:
-    """Load the model once per process, not on every click."""
-    return load_triage_service()
-
-
-st.title("Try a Message")
+# .streamlit/config.toml is read only when the app is started from the repository
+# root. Without it the table offers its own CSV button, which does not escape
+# formulas, so the app does not run.
+if not st.get_option("client.disableDataExport"):
+    st.error("Start the app from the repository root, so that its settings load.")
+    st.stop()
 
 try:
     service = get_service()
@@ -26,24 +27,11 @@ except (ModelLoadError, PolicyError) as error:
     st.error(str(error))
     st.stop()
 
-message = st.text_area("Customer message")
-
-if st.button("Check message"):
-    result = service.triage(message)
-    st.subheader(result.status)
-    st.write(result.reason)
-    if result.suggested_team:
-        st.write(
-            f"Suggested team: {result.suggested_team} "
-            f"(team score {shown(result.team_score, 3)})"
-        )
-        with st.expander("Technical details"):
-            st.text(f"Intent: {result.predicted_intent}")
-            st.table(
-                [
-                    {"Intent": intent, "Score": f"{score:.2f}"}
-                    for intent, score in result.top_3_intents
-                ]
-            )
-
+screen = st.navigation(
+    [
+        st.Page("screens/inbox.py", title="Triage Inbox", default=True),
+        st.Page("screens/try_a_message.py", title="Try a Message"),
+    ]
+)
+screen.run()
 st.caption(f"Model version: {service.predictor.model_version}")

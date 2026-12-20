@@ -1,6 +1,6 @@
-"""One message in, every field of the contract's output table out.
+"""A message in, every field of the contract's output table out.
 
-The app uses this today; a CSV screen or an API can reuse it unchanged.
+The app and its CSV screen use this; an API could reuse it unchanged.
 Message text is never logged.
 """
 
@@ -12,7 +12,7 @@ from triage.policy import (
     invalid_reason,
     load_decision_policy,
 )
-from triage.predictor import Predictor, load_predictor
+from triage.predictor import Prediction, Predictor, load_predictor
 
 
 @dataclass(frozen=True)
@@ -35,20 +35,37 @@ class TriageService:
         self.policy = policy
 
     def triage(self, message: str) -> TriageResult:
-        """Bad input becomes a row, not an exception, so a batch can keep it."""
-        problem = invalid_reason(message)
-        if problem:
-            return TriageResult(
-                None,
-                None,
-                None,
-                None,
-                INVALID,
-                problem,
-                None,
-                self.predictor.model_version,
-            )
-        found = self.predictor.predict(message)
+        return self.triage_many([message])[0]
+
+    def triage_many(self, messages: list[str]) -> list[TriageResult]:
+        """One result per message, in the same order.
+
+        Bad input becomes a row, not an exception, so a batch can keep it. Only
+        the valid messages reach the model, all in one call.
+        """
+        problems = [invalid_reason(message) for message in messages]
+        valid = [m for m, problem in zip(messages, problems) if not problem]
+        predictions = iter(self.predictor.predict_many(valid))
+        return [
+            self._invalid(problem)
+            if problem
+            else self._decided(message, next(predictions))
+            for message, problem in zip(messages, problems)
+        ]
+
+    def _invalid(self, problem: str) -> TriageResult:
+        return TriageResult(
+            None,
+            None,
+            None,
+            None,
+            INVALID,
+            problem,
+            None,
+            self.predictor.model_version,
+        )
+
+    def _decided(self, message: str, found: Prediction) -> TriageResult:
         decision = self.policy.decide(
             message, found.intent_scores, found.team_score, found.known_words
         )

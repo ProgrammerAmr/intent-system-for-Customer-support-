@@ -1,0 +1,9 @@
+# A bigger file is refused before it is parsed. Keep equal to MAX_UPLOAD_MB in
+# src/triage/batch.py; a test checks it.
+[server]
+maxUploadSize = 10
+
+# The table's own CSV button does not escape formulas, so it is hidden. The
+# only export is "Download results", which does.
+[client]
+disableDataExport = true
