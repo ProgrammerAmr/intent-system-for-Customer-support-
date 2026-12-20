@@ -7,9 +7,11 @@ exist. Test messages are never read.
 import json
 import re
 import shutil
+from dataclasses import asdict
 from pathlib import Path
 
 import joblib
+import nltk
 import numpy as np
 import pytest
 import sklearn
@@ -129,6 +131,11 @@ def test_metadata(model_slice):
         folder / train.PIPELINE_FILE
     )
     assert 0 < metadata["cv_macro_f1"] < 1
+    assert metadata["model_version"] == "s8-final"
+    assert metadata["nltk_version"] == nltk.__version__
+    assert metadata["settings"] == asdict(train.FINAL_SETTINGS) | {
+        "porter_mode": "NLTK_EXTENSIONS"
+    }
 
 
 @pytest.mark.parametrize("name", [train.PIPELINE_FILE, train.METADATA_FILE])

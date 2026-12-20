@@ -60,9 +60,10 @@ Work on one session only. If the task conflicts with the contract, explain the c
 
 1. Run all tests and paste the summary line.
 2. Until S5 is merged: push the branch, then confirm that the GitHub Actions "tests" check passed on both Windows and Ubuntu for the pull request, and paste the result. If it fails on Windows, fix the cause before saying done. If you cannot read the check, say so and ask the owner to look at the pull request page. From S6 on, this step is optional.
-3. Update `docs/STATUS.md`: your session's row, the "Next session" lines, the decision log, and the "Project summary" section. Edit the summary in place so it stays short: rewrite "Where we are", add one line to "Per session", and remove any note that is no longer true.
-4. Report: what changed, files to review in order, commands to run, known limits.
-5. End your report with a handover for the next session, so it starts with full context:
+3. Update `README.md` and every other document your change makes false, in the same pull request. Fix the false sentence only; do not rewrite the document.
+4. Update `docs/STATUS.md`: your session's row, the "Next session" lines, the decision log, and the "Project summary" section. Edit the summary in place so it stays short: rewrite "Where we are", add one line to "Per session", and remove any note that is no longer true.
+5. Report: what changed, files to review in order, commands to run, known limits.
+6. End your report with a handover for the next session, so it starts with full context:
    - "Where the project is now": a short summary of the latest state of the project.
    - "Problems met": every problem you ran into, conflict with the contract or risk, even if it is small or you already handled it. Write "none" if there were none.
    - Add a one-line note in the "Things a new session must know" part of the `docs/STATUS.md` summary for each problem a later session must know about.
@@ -121,13 +122,13 @@ samples in `analysis/samples/`, and show the labelling progress. Never write int
 ```
 
 Rerun a notebook after `banking_data` or `analysis` changes (change the file name
-for `02_mapping_and_rules.ipynb`). No test checks that its outputs are current:
+for `02_mapping_and_rules.ipynb` or `03_exploration.ipynb`). No test checks that its outputs are current:
 
 ```text
 <python> -c "import nbformat; from nbclient import NotebookClient as C; p='analysis/notebooks/01_audit.ipynb'; nb=nbformat.read(p, 4); C(nb, record_timing=False).execute(); nbformat.write(nb, p)"
 ```
 
-Train the model (about 2 minutes on 12 cores, longer on a small laptop). It writes `models/`, which Git
+Train the model (about 20 seconds on 12 cores, longer on a small laptop). It writes `models/`, which Git
 ignores, so run this once after cloning and again when the prepared data or the
 scikit-learn version changes. Then start the app:
 
@@ -135,6 +136,18 @@ scikit-learn version changes. Then start the app:
 <python> -m triage.train
 <python> -m streamlit run app/streamlit_app.py
 ```
+
+Rerun the experiments, which rewrite `results/experiments.csv` (about 7 minutes on
+12 cores, perhaps 20 to 30 on a 4-core laptop). They need the WordNet data once, in
+NLTK's own folder outside the repository; tests and the app never need it:
+
+```text
+<python> -c "import nltk; nltk.download('wordnet')"
+<python> -m triage.experiments
+```
+
+If the chosen settings change, update `FINAL_SETTINGS` in `src/triage/train.py`; a
+test fails until they agree.
 
 After an approved dependency change, rebuild the pins and save the output to
 `requirements.txt` as UTF-8:

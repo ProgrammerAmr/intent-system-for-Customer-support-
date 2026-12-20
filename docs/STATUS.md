@@ -2,15 +2,15 @@
 
 Read this first in every session. It shows what is finished, what comes next, and which files to read.
 
-**Next session:** S6. Data report, after the owner builds the dashboards (S8 may also start)
-**State:** S5 specified the dashboards (no workbook yet). S7 added a baseline model and a one-message app.
+**Next session:** S6. Data report, after the owner reviews the dashboards (S9 may also start)
+**State:** the dashboards are built on the owner's Windows computer, not yet reviewed or in the repository. S8 chose the final pipeline (CV macro-F1 0.888).
 
 ## Project summary
 
 **Where we are**
 - Data: a hash-checked loader, an audit and the prepared training set (9,948 messages, 77 intents).
-- Analysis (S3-S5): mapping approved; six questions tested (3 approved, 3 reworded); six Tableau tables exported; no dashboards yet.
-- NLP (S7): an untuned TF-IDF and Logistic Regression baseline with a one-screen app; no decision policy yet.
+- Analysis (S3-S5): mapping approved; six questions tested (3 approved, 3 reworded); six Tableau tables exported; three dashboards built and saved on the owner's Windows computer, not yet reviewed by the owner and not in the repository.
+- NLP (S7-S8): the chosen pipeline (Porter, 1-gram TF-IDF, Logistic Regression, alpha 0.1) behind a one-screen app; no decision policy yet.
 
 **Per session**
 - Setup: contract, `CLAUDE.md` working rules, venv notes (`docs/contract/`, `CLAUDE.md`).
@@ -20,6 +20,7 @@ Read this first in every session. It shows what is finished, what comes next, an
 - S4 (a, b) Question rules, then results: `questions.py`, `exploration.py`, `effects.py`, `analysis/outputs/q*.csv`, `analysis/notebooks/03_exploration.ipynb`, "Questions tested" in `analysis/report.md`.
 - S5 Tableau tables: `src/analysis/tableau.py`, `analysis/tableau/` (six CSV files and the dashboard spec), `tests/test_tableau.py`.
 - S7 Thin NLP version: `src/triage/` (`train.py`, `predictor.py`, `teams.py`, draft `teams.csv`), `app/streamlit_app.py`, `tests/test_triage.py`.
+- S8 Experiments: `src/triage/text.py`, `experiments.py`, `Settings` in `train.py`, `results/experiments.csv`, `docs/experiments.md`, `tests/test_experiments.py`.
 
 **Things a new session must know**
 - Raw columns are only `text` and `category`. Values are read as strings and nothing becomes NaN (`load_raw` in `source.py`). Expected SHA-256 hashes live in `EXPECTED_SHA256` in `source.py` and in `data/raw/SOURCE.md`. Raw files keep CRLF line endings. Leak tests skip cells that are exactly an intent label: a label can share a key with a test message.
@@ -34,8 +35,9 @@ Read this first in every session. It shows what is finished, what comes next, an
 - S6's report must state the sample sizes (50 + 50 time rows, 10 per Check intent), that the 61 Draft intents were not re-read, that the time and mapping labels were drafted by a tool and then reviewed and corrected by the owner (never "hand labels"), and that the negation and money labels are the owner's alone. On time rules: 50 of 50 matches were correct. Most of the 8 "missed" messages are outside the three kinds; train-01045 ("when can I expect") is a real gap in the timing-question rule.
 - For S6: the report's dashboard part must match `analysis/tableau/README.md`: Q1-Q3 as approved, Q4-Q6 only in their reworded wording with caveats, Q5 marked "not validated", no money view by category, and no "customer demand" reading of counts. A test keeps the report's Finding and Caveat lines quoted in that README, so change both together.
 - Tableau pairs are 77 at 0.85 (02's preliminary 80): the apostrophe rule again. `analysis.build` writes `analysis/tableau/`; only pairs at 0.80 or higher are exported.
-- The model is not committed: run `python -m triage.train` once per clone (about 2 minutes on 12 cores, longer on a small laptop). The app loads only `models/`, after checking the scikit-learn version and file hash. `teams.csv` is a draft until S9; a test ties it to 01's table.
-- Baseline CV macro-F1 is 0.834, the contract's exploratory value 0.883. On training data only, C=10 gave 0.875, so regularisation is the likely cause (unproven). S8 tunes `alpha` (= 1/C): scikit-learn 1.10 deprecates `C`.
+- The model is not committed: run `python -m triage.train` once per clone (about 20 seconds on 12 cores). The app loads only `models/`, after checking the scikit-learn version and file hash. `teams.csv` is a draft until S9; a test ties it to 01's table.
+- S8 final: macro-F1 0.888 and team accuracy 96.2% (01: 0.893, 96.5%); the S7 gap was regularisation (alpha 1 to 0.1: 0.834 to 0.875). Never pass `C` (deprecated in 1.10). `FINAL_SETTINGS` must equal the CSV's choice (a test). WordNet data is only for `triage.experiments`. Naive Bayes is 0.071 below 01 at its defaults, cause unproven.
+- Every session updates README.md and any other document its change makes false, in the same pull request (`CLAUDE.md`, "Before saying done").
 
 ## Sessions
 
@@ -53,7 +55,7 @@ States: `Not started`, `Planning`, `Approved`, `In review`, `Merged`.
 | S5. Tableau tables | Merged | S4b merged | 02: Tableau workbook |
 | S6. Data report | Not started | S5 merged, dashboards built by the owner | 02: all; 04: expected outputs |
 | S7. Thin NLP version | Merged | S2 merged | 01: inputs and outputs, data and ML plan, architecture |
-| S8. Experiments | Not started | S7 merged | 01: data and ML plan, evaluation |
+| S8. Experiments | Merged | S7 merged | 01: data and ML plan, evaluation |
 | S9. Decision policy | Not started | S8 merged | 01: teams, decision policy, evaluation |
 | S10. Full app | Not started | S9 merged | 01: inputs and outputs, screens, decision policy |
 | S11. Frozen test and release | Not started | S1 to S10 merged | 01: evaluation, limitations; 02: test data policy |
@@ -64,7 +66,7 @@ What each session delivers and leaves out is in [05-build-plan.md](contract/05-b
 
 ## Waiting on the owner
 
-- [ ] Build the three dashboards from `analysis/tableau/README.md` (needed before S6), in Tableau Public or Desktop
+- [ ] Review the three dashboards (built and saved on the owner's Windows computer, not yet reviewed, not in the repository), then share screenshots and the link (needed before S6)
 - [ ] Confirm the reading of `similarity_pairs.csv`, if Q5 should be validated
 - [ ] Data Analysis submission deadline
 - [ ] NLP submission deadline
@@ -133,6 +135,22 @@ Add one row for each approved decision that changes or settles the contract.
 | 2026-12-20 | Owner | The metadata records the model file's SHA-256, checked before `joblib.load` | A damaged or swapped file is refused before it can run code |
 | 2026-12-20 | S7 | Baseline: default regularisation, `max_iter=1000`, 5 shuffled stratified folds with seed 42 | The contract's common starting point; repeatable |
 | 2026-12-20 | Owner | `LogisticRegression` sets `solver="lbfgs"` explicitly | scikit-learn 1.10's default "auto" may change without a warning |
+| 2026-12-20 | Owner | `nltk==3.10.4` approved, with `regex`, `defusedxml` and `tqdm` | Porter stemming and WordNet lemmatization |
+| 2026-12-20 | S8 | Alpha values 1, 0.1, 0.01, 0.001; a gap of 0.003 or less is a tie, won by the simpler option; fixed and committed before any result | Choices cannot be fitted to the numbers |
+| 2026-12-20 | S8 | The linear SVM is compared but cannot be the final model | It gives no per-intent scores to sum by team |
+| 2026-12-20 | Owner | Digits checked as one extra row (kept or a placeholder); a tie keeps them | 01 asks for numbers to be handled above 1% of messages; 2.1% have one |
+| 2026-12-20 | Owner | If Naive Bayes wins, the final alpha check does not apply | Its alpha is smoothing, not regularisation |
+| 2026-12-20 | S8 | Final pipeline: lowercase, Porter, 1-gram TF-IDF, Logistic Regression, alpha 0.1; results in `results/experiments.csv`, reasons in `docs/experiments.md` | Won or tied each comparison under the rule; CV macro-F1 0.888 |
+| 2026-12-20 | S8 | WordNet data is downloaded once outside the repository and used only by `triage.experiments` | Tests, training and the app need no download |
+| 2026-12-20 | Owner | Every session updates README.md and any document its change makes false, in the same pull request | Documents had fallen behind the code |
+| 2026-12-20 | Owner | 04: "Nothing is written yet" replaced; S1 and S2 built the plan | The sentence was out of date |
+| 2026-12-20 | Owner | 03: no longer a draft; approved on 2026-12-19 after reviewing 10 messages per Check intent, labels drafted by a tool and then reviewed and corrected by the owner | The mapping was approved |
+| 2026-12-20 | Owner | 01, 02 and the contract README: "draft" removed from the category mapping | The mapping was approved |
+| 2026-12-20 | Owner | 02: the dashboard views were chosen in S5 | The sentence said they were still to be chosen |
+| 2026-12-20 | Owner | 02: a note under "Provisional" says what is settled and what is open (dashboards built, not reviewed, not in the repository; Q5 pairs not confirmed) | The table read as if nothing was settled |
+| 2026-12-20 | Owner | 05: S9 freezes the team map | The draft map arrived in S7 |
+| 2026-12-20 | Owner | 05: the Claude Project text says plain English; sessions run in the cloud or on Linux | Matches the 2026-12-18 language change and how sessions run |
+| 2026-12-20 | Owner | 02: the time-rule sample is described as labels drafted by a tool, then reviewed and corrected by the owner, not "by hand" | States how the evidence was made, as the 2026-12-19 row requires |
 
 ## Updating this file
 

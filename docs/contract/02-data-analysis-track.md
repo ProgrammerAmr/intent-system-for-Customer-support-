@@ -53,7 +53,7 @@ With about 10,000 messages, tiny differences become statistically significant. R
 
 ### Analytical categories
 
-The 77 intents are grouped into four draft categories: Information & requests, Failure or delay, Fees & amounts, and Security. Definitions and the reason for every intent are in [Category Mapping](03-category-mapping.md).
+The 77 intents are grouped into four categories: Information & requests, Failure or delay, Fees & amounts, and Security. Definitions and the reason for every intent are in [Category Mapping](03-category-mapping.md).
 
 | Category | Intents | Messages | Median words | Negation | Two or more sentences | Question mark |
 | --- | --: | --: | --: | --: | --: | --: |
@@ -76,7 +76,7 @@ Three kinds are measured separately, because they mean different things. One mes
 
 Question 2 uses the first two kinds together. A first, looser rule also caught "How much can I top up in a day?", which is a limit and not a time reference.
 
-**Before using any number:** label 50 matched and 50 unmatched messages by hand. Accept the rule if at least 90% of matches are correct, and report what it misses. This smaller sample was the owner's choice, for time reasons.
+**Before using any number:** label 50 matched and 50 unmatched messages: the labels are drafted by a tool, then reviewed and corrected by the owner. Accept the rule if at least 90% of matches are correct, and report what it misses. This smaller sample was the owner's choice, for time reasons.
 
 ### Distinctive words: log-odds
 
@@ -138,7 +138,7 @@ Analysis that uses model predictions, such as which intents the model confuses, 
 
 ## Tableau workbook
 
-One workbook holds three dashboards. The three topics are the current plan; the views inside them are chosen after the questions are validated.
+One workbook holds three dashboards. The views were chosen in S5, after the questions were tested; they are in `analysis/tableau/README.md`.
 
 | Dashboard | Question | Candidate views | Interaction |
 | --- | --- | --- | --- |
@@ -253,10 +253,12 @@ Milestone 1 is shared with the NLP track. The rest of this track can finish befo
 | Four categories and the 77-intent mapping | Reading 10 training messages for each flagged intent |
 | The six questions | The five validation checks |
 | Three dashboards and their views | Validated findings and a first paper sketch |
-| Time expression rules | At least 90% correct in a hand-labelled sample |
+| Time expression rules | At least 90% correct in a sample whose labels were drafted by a tool, then reviewed and corrected by the owner |
 | Log-odds frequency, smoothing and ranking | Comparison of settings on at least 10 intents |
 | Similarity threshold of 0.85 | Reading the pairs found at 0.80, 0.85 and 0.90 |
 | Handling of numbers and currency in `text_analysis` | Audit results |
+
+Now settled (see the decision log in [STATUS.md](../STATUS.md)): the mapping, the six questions, the time rules, and the handling of numbers and currency. Still open: the three dashboards are built and saved on the owner's Windows computer, but not yet reviewed by the owner and not in the repository; and the reading of the similarity pairs is not confirmed (Q5 is not validated).
 
 ### Still needed
 

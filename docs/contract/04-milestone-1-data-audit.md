@@ -1,6 +1,6 @@
 # Milestone 1: Data Audit
 
-This milestone turns the raw files into a prepared training set that anyone can rebuild, with a record of every change. It has two parts: the audit only observes, and the preparation changes rows. Nothing is written yet; this is the plan to build and review one step at a time.
+This milestone turns the raw files into a prepared training set that anyone can rebuild, with a record of every change. It has two parts: the audit only observes, and the preparation changes rows. S1 and S2 built this plan; it stays as the record of what was agreed.
 
 All expected numbers are **preliminary**. If a script gives a different number, stop and find out why before accepting either one.
 

@@ -1,6 +1,6 @@
-# Intent-to-Category Mapping (draft)
+# Intent-to-Category Mapping
 
-All 77 intents are assigned to one of four categories, based on five sampled training messages each. This is a draft: 16 intents marked **Check** need a closer read before approval.
+All 77 intents are assigned to one of four categories, based on five sampled training messages each. The owner approved it as drafted on 2026-12-19, after reviewing 10 messages for each of the 16 intents marked **Check**. Those labels were drafted by a tool, then reviewed and corrected by the owner.
 
 The categories describe why someone writes. They are separate from the six support teams, which describe who answers.
 

@@ -54,10 +54,10 @@ The evidence is in [notebooks/01_audit.ipynb](notebooks/01_audit.ipynb). The cou
 
 - **Evidence:** 212 messages contain a digit.
 - **Options:** keep; replace with a placeholder; remove.
-- **Decision:** keep. This is decided again after exploration.
+- **Decision:** keep. Exploration did not revisit it.
 - **Trade-off:** each number counts as its own word until then.
 - **Rows affected:** none.
-- **Effect:** none yet.
+- **Effect:** each number stays its own word.
 
 ### The matching key
 

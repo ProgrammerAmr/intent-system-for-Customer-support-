@@ -4,7 +4,7 @@ Smart Support Triage reads a short banking support message, suggests the team th
 
 Numbers marked *exploratory* come from 5-fold cross-validation on deduplicated Banking77 training messages. They guided this contract and are not final results.
 
-The project has two tracks. This page covers the NLP product. The independent university analysis is in [Data Analysis Track](02-data-analysis-track.md), with its draft [Category Mapping](03-category-mapping.md). Both tracks begin with [Milestone 1: Data Audit](04-milestone-1-data-audit.md).
+The project has two tracks. This page covers the NLP product. The independent university analysis is in [Data Analysis Track](02-data-analysis-track.md), with its [Category Mapping](03-category-mapping.md). Both tracks begin with [Milestone 1: Data Audit](04-milestone-1-data-audit.md).
 
 ## Product, user and workflow
 
