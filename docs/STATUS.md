@@ -151,6 +151,7 @@ Add one row for each approved decision that changes or settles the contract.
 | 2026-12-20 | Owner | 05: S9 freezes the team map | The draft map arrived in S7 |
 | 2026-12-20 | Owner | 05: the Claude Project text says plain English; sessions run in the cloud or on Linux | Matches the 2026-12-18 language change and how sessions run |
 | 2026-12-20 | Owner | 02: the time-rule sample is described as labels drafted by a tool, then reviewed and corrected by the owner, not "by hand" | States how the evidence was made, as the 2026-12-19 row requires |
+| 2026-12-20 | Owner | Team mapping frozen as drafted: all nine ambiguous intents keep their drafted team; every `teams.csv` row is `Final` | The owner read training messages for the nine; frozen before any threshold |
 
 ## Updating this file
 
