@@ -29,7 +29,7 @@ S1 to S6 complete the Data Analysis project. S7 to S11 complete the NLP product.
 | **S6. Data report** | Report, analysis README, Dataset Card | New analysis | Can someone follow it without the NLP app? | A5 |
 | **S7. Thin NLP version** | Simple saved pipeline, one-message Streamlit screen | Tuning, styling | What is inside the saved pipeline? | 2 |
 | **S8. Experiments** | Five comparisons, final pipeline, results table | Thresholds, test set | Why was this model chosen? | 3 |
-| **S9. Decision policy** | Team mapping, security check, unsupported check, thresholds, branch tests | New screens | Why is security checked before the score? | 4 |
+| **S9. Decision policy** | Team mapping frozen, security check, unsupported check, thresholds, branch tests | New screens | Why is security checked before the score? | 4 |
 | **S10. Full app** | Three screens, CSV upload and download, sample data | New model work | What happens with a broken CSV? | 5 |
 | **S11. Frozen test and release** | One test run, replication check, Model Card, README | Any change after the test run | What would be wrong with tuning now? | 6 |
 
@@ -49,7 +49,7 @@ Use Linux to review and run code, and Windows for Tableau and every demo. GitHub
 
 | Work | Where |
 | --- | --- |
-| Claude sessions | Cloud, working on the GitHub repository |
+| Claude sessions | Cloud or Linux, working on the GitHub repository |
 | Reviewing and running Python code | Linux |
 | Building Tableau dashboards | Windows |
 | Showing Tableau or the Streamlit app | Windows |
@@ -122,7 +122,7 @@ BEFORE YOU SAY DONE
 - If something is missing or blocked, say so and stop. Do not guess, mock data or invent results.
 
 LANGUAGE
-- Talk to me in Egyptian Arabic with English technical terms. Explain why before how.
+- Talk to me in plain English. Explain why before how.
 - Write code, comments and repository documents in English.
 ```
 

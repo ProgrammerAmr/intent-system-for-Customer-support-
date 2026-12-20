@@ -7,7 +7,7 @@ This repository answers both questions from one dataset, [Banking77](https://git
 - **Data Analysis project:** audits and prepares the data, then explores how people write and where similar wording hides a different problem. Results will be shown in Tableau.
 - **Smart Support Triage:** reads a short support message, suggests a team, and sends urgent or uncertain messages to a person.
 
-> **Status: planning.** The design is written and no project code exists yet. Progress is in [docs/STATUS.md](docs/STATUS.md).
+> **Status:** sessions S1–S5, S7 and S8 are finished: data audit and preparation, the analysis questions, the Tableau tables, a working one-message app, and the model experiments. The three Tableau dashboards are built and saved on the owner's Windows computer, but not yet reviewed and not in this repository. Next: S6 (data report) and S9 (decision policy). Progress is in [docs/STATUS.md](docs/STATUS.md).
 
 ## How the parts connect
 
@@ -29,6 +29,16 @@ The two tracks share the preparation step and are independent after it.
 | How the work is split | [Build plan](docs/contract/05-build-plan.md) |
 | Progress and decisions | [Status](docs/STATUS.md) |
 | Rules for Claude Code | [CLAUDE.md](CLAUDE.md) |
+
+## Run it
+
+Python 3.12 on Linux or Windows. The exact commands are in [CLAUDE.md](CLAUDE.md#commands):
+
+1. **Set up:** create a virtual environment, then install `requirements.txt` and this package.
+2. **Test:** `python -m pytest`.
+3. **Train:** `python -m triage.train` writes the model to `models/` (not in Git).
+4. **App:** `python -m streamlit run app/streamlit_app.py`.
+5. **Experiments:** `python -m triage.experiments` rebuilds [results/experiments.csv](results/experiments.csv). Why the model was chosen: [docs/experiments.md](docs/experiments.md).
 
 ## Limits to know first
 
