@@ -1,0 +1,11 @@
+intent_a,intent_b,a_as_b,b_as_a,total
+top_up_failed,top_up_reverted,6,3,9
+balance_not_updated_after_bank_transfer,pending_transfer,4,3,7
+balance_not_updated_after_bank_transfer,transfer_not_received_by_recipient,4,3,7
+exchange_via_app,fiat_currency_support,2,5,7
+unable_to_verify_identity,why_verify_identity,3,4,7
+verify_my_identity,why_verify_identity,5,2,7
+balance_not_updated_after_bank_transfer,transfer_timing,2,3,5
+get_disposable_virtual_card,virtual_card_not_working,1,4,5
+Refund_not_showing_up,request_refund,2,2,4
+card_acceptance,card_not_working,4,0,4

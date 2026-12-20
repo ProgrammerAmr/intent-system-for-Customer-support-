@@ -1,0 +1,260 @@
+{
+  "frozen": {
+    "tag": "s11-frozen",
+    "commit": "87a01ff5e46e656fb5d4bb946a7b0fa2da3bc713",
+    "run_date": "2026-12-20",
+    "sklearn_version": "1.10.0",
+    "nltk_version": "3.10.4",
+    "model_version": "s8-final",
+    "model_sha256": "1223e59edd47f2a62467200cbd73e9171c0729517eedfccb788ddc036b0148c3",
+    "model_cv_macro_f1": 0.8880450883618145,
+    "security_threshold": 0.18,
+    "routing_threshold": 0.652,
+    "data_sha256": {
+      "raw_train": "b06e26ac675513959a63135f11b94ea7786ed02da65db93a5650d8838cbc664b",
+      "raw_test": "d12d6e3bc4c3103966ae786dc435913c0c563dfa328f5a3646d0e62cfeeb474d",
+      "prepared_train": "16e329701e970ee259f3b340c0cf0e176017f6511b4bba34b9510179e3039a6b",
+      "clinc150_oos_test": "b9c3a71d3ccfbed2feedac10ed838567ba6d232b839dc2a69b32ca0c7d17d777"
+    },
+    "computed_from": {
+      "settings": {
+        "alpha": 0.1,
+        "ngram_max": 1,
+        "weighting": "tfidf",
+        "drop_stop_words": false,
+        "stemmer": "porter",
+        "number_placeholder": false,
+        "classifier": "logreg",
+        "porter_mode": "NLTK_EXTENSIONS"
+      },
+      "teams_csv_sha256": "058780d2467c723eabcacbf40ad28bd0220e6e08f95fbe8f427852f237c09dd7",
+      "policy_toml_sha256": "89d9b76de937d6663e6d0f81b3ccbff674c295783c2d0b1003a3b7cc179087e7",
+      "train_data_sha256": "16e329701e970ee259f3b340c0cf0e176017f6511b4bba34b9510179e3039a6b"
+    }
+  },
+  "test": {
+    "messages": 3080,
+    "accuracy": {
+      "value": 0.902922,
+      "ci_low": 0.891959,
+      "ci_high": 0.912882,
+      "successes": 2781,
+      "n": 3080
+    },
+    "team_accuracy": {
+      "value": 0.971429,
+      "ci_low": 0.964932,
+      "ci_high": 0.976751,
+      "successes": 2992,
+      "n": 3080
+    },
+    "coverage": {
+      "value": 0.842857,
+      "ci_low": 0.829578,
+      "ci_high": 0.855282,
+      "successes": 2596,
+      "n": 3080
+    },
+    "wrong_team_rate": {
+      "value": 0.005778,
+      "ci_low": 0.003505,
+      "ci_high": 0.009512,
+      "successes": 15,
+      "n": 2596
+    },
+    "security_caught": {
+      "value": 0.979167,
+      "ci_low": 0.952166,
+      "ci_high": 0.991069,
+      "successes": 235,
+      "n": 240
+    },
+    "urgent_share": {
+      "value": 0.088636,
+      "ci_low": 0.079104,
+      "ci_high": 0.099193,
+      "successes": 273,
+      "n": 3080
+    },
+    "security_auto_routed": {
+      "value": 0.0125,
+      "ci_low": 0.00426,
+      "ci_high": 0.036101,
+      "successes": 3,
+      "n": 240
+    },
+    "macro_f1": {
+      "value": 0.903061,
+      "ci_low": 0.89223,
+      "ci_high": 0.913297,
+      "n": 3080,
+      "method": "percentile bootstrap within intents, 1000 resamples, seed 42"
+    },
+    "oos_auto_routed": {
+      "value": 0.053,
+      "ci_low": 0.040746,
+      "ci_high": 0.068675,
+      "successes": 53,
+      "n": 1000
+    },
+    "status_counts": {
+      "Urgent review": 273,
+      "Review": 211,
+      "Auto-route eligible": 2596,
+      "Invalid": 0
+    },
+    "review_reasons": {
+      "Asks about mortgages, which no team here handles.": 2,
+      "Team score below the routing threshold": 209
+    },
+    "wording_rule_fired": 138,
+    "wording_rule_top_intents": [
+      {
+        "intent": "lost_or_stolen_card",
+        "fired": 32,
+        "messages": 40
+      },
+      {
+        "intent": "lost_or_stolen_phone",
+        "fired": 26,
+        "messages": 40
+      },
+      {
+        "intent": "card_payment_not_recognised",
+        "fired": 23,
+        "messages": 40
+      },
+      {
+        "intent": "compromised_card",
+        "fired": 18,
+        "messages": 40
+      },
+      {
+        "intent": "direct_debit_payment_not_recognised",
+        "fired": 16,
+        "messages": 40
+      },
+      {
+        "intent": "cash_withdrawal_not_recognised",
+        "fired": 14,
+        "messages": 40
+      },
+      {
+        "intent": "card_swallowed",
+        "fired": 3,
+        "messages": 40
+      },
+      {
+        "intent": "card_linking",
+        "fired": 2,
+        "messages": 40
+      },
+      {
+        "intent": "automatic_top_up",
+        "fired": 1,
+        "messages": 40
+      },
+      {
+        "intent": "card_arrival",
+        "fired": 1,
+        "messages": 40
+      }
+    ]
+  },
+  "dummy": {
+    "predicts": "card_payment_fee_charged",
+    "accuracy": {
+      "value": 0.012987,
+      "ci_low": 0.009552,
+      "ci_high": 0.017635,
+      "successes": 40,
+      "n": 3080
+    },
+    "macro_f1": 0.000333,
+    "team_accuracy": {
+      "value": 0.090909,
+      "ci_low": 0.081259,
+      "ci_high": 0.101578,
+      "successes": 280,
+      "n": 3080
+    }
+  },
+  "oos": {
+    "messages": 1000,
+    "auto_routed": {
+      "value": 0.053,
+      "ci_low": 0.040746,
+      "ci_high": 0.068675,
+      "successes": 53,
+      "n": 1000
+    },
+    "status_counts": {
+      "Urgent review": 84,
+      "Review": 863,
+      "Auto-route eligible": 53,
+      "Invalid": 0
+    }
+  },
+  "sensitivity": {
+    "training_messages": 9973,
+    "note": "Trained with the 25 test-overlap rows kept in; thresholds unchanged; reported beside the main run, never used to choose.",
+    "accuracy": {
+      "value": 0.902922,
+      "ci_low": 0.891959,
+      "ci_high": 0.912882,
+      "successes": 2781,
+      "n": 3080
+    },
+    "team_accuracy": {
+      "value": 0.971429,
+      "ci_low": 0.964932,
+      "ci_high": 0.976751,
+      "successes": 2992,
+      "n": 3080
+    },
+    "coverage": {
+      "value": 0.841234,
+      "ci_low": 0.827903,
+      "ci_high": 0.853714,
+      "successes": 2591,
+      "n": 3080
+    },
+    "wrong_team_rate": {
+      "value": 0.005789,
+      "ci_low": 0.003512,
+      "ci_high": 0.00953,
+      "successes": 15,
+      "n": 2591
+    },
+    "security_caught": {
+      "value": 0.979167,
+      "ci_low": 0.952166,
+      "ci_high": 0.991069,
+      "successes": 235,
+      "n": 240
+    },
+    "urgent_share": {
+      "value": 0.088312,
+      "ci_low": 0.078797,
+      "ci_high": 0.098852,
+      "successes": 272,
+      "n": 3080
+    },
+    "security_auto_routed": {
+      "value": 0.0125,
+      "ci_low": 0.00426,
+      "ci_high": 0.036101,
+      "successes": 3,
+      "n": 240
+    },
+    "macro_f1": {
+      "value": 0.902995
+    },
+    "status_counts": {
+      "Urgent review": 272,
+      "Review": 217,
+      "Auto-route eligible": 2591,
+      "Invalid": 0
+    }
+  }
+}

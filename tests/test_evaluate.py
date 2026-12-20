@@ -274,9 +274,41 @@ def test_guard_refuses(tmp_path, tagged, porcelain, exists, words):
     assert words in problems[0]
 
 
-def test_no_results_exist_before_the_run():
-    """S11a is merged and tagged without results; the run creates them."""
-    assert not evaluate.RESULTS_DIR.exists()
+def test_the_one_run_left_its_results():
+    """Before the run (S11a) this checked that no results existed. After it
+    (S11b) the frozen results must be complete and name the tagged commit.
+    Tags are not checked here: CI clones have none."""
+    names = sorted(path.name for path in evaluate.RESULTS_DIR.iterdir())
+    assert names == sorted(
+        [
+            "metrics.json",
+            "expectations.csv",
+            "per_intent.csv",
+            "team_confusion.csv",
+            "confused_pairs.csv",
+            "calibration.csv",
+            "failures.csv",
+            "oos.csv",
+        ]
+    )
+    metrics = json.loads(
+        (evaluate.RESULTS_DIR / "metrics.json").read_text(encoding="utf-8")
+    )
+    frozen = metrics["frozen"]
+    assert frozen["tag"] == evaluate.TAG
+    assert re.fullmatch(r"[0-9a-f]{40}", frozen["commit"])
+    assert frozen["data_sha256"]["clinc150_oos_test"] == evaluate.CLINC_SHA256
+    rows = pd.read_csv(evaluate.RESULTS_DIR / "expectations.csv")
+    assert rows["measure"].to_list() == [e.key for e in evaluate.EXPECTATIONS]
+
+
+def test_the_results_belong_to_the_current_rules_and_data():
+    """Results describe the frozen system; a later change to the settings,
+    team map, rules or data would make them describe another one."""
+    metrics = json.loads(
+        (evaluate.RESULTS_DIR / "metrics.json").read_text(encoding="utf-8")
+    )
+    assert metrics["frozen"]["computed_from"] == evaluate.fingerprint()
 
 
 # --- CLINC150 --------------------------------------------------------------------

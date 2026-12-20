@@ -113,7 +113,11 @@ def test_model_insights_opens(app):
     open_model_insights(app)
     assert app.title[0].value == "Model Insights"
     assert not app.error
-    assert "S11" in app.info[0].value
+    assert app.header[0].value == "Test results (frozen, run once)"
+    subheaders = [element.value for element in app.subheader]
+    for name in ("Team confusion", "Calibration", "Failure examples"):
+        assert name in subheaders
+    assert "Out-of-scope messages (CLINC150)" in subheaders
 
 
 def test_model_insights_with_a_broken_results_file(app, tmp_path, monkeypatch):
@@ -123,9 +127,25 @@ def test_model_insights_with_a_broken_results_file(app, tmp_path, monkeypatch):
     open_model_insights(app)
 
     assert "wrong columns" in app.error[0].value
-    # The other sections and the placeholder are still there.
+    # The other sections, the test results included, are still there.
     assert "Stability" in [element.value for element in app.subheader]
-    assert "S11" in app.info[0].value
+    assert app.header[0].value == "Test results (frozen, run once)"
+
+
+def test_a_broken_test_results_file_hides_only_its_section(
+    app, tmp_path, monkeypatch
+):
+    broken = tmp_path / "calibration.csv"
+    broken.write_text("a,b\n1,2\n", encoding="utf-8")
+    monkeypatch.setattr(insights, "TEST_CALIBRATION_PATH", broken)
+    open_model_insights(app)
+
+    assert len(app.error) == 1
+    assert "wrong columns" in app.error[0].value
+    assert "do not rerun it" in app.error[0].value
+    subheaders = [element.value for element in app.subheader]
+    assert "Calibration" in subheaders  # the title is drawn before the read fails
+    assert "Failure examples" in subheaders
 
 
 def test_screens_never_say_probability():

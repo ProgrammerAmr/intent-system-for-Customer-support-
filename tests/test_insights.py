@@ -127,3 +127,83 @@ def test_example_status_with_the_full_model(service, example, status):
 
 def test_withdrawal_example_is_urgent_from_the_score_not_a_word(service):
     assert service.triage(EXAMPLES[-1]).reason.startswith("Security score")
+
+
+# --- Frozen test results (S11) -------------------------------------------------
+
+
+def test_copied_names_equal_the_evaluation_code():
+    """insights repeats these names to avoid a circular import."""
+    from triage import evaluate
+
+    assert insights.TEST_DIR == evaluate.RESULTS_DIR
+    assert insights.EXPECTATION_COLUMNS == evaluate.EXPECTATION_COLUMNS
+    assert insights.CALIBRATION_COLUMNS == evaluate.CALIBRATION_COLUMNS
+    assert insights.FAILURE_COLUMNS == evaluate.FAILURE_COLUMNS
+    assert insights.OOS_COLUMNS == evaluate.OOS_COLUMNS
+
+
+def test_expectations_equal_the_file():
+    table = insights.test_expectations()
+    saved = file_rows(insights.TEST_EXPECTATIONS_PATH)
+    assert list(table.columns) == insights.EXPECTATION_COLUMNS
+    assert table["measure"].to_list() == [row["measure"] for row in saved]
+    assert table["test_value"].to_list() == [float(r["test_value"]) for r in saved]
+    assert table["met"].to_list() == [row["met"] == "True" for row in saved]
+
+
+def test_team_confusion_is_six_by_six_and_counts_every_message():
+    table = insights.team_confusion()
+    assert table.shape == (6, 7)
+    assert list(table["true_team"]) == list(table.columns[1:])
+    total = insights.test_metrics()["test"]["messages"]
+    assert int(table.drop(columns="true_team").to_numpy().sum()) == total
+
+
+def test_calibration_leaves_out_empty_bins():
+    table = insights.calibration()
+    saved = [r for r in file_rows(insights.TEST_CALIBRATION_PATH) if int(r["count"])]
+    assert table["count"].to_list() == [int(row["count"]) for row in saved]
+    assert table["accuracy"].to_list() == [float(row["accuracy"]) for row in saved]
+
+
+def test_failures_keep_ids_and_text_as_written():
+    table = insights.failures()
+    saved = file_rows(insights.TEST_FAILURES_PATH)
+    assert table["message_id"].to_list() == [row["message_id"] for row in saved]
+    assert table["text"].to_list() == [row["text"] for row in saved]
+
+
+def test_oos_counts_add_up_to_the_clinc_messages():
+    table = insights.oos_reasons()
+    assert table["count"].sum() == insights.test_metrics()["oos"]["messages"]
+
+
+TEST_READERS = {
+    "TEST_METRICS_PATH": insights.test_metrics,
+    "TEST_EXPECTATIONS_PATH": insights.test_expectations,
+    "TEST_CONFUSION_PATH": insights.team_confusion,
+    "TEST_CALIBRATION_PATH": insights.calibration,
+    "TEST_FAILURES_PATH": insights.failures,
+    "TEST_OOS_PATH": insights.oos_reasons,
+}
+
+
+@pytest.mark.parametrize("name", TEST_READERS)
+def test_a_missing_test_file_says_not_to_rerun(name, tmp_path, monkeypatch):
+    monkeypatch.setattr(insights, name, tmp_path / "gone.csv")
+    with pytest.raises(InsightsError, match="is missing.*do not rerun it"):
+        TEST_READERS[name]()
+
+
+@pytest.mark.parametrize(
+    "content, message", [(b"{", "damaged"), (b'{"test": {}}', "missing frozen")]
+)
+def test_a_broken_metrics_file_gives_a_clear_message(
+    content, message, tmp_path, monkeypatch
+):
+    path = tmp_path / "metrics.json"
+    path.write_bytes(content)
+    monkeypatch.setattr(insights, "TEST_METRICS_PATH", path)
+    with pytest.raises(InsightsError, match=message):
+        insights.test_metrics()

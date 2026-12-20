@@ -1,0 +1,8 @@
+measure,direction,bound,training_ours,training_contract,test_value,ci_low,ci_high,n,met
+macro_f1,>=,0.87,0.888045,0.893,0.903061,0.89223,0.913297,3080,True
+team_accuracy,>=,0.95,0.962204,0.965,0.971429,0.964932,0.976751,3080,True
+coverage,>=,0.75,0.822477,0.829,0.842857,0.829578,0.855282,3080,True
+wrong_team_rate,<=,0.015,0.0099,0.01,0.005778,0.003505,0.009512,2596,True
+security_caught,>=,0.93,0.972431,0.969,0.979167,0.952166,0.991069,240,True
+security_auto_routed,<=,0.02,0.008772,0.008,0.0125,0.00426,0.036101,240,True
+oos_auto_routed,<=,0.1,,0.07,0.053,0.040746,0.068675,1000,True
