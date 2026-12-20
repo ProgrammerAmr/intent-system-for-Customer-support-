@@ -2,15 +2,15 @@
 
 Read this first in every session. It shows what is finished, what comes next, and which files to read.
 
-**Next session:** S11b. Tag `s11-frozen`, run the test once, release
-**State:** S1 to S10 and S11a are done. The evaluation code is frozen; no test result exists yet.
+**Next session:** S11c (optional, only when the owner says go). Replication check
+**State:** S1 to S11b are done. The test set was scored once at tag `s11-frozen`; all seven expectations were met.
 
 ## Project summary
 
 **Where we are**
 - Data: a hash-checked loader, an audit and the prepared training set (9,948 messages, 77 intents).
 - Analysis (S3-S6): mapping approved; six questions tested (3 approved, 3 reworded); six Tableau tables; three reviewed dashboards; report, `analysis/README.md` and Dataset Card.
-- NLP (S7-S11a): the chosen pipeline with the decision policy (security 0.18, routing 0.652), in an app with three screens; the frozen test evaluation (`docs/evaluation.md`) with 1,000 CLINC150 messages, tested before any run. Test results come in S11b.
+- NLP (S7-S11b): the chosen pipeline with the decision policy (security 0.18, routing 0.652), in an app with three screens. One frozen test run (2026-12-20, tag `s11-frozen`, commit `87a01ff`): macro-F1 0.903, team accuracy 97.1%, auto-route share 84.3%, all seven expectations met. Results in `results/test/`, the Model Card and Model Insights.
 
 **Per session**
 - Setup, S1, S2: contract (`docs/contract/`, `CLAUDE.md`), loader `banking_data/source.py`, `data/raw/` (`SOURCE.md`), `text.py`, `audit.py`, `prepare.py`, `data/prepared/`, `01_audit.ipynb`, `analysis/report.md`, `tests/`.
@@ -20,6 +20,7 @@ Read this first in every session. It shows what is finished, what comes next, an
 - S9: `policy.toml`, `policy.py`, `thresholds.py`, `service.py`, frozen `teams.csv`, `results/threshold*`, `docs/decision-policy.md`, `test_policy.py`, `test_thresholds.py`.
 - S10 (a, b): `batch.py`, `insights.py`, `examples.py`, `app/screens/`, `app/shared.py`, `app/sample_messages.csv`, `.streamlit/config.toml`, `docs/app.md`, `tests/conftest.py`, `test_batch.py`, `test_app.py`, `test_insights.py`.
 - S11a: `evaluate.py`, `docs/evaluation.md`, `data/external/clinc150/` (`oos_test.csv`, `SOURCE.md`), `test_evaluate.py`, the test-split allowlist in `test_package_boundaries.py`.
+- S11b: `results/test/`, test readers in `insights.py`, the Test results section of Model Insights, `docs/model-card.md`, four README sections, `docs/screenshots/`, result checks in `test_docs.py`.
 
 **Things a new session must know**
 - Raw columns are only `text` and `category`. Values are read as strings and nothing becomes NaN (`load_raw` in `source.py`). Expected SHA-256 hashes live in `EXPECTED_SHA256` in `source.py` and in `data/raw/SOURCE.md`. Raw files keep CRLF line endings. Leak tests skip cells that are exactly an intent label: a label can share a key with a test message.
@@ -32,7 +33,7 @@ Read this first in every session. It shows what is finished, what comes next, an
 - The workbook also holds a Summary page and a story that are not approved results (one story caption is false); the report says so. If the owner changes the workbook or retakes the Intent Explorer screenshot, update the "Dashboards" part of the report, `analysis/README.md` and 02 to match.
 - The model is not committed: run `python -m triage.train` once per clone (about 20 seconds on 12 cores). The app loads only `models/`, after checking the scikit-learn version and file hash. `teams.csv` is frozen (S9); a test ties it to 01's table. After a change to `policy.toml`, `teams.csv`, the settings or the prepared data, run `python -m triage.thresholds`; the app and tests refuse stale thresholds.
 - S8 and S9 vs 01: macro-F1 0.888 and team accuracy 96.2% (01: 0.893, 96.5%); security 0.18 (about 0.22), routing 0.652 (0.636-0.657), coverage 82.2% (82.9%), urgent 9.5% (8.9%), security caught 97.2% (96.9%). Folds miss the targets sometimes (wrong team up to 1.3%, caught down to 94.9%). The wording rule alone catches 49% (01: 55%), and Naive Bayes is 0.071 below 01; neither cause is proven. Never pass `C` (deprecated in 1.10). On 01's example "What's the weather?" the app says Review with Fees & FX at 0.257 (01: Cards, 0.37). `FINAL_SETTINGS` must equal the CSV's choice (a test). WordNet data is only for `triage.experiments`.
-- S11b: tag the S11a merge commit `s11-frozen` on `main`, check it out, create `s11b-results` there, run `python -m triage.evaluate` once and commit `results/test/` unchanged. The run refuses a dirty tree, another commit or existing results; a stopped run is reported, never fixed and rerun quietly. After the run nothing that changes a result may change. The run also rewrites `models/` with the same settings.
+- The test set has been used. Never rerun `triage.evaluate`, never edit `results/test/` or `docs/evaluation.md`, and change no model, threshold, rule, mapping or metric code because of a result. A test ties `results/test/metrics.json` to the current settings, team map, rules and data, so such a change fails it. README and Model Card result rows are checked against `results/test/` by `test_docs.py`. `insights.py` repeats `evaluate.py`'s paths and columns (a circular import otherwise); a test keeps them equal.
 - For S11c: the replication check runs the analysis code unchanged and replaces "Replication on test data" in `analysis/report.md`; tests read every `**Finding:**` or `**Caveat:**` line there (12, quoted in the Tableau README) and every `| Q` row below "Questions tested". The unsupported check matches words, not meaning (14 of 15 training matches are `failed_transfer`). Fill the Model Insights test placeholder (`insights.py`, `app/screens/model_insights.py`).
 - Screens go in `app/screens/` (never `app/pages/`); CSV logic is in `batch.py`, results reading in `insights.py`, and screens only draw. The inbox keeps the batch in the session, because the uploader empties when the user changes screen. Keep `disableDataExport` on: the table's own CSV button skips formula escaping (a test checks it). AppTest cannot edit a table cell; S10a checked editing by driving headless Chrome.
 
@@ -56,7 +57,7 @@ States: `Not started`, `Planning`, `Approved`, `In review`, `Merged`.
 | S9. Decision policy | Merged | S8 merged | 01: teams, decision policy, evaluation |
 | S10. Full app | Merged | S9 merged | 01: inputs and outputs, screens, decision policy |
 | S11a. Freeze the evaluation | Merged | S1 to S10 merged | 01: evaluation, limitations; 02: test data policy |
-| S11b. Test run and release | Not started | S11a merged, tag `s11-frozen` pushed | `docs/evaluation.md`; 01: evaluation, limitations, milestone 6 |
+| S11b. Test run and release | Merged | S11a merged, tag `s11-frozen` pushed | `docs/evaluation.md`; 01: evaluation, limitations, milestone 6 |
 | S11c. Replication check (optional) | Not started | S11b merged, owner says go | 02: test data policy |
 
 What each session delivers and leaves out is in [05-build-plan.md](contract/05-build-plan.md).
@@ -190,6 +191,11 @@ Add one row for each approved decision that changes or settles the contract.
 | 2026-12-20 | S11a | Rates reuse `thresholds.measure` and `summary` on a test `Scored`; a message-by-message check against `TriageService` stops the run, writing nothing, if they differ | One definition for training and test |
 | 2026-12-20 | S11a | Three failure rules: wrong team among auto-routed (10), security auto-routed (all), most confident wrong intent (10) | Fixed before any test message is seen |
 | 2026-12-20 | Owner | `analysis/tableau/Banking77_analysis/` is Git-ignored | The clean-tree guard would refuse on the owner's computer |
+| 2026-12-20 | Owner | S11b ran `triage.evaluate` once at tag `s11-frozen` (`87a01ff`); `results/test/` is committed unchanged; all seven expectations met | 01 milestone 6: one frozen test run |
+| 2026-12-20 | Owner | The README gains four sections (problem and user, workflow, frozen test results, screenshots); other sections only had false sentences fixed | The case study for milestone 6, within the rule not to rewrite documents |
+| 2026-12-20 | Owner | CI on Windows and Ubuntu is the fresh-install evidence for milestone 6; no new environment on the owner's computer | CI installs from `requirements.txt` on both systems for every pull request |
+| 2026-12-20 | S11b | The S11a test that no results exist became a check that the results are complete and belong to the current fingerprint | The run happened; the check now guards against later changes |
+| 2026-12-20 | S11b | Screenshots are taken with headless Chrome driven over its DevTools port by a scratch Node script, outside the repository | Clicks an example with no new dependency |
 
 ## Updating this file
 

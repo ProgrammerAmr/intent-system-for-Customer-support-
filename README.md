@@ -7,7 +7,59 @@ This repository answers both questions from one dataset, [Banking77](https://git
 - **Data Analysis project:** audits and prepares the data, then explores how people write and where similar wording hides a different problem. Results are shown in Tableau.
 - **Smart Support Triage:** reads a short support message, suggests a team, and sends urgent or uncertain messages to a person.
 
-> **Status:** sessions S1–S10 are finished: data audit and preparation, the analysis questions, the Tableau tables, the data report, the model experiments, the decision policy, and an app with a Triage Inbox (CSV in and out), Try a Message and Model Insights. The Tableau workbook and screenshots are in `analysis/tableau/`, reviewed by the owner. S11a froze the test evaluation code ([docs/evaluation.md](docs/evaluation.md)); next: the one test run and the release (S11b). Progress is in [docs/STATUS.md](docs/STATUS.md).
+> **Status:** sessions S1–S10 are finished: data audit and preparation, the analysis questions, the Tableau tables, the data report, the model experiments, the decision policy, and an app with a Triage Inbox (CSV in and out), Try a Message and Model Insights. The Tableau workbook and screenshots are in `analysis/tableau/`, reviewed by the owner. S11 ran the frozen test once: all seven expectations were met (results below, [Model Card](docs/model-card.md)). The optional replication check (S11c) is not done. Progress is in [docs/STATUS.md](docs/STATUS.md).
+
+## The problem and the user
+
+A bank's support team gets short messages such as "Why is my transfer still pending?" or "My card was stolen". Someone has to read each one and send it to the right team, and the urgent ones must not wait in a queue.
+
+The user is a **support team lead**. They load a CSV of messages and get, for each one, a suggested team and a status:
+
+- **Urgent review:** a possible security problem (a stolen card, fraud, a payment the customer did not make). A person reads it first.
+- **Review:** the system is unsure, or the request is something no team handles. A person decides.
+- **Auto-route eligible:** the team score is high enough to send it to the suggested team.
+
+It is a public-benchmark prototype, not a product: see the limits below and in the [Model Card](docs/model-card.md).
+
+## Workflow
+
+1. **Upload** a CSV with a `message` column in the Triage Inbox (or start from the sample messages).
+2. **Score:** a TF-IDF and Logistic Regression model scores all 77 Banking77 intents, and the scores are added up by team.
+3. **Decide:** the decision policy checks security first, then unsupported requests, then the team score against the routing threshold. The first check that applies sets the status and a one-line reason ([decision policy](docs/decision-policy.md)).
+4. **Review:** filter by status, correct any team in the table, and download the results as a CSV.
+5. **Check the model:** Try a Message explains one message; Model Insights shows the training results and the frozen test results.
+
+## Results on the frozen test
+
+The model, team map, rules and both thresholds were chosen on training data only. The official test set (3,080 messages) was then scored **once**, at the Git tag `s11-frozen`, with definitions committed before the run ([evaluation.md](docs/evaluation.md)). The expectations come from the [product contract](docs/contract/01-product-contract.md) and were written before the run.
+
+| Measure | Expected | Training (ours) | Test | 95% interval | Met |
+| --- | --- | --: | --: | --- | --- |
+| Intent macro-F1 | at least 0.87 | 0.888 | **0.903** | 0.892 to 0.913 | yes |
+| Team accuracy, before any review | at least 95% | 96.2% | **97.1%** | 96.5% to 97.7% | yes |
+| Auto-route eligible share | at least 75% | 82.2% | **84.3%** | 83.0% to 85.5% | yes |
+| Wrong team among auto-route eligible | at most 1.5% | 0.99% | **0.58%** | 0.35% to 0.95% | yes |
+| Security messages marked Urgent | at least 93% | 97.2% | **97.9%** | 95.2% to 99.1% | yes |
+| Security messages marked auto-route eligible | at most 2% | 0.88% | **1.25%** | 0.43% to 3.61% | yes |
+| Out-of-scope (CLINC150) marked auto-route eligible | at most 10% | none | **5.3%** | 4.1% to 6.9% | yes |
+
+- **Read with care:** the test set has exactly 40 messages per intent, so the shares on real traffic will differ. Training values are cross-validation, from models fitted on about 80% of the training data.
+- **Three security messages were still auto-route eligible,** including a lost card described as "I cannot find my credit card". This is not fraud detection. The [Model Card](docs/model-card.md) discusses each one.
+- All result files are in [`results/test/`](results/test/).
+
+## Screenshots
+
+The Triage Inbox with the sample messages:
+
+![Triage Inbox](docs/screenshots/triage-inbox.png)
+
+Try a Message on a stolen card with a second request:
+
+![Try a Message](docs/screenshots/try-a-message.png)
+
+Model Insights, the frozen test results:
+
+![Model Insights](docs/screenshots/model-insights.png)
 
 ## How the parts connect
 
