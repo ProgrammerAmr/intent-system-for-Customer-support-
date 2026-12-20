@@ -57,7 +57,7 @@ class Settings:
 
 
 # Chosen in S8 by the rule in triage.experiments; see docs/experiments.md.
-FINAL_SETTINGS = Settings()
+FINAL_SETTINGS = Settings(alpha=0.1, ngram_max=1, stemmer="porter")
 
 
 def build_pipeline(settings: Settings = FINAL_SETTINGS) -> Pipeline:
