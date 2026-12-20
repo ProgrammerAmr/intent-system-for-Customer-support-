@@ -52,7 +52,7 @@ States: `Not started`, `Planning`, `Approved`, `In review`, `Merged`.
 | S7. Thin NLP version | Merged | S2 merged | 01: inputs and outputs, data and ML plan, architecture |
 | S8. Experiments | Merged | S7 merged | 01: data and ML plan, evaluation |
 | S9. Decision policy | Merged | S8 merged | 01: teams, decision policy, evaluation |
-| S10. Full app | S10a merged; S10b in review | S9 merged | 01: inputs and outputs, screens, decision policy |
+| S10. Full app | Merged | S9 merged | 01: inputs and outputs, screens, decision policy |
 | S11. Frozen test and release | Not started | S1 to S10 merged | 01: evaluation, limitations; 02: test data policy |
 
 What each session delivers and leaves out is in [05-build-plan.md](contract/05-build-plan.md).
