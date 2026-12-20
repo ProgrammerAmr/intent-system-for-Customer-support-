@@ -2,50 +2,36 @@
 
 Read this first in every session. It shows what is finished, what comes next, and which files to read.
 
-**Next session:** S6. Data report, once the owner shares the dashboard link (S10b, branch `s10b-screens`, may also start)
-**State:** S9 added the decision policy. Training, out-of-fold: 82.2% auto-route eligible, 0.99% wrong team, 97.2% of security messages urgent.
+**Next session:** S6. Data report, once the owner shares the dashboard link
+**State:** S10b finished the app: a Triage Inbox, Try a Message with examples, and Model Insights with the training results. No test result exists yet (S11).
 
 ## Project summary
 
 **Where we are**
 - Data: a hash-checked loader, an audit and the prepared training set (9,948 messages, 77 intents).
-- Analysis (S3-S5): mapping approved; six questions tested (3 approved, 3 reworded); six Tableau tables exported; three dashboards built; workbook and screenshots are in `analysis/tableau/`, reviewed by the owner.
-- NLP (S7-S9): the chosen pipeline (Porter, 1-gram TF-IDF, Logistic Regression, alpha 0.1) with the S9 decision policy (security threshold 0.18, routing 0.652), in an app with a Triage Inbox (CSV in and out) and Try a Message. Model Insights comes in S10b.
+- Analysis (S3-S5): mapping approved; six questions tested (3 approved, 3 reworded); six Tableau tables; three dashboards reviewed by the owner, workbook in `analysis/tableau/`.
+- NLP (S7-S10): the chosen pipeline with the decision policy (security 0.18, routing 0.652), in an app with three screens. Test results come in S11.
 
 **Per session**
-- Setup: contract, `CLAUDE.md` working rules, venv notes (`docs/contract/`, `CLAUDE.md`).
-- S1 Setup and raw data: loader `src/banking_data/source.py`, raw files `data/raw/train.csv` and `test.csv`, provenance `data/raw/SOURCE.md`, tests in `tests/`.
-- S2 Audit and preparation: `text.py`, `audit.py`, `prepare.py`, `data/prepared/`, `analysis/notebooks/01_audit.ipynb`, `analysis/report.md`.
-- S3 (a, b, c) Mapping, time rules, log-odds, similarity, smaller samples: `src/analysis/`, `analysis/samples/`, `analysis/outputs/`, `analysis/notebooks/02_mapping_and_rules.ipynb`.
-- S4 (a, b) Question rules, then results: `questions.py`, `exploration.py`, `effects.py`, `analysis/outputs/q*.csv`, `analysis/notebooks/03_exploration.ipynb`, "Questions tested" in `analysis/report.md`.
-- S5 Tableau tables: `src/analysis/tableau.py`, `analysis/tableau/` (six CSV files and the dashboard spec), `tests/test_tableau.py`.
-- S7 Thin NLP version: `src/triage/` (`train.py`, `predictor.py`, `teams.py`, `teams.csv`), `app/streamlit_app.py`, `tests/test_triage.py`.
-- S8 Experiments: `src/triage/text.py`, `experiments.py`, `Settings` in `train.py`, `results/experiments.csv`, `docs/experiments.md`, `tests/test_experiments.py`.
-- S9 Decision policy: `src/triage/policy.toml`, `policy.py`, `thresholds.py`, `service.py`, frozen `teams.csv`, `results/threshold*`, `docs/decision-policy.md`, `tests/test_policy.py`, `test_thresholds.py`.
-- S10a Inbox and CSV: `src/triage/batch.py`, `app/screens/`, `app/shared.py`, `app/sample_messages.csv`, `.streamlit/config.toml`, `docs/app.md`, `tests/conftest.py`, `test_batch.py`, `test_app.py`.
+- Setup, S1, S2: contract (`docs/contract/`, `CLAUDE.md`), loader `banking_data/source.py`, `data/raw/` (`SOURCE.md`), `text.py`, `audit.py`, `prepare.py`, `data/prepared/`, `01_audit.ipynb`, `analysis/report.md`, `tests/`.
+- S3, S4, S5: `src/analysis/` (`questions.py`, `exploration.py`, `effects.py`, `tableau.py`), `analysis/samples/`, `outputs/`, notebooks `02` and `03`, `analysis/tableau/`, "Questions tested" in `analysis/report.md`, `test_tableau.py`.
+- S7, S8: `src/triage/` (`train.py`, `predictor.py`, `teams.py`, `teams.csv`, `text.py`, `experiments.py`), `Settings` in `train.py`, `app/streamlit_app.py`, `results/experiments.csv`, `docs/experiments.md`, `test_triage.py`, `test_experiments.py`.
+- S9: `policy.toml`, `policy.py`, `thresholds.py`, `service.py`, frozen `teams.csv`, `results/threshold*`, `docs/decision-policy.md`, `test_policy.py`, `test_thresholds.py`.
+- S10 (a, b): `batch.py`, `insights.py`, `examples.py`, `app/screens/`, `app/shared.py`, `app/sample_messages.csv`, `.streamlit/config.toml`, `docs/app.md`, `tests/conftest.py`, `test_batch.py`, `test_app.py`, `test_insights.py`.
 
 **Things a new session must know**
 - Raw columns are only `text` and `category`. Values are read as strings and nothing becomes NaN (`load_raw` in `source.py`). Expected SHA-256 hashes live in `EXPECTED_SHA256` in `source.py` and in `data/raw/SOURCE.md`. Raw files keep CRLF line endings. Leak tests skip cells that are exactly an intent label: a label can share a key with a test message.
 - Python is 3.12. Only `requirements.txt` holds versions. It was frozen on Linux, so Windows-only helpers such as `colorama` are not pinned.
-- `data/prepared/` is committed. Tests fail if it is stale: rerun `banking_data.audit` and `prepare`. `matching_key` is frozen (pinned by a test). Text rules for word counts change `text_analysis` only. Rerun the notebooks after `banking_data` or `analysis` changes (command in `CLAUDE.md`).
-- `text_analysis` keeps "don't" as one word. A typed "dont" stays a different word (113 uses against 2,249).
+- `data/prepared/` is committed. Tests fail if it is stale: rerun `banking_data.audit` and `prepare`. `matching_key` is frozen (pinned by a test). Text rules for word counts change `text_analysis` only. Rerun the notebooks after `banking_data` or `analysis` changes (command in `CLAUDE.md`). `text_analysis` keeps "don't" as one word. A typed "dont" stays a different word (113 uses against 2,249).
 - The owner fills copies of `analysis/samples/` into `analysis/labels/` and commits them, so scores can be reproduced. Code never writes there. A change to a time rule or `text_analysis` makes the time labels stale, and one to `negation_found` or `money_found` the skim labels. Mapping labels are scored from the label file, so editing `categories.csv` is safe.
-- `questions.py` was committed before any result (check 1): change no rule or pass rule after seeing a number. Without the intents `negation_by_name` flags, Q1 keeps 9 of 23 Failure intents.
-- Verdicts are computed in `exploration.py` and saved in `q_checks.csv`; a test keeps the report's summary table equal. Q6 is the weakest: only 3 of 12 Fees intents show an amount more often than other messages.
+- `questions.py` was committed before any result (check 1): change no rule or pass rule after seeing a number. Without the intents `negation_by_name` flags, Q1 keeps 9 of 23 Failure intents. Verdicts are computed in `exploration.py` and saved in `q_checks.csv`; a test keeps the report's summary table equal. Q6 is the weakest: only 3 of 12 Fees intents show an amount more often than other messages.
 - An approved mapping change goes in one commit: `categories.csv`, the same rows in `03`, the counts in `test_mapping_counts`, and the samples rebuilt by `analysis.build`. Tests fail until all four agree; do not loosen them.
-- Time counts are 207 / 260 / 388, below the contract's preliminary 287 / 274 / 439. The cause is not found: the contract's exploratory code is not in the repo. Do not change rules to match. `analysis.build` also writes `analysis/outputs/`. Splitting apostrophes reproduces the contract's similarity counts, so lower counts come from that rule.
-- S6's report must state the sample sizes (50 + 50 time rows, 10 per Check intent), that the 61 Draft intents were not re-read, that the time and mapping labels were drafted by a tool and then reviewed and corrected by the owner (never "hand labels"), and that the negation and money labels are the owner's alone. On time rules: 50 of 50 matches were correct. Most of the 8 "missed" messages are outside the three kinds; train-01045 ("when can I expect") is a real gap in the timing-question rule.
-- For S6: the report's dashboard part must match `analysis/tableau/README.md`: Q1-Q3 as approved, Q4-Q6 only in their reworded wording with caveats, Q5 marked "not validated", no money view by category, and no "customer demand" reading of counts. A test keeps the report's Finding and Caveat lines quoted in that README, so change both together.
-- Tableau pairs are 77 at 0.85 (02's preliminary 80): the apostrophe rule again. `analysis.build` writes `analysis/tableau/`; only pairs at 0.80 or higher are exported.
-- The model is not committed: run `python -m triage.train` once per clone (about 20 seconds on 12 cores). The app loads only `models/`, after checking the scikit-learn version and file hash. `teams.csv` is frozen (S9); a test ties it to 01's table.
-- After a change to `policy.toml`, `teams.csv`, the settings or the prepared data, run `python -m triage.thresholds`; the app and tests refuse stale thresholds.
-- S9 vs 01: security threshold 0.18 (01 about 0.22), routing 0.652 (0.636-0.657), coverage 82.2% (82.9%), urgent 9.5% (8.9%), security caught 97.2% (96.9%). Folds miss the targets sometimes (wrong team up to 1.3%, caught down to 94.9%). The wording rule alone catches 49% (01: 55%), cause not proven.
-- For S11: the unsupported check matches words, not meaning (14 of 15 training matches are `failed_transfer`).
-- S8 final: macro-F1 0.888 and team accuracy 96.2% (01: 0.893, 96.5%); the S7 gap was regularisation (alpha 1 to 0.1: 0.834 to 0.875). Never pass `C` (deprecated in 1.10). `FINAL_SETTINGS` must equal the CSV's choice (a test). WordNet data is only for `triage.experiments`. Naive Bayes is 0.071 below 01 at its defaults, cause unproven.
-- S10a: screens go in `app/screens/` (never `app/pages/`). CSV logic is in `batch.py`; screens only draw. The inbox keeps the batch in the session, because the uploader empties when the user changes screen. Keep `disableDataExport` on: the table's own CSV button skips formula escaping (a test checks it).
-- S10b: add Try a Message examples and Model Insights (`insights.py`, reading `results/` only). Model Insights shows a placeholder that S11 fills.
-- AppTest cannot edit a table cell. S10a checked editing by driving headless Chrome.
-- Every session updates README.md and any other document its change makes false, in the same pull request (`CLAUDE.md`, "Before saying done").
+- Splitting apostrophes reproduces the contract's similarity counts, so ours are lower: Tableau pairs are 77 at 0.85 (02's preliminary 80), and time counts are 207 / 260 / 388, below the contract's preliminary 287 / 274 / 439 (that cause is not found: the exploratory code is not in the repo). Do not change rules to match. `analysis.build` writes `analysis/outputs/` and `analysis/tableau/`; only pairs at 0.80 or higher are exported.
+- S6's report must state the sample sizes (50 + 50 time rows, 10 per Check intent), that the 61 Draft intents were not re-read, that the time and mapping labels were drafted by a tool and then reviewed and corrected by the owner (never "hand labels"), and that the negation and money labels are the owner's alone. On time rules: 50 of 50 matches were correct. Most of the 8 "missed" messages are outside the three kinds; train-01045 ("when can I expect") is a real gap in the timing-question rule. The report's dashboard part must match `analysis/tableau/README.md`: Q1-Q3 as approved, Q4-Q6 only in their reworded wording with caveats, Q5 marked "not validated", no money view by category, and no "customer demand" reading of counts. A test keeps the report's Finding and Caveat lines quoted in that README, so change both together.
+- The model is not committed: run `python -m triage.train` once per clone (about 20 seconds on 12 cores). The app loads only `models/`, after checking the scikit-learn version and file hash. `teams.csv` is frozen (S9); a test ties it to 01's table. After a change to `policy.toml`, `teams.csv`, the settings or the prepared data, run `python -m triage.thresholds`; the app and tests refuse stale thresholds.
+- S8 and S9 vs 01: macro-F1 0.888 and team accuracy 96.2% (01: 0.893, 96.5%); security 0.18 (about 0.22), routing 0.652 (0.636-0.657), coverage 82.2% (82.9%), urgent 9.5% (8.9%), security caught 97.2% (96.9%). Folds miss the targets sometimes (wrong team up to 1.3%, caught down to 94.9%). The wording rule alone catches 49% (01: 55%), and Naive Bayes is 0.071 below 01; neither cause is proven. Never pass `C` (deprecated in 1.10). On 01's example "What's the weather?" the app says Review with Fees & FX at 0.257 (01: Cards, 0.37). `FINAL_SETTINGS` must equal the CSV's choice (a test). WordNet data is only for `triage.experiments`.
+- For S11: the unsupported check matches words, not meaning (14 of 15 training matches are `failed_transfer`). Fill the Model Insights test placeholder (`insights.py`, `app/screens/model_insights.py`).
+- Screens go in `app/screens/` (never `app/pages/`); CSV logic is in `batch.py`, results reading in `insights.py`, and screens only draw. The inbox keeps the batch in the session, because the uploader empties when the user changes screen. Keep `disableDataExport` on: the table's own CSV button skips formula escaping (a test checks it). AppTest cannot edit a table cell; S10a checked editing by driving headless Chrome.
 
 ## Sessions
 
@@ -65,7 +51,7 @@ States: `Not started`, `Planning`, `Approved`, `In review`, `Merged`.
 | S7. Thin NLP version | Merged | S2 merged | 01: inputs and outputs, data and ML plan, architecture |
 | S8. Experiments | Merged | S7 merged | 01: data and ML plan, evaluation |
 | S9. Decision policy | Merged | S8 merged | 01: teams, decision policy, evaluation |
-| S10. Full app | S10a merged; S10b not started | S9 merged | 01: inputs and outputs, screens, decision policy |
+| S10. Full app | Merged | S9 merged | 01: inputs and outputs, screens, decision policy |
 | S11. Frozen test and release | Not started | S1 to S10 merged | 01: evaluation, limitations; 02: test data policy |
 
 What each session delivers and leaves out is in [05-build-plan.md](contract/05-build-plan.md).
@@ -176,6 +162,11 @@ Add one row for each approved decision that changes or settles the contract.
 | 2026-12-20 | Owner | Uploads are capped at 10 MB | A huge file is refused before parsing |
 | 2026-12-20 | S10a | The table's built-in CSV export is switched off | It does not escape formulas, so it broke 01's export rule |
 | 2026-12-20 | Owner | 01: "three screens, with batch work and review combined in the inbox" is approved | Built as described, starting in S10a |
+| 2026-12-20 | S10b | The Try a Message examples live in `src/triage/examples.py` | A test can check each one's status with the real model |
+| 2026-12-20 | S10b | Model Insights reads `results/` only through `triage/insights.py`; a broken file hides its section with a message | No typed numbers, and the rest of the page stays useful |
+| 2026-12-20 | S10b | The routing curve leaves out the threshold that routes nothing | It has no wrong-team rate to draw |
+| 2026-12-20 | Owner | Inbox title is "Triage Inbox sys" and the customer-data warning is replaced by the owner's credit | The owner's choice for the screen |
+| 2026-12-20 | Owner | 01: "the public demo asks users not to upload real customer data" removed | The screen no longer shows that warning |
 
 ## Updating this file
 

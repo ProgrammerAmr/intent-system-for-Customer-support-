@@ -180,15 +180,19 @@ def _ids(
     notices = []
     blank = sum(not row[column].strip() for row in data)
     if blank:
-        notices.append(
-            ("info", f"{blank} rows had no message_id; they were given row-number ids.")
+        had = (
+            "row had no message_id; it was given a row-number id."
+            if blank == 1
+            else "rows had no message_id; they were given row-number ids."
         )
+        notices.append(("info", f"{blank} {had}"))
     repeated = sum(count > 1 for count in Counter(ids).values())
     if repeated:
+        appear = "value appears" if repeated == 1 else "values appear"
         notices.append(
             (
                 "warning",
-                f"{repeated} message_id values appear more than once. Each row is "
+                f"{repeated} message_id {appear} more than once. Each row is "
                 "still kept and corrected on its own.",
             )
         )

@@ -1,4 +1,4 @@
-"""The app: a Triage Inbox and Try a Message.
+"""The app: a Triage Inbox, Try a Message and Model Insights.
 
 The model is loaded before any screen is offered, so a missing or stale model
 shows one clear error. No message is logged or saved.
@@ -31,6 +31,7 @@ screen = st.navigation(
     [
         st.Page("screens/inbox.py", title="Triage Inbox", default=True),
         st.Page("screens/try_a_message.py", title="Try a Message"),
+        st.Page("screens/model_insights.py", title="Model Insights"),
     ]
 )
 screen.run()

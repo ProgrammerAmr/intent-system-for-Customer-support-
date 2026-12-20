@@ -162,9 +162,21 @@ def test_without_an_id_column():
 def test_blank_and_duplicate_ids():
     upload = read("message_id,message\nx,a\n ,b\nx,c\n")
     assert upload.ids == ["x", "row-0002", "x"]
-    (blank_level, blank), (repeat_level, repeat) = upload.notices
-    assert blank_level == "info" and blank.startswith("1 rows had no message_id")
-    assert repeat_level == "warning" and repeat.startswith("1 message_id values")
+    assert upload.notices == [
+        ("info", "1 row had no message_id; it was given a row-number id."),
+        (
+            "warning",
+            "1 message_id value appears more than once. Each row is still kept "
+            "and corrected on its own.",
+        ),
+    ]
+
+
+def test_notices_for_several_blank_and_repeated_ids():
+    upload = read("message_id,message\nx,a\n,b\nx,c\ny,d\n,e\ny,f\n")
+    (_, blank), (_, repeat) = upload.notices
+    assert blank.startswith("2 rows had no message_id; they were")
+    assert repeat.startswith("2 message_id values appear more than once.")
 
 
 def test_extra_columns_are_ignored_and_named():

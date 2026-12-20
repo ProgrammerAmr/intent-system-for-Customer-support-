@@ -60,7 +60,7 @@ Every processed message returns these fields:
 | `final_team` | Starts as the suggestion; the user can change it |
 | `model_version` | Which saved model produced the result |
 
-The interface says "score", not "probability of being correct". Message text is not logged, corrections last only for the session, and the public demo asks users not to upload real customer data. Exported cells that start with `=`, `+`, `-` or `@` are escaped so a spreadsheet cannot run them as formulas.
+The interface says "score", not "probability of being correct". Message text is not logged, and corrections last only for the session. Exported cells that start with `=`, `+`, `-` or `@` are escaped so a spreadsheet cannot run them as formulas.
 
 ## Teams and intent mapping
 

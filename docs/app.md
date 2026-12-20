@@ -5,9 +5,18 @@ Run `python -m streamlit run app/streamlit_app.py` from the repository root, aft
 | Screen | What it does |
 | --- | --- |
 | Triage Inbox (opens first) | Counts by status and team, a filtered table with an editable final team, CSV upload and download |
-| Try a Message | One message in, a status, a reason and a team out |
+| Try a Message | One message in (typed or a clickable example), a status, a reason and a team out |
+| Model Insights | What the training results say: model comparison, routing curve, thresholds, stability, limitations |
 
 The inbox opens with [hand-written sample messages](../app/sample_messages.csv). Corrections last only for the session and are cleared when another file is loaded. Nothing is written to disk and no message is logged.
+
+## Try a Message
+
+Picking an example fills the box and checks it at once. Typed text is checked with "Check message", and an old result disappears when the text changes. Intents and scores are under "Technical details". The examples are in [`src/triage/examples.py`](../src/triage/examples.py), so a test checks each one's status with the real model.
+
+## Model Insights
+
+Every number comes from [`results/`](../results/), read by [`src/triage/insights.py`](../src/triage/insights.py). All of them are training results: the classifier comparison (at the experiments' starting point, not the final pipeline), the chosen pipeline, the routing curve, both thresholds against their targets, and the five stability folds. A missing or damaged file hides its section and says which command rebuilds it. Test results are added in S11.
 
 ## CSV format
 

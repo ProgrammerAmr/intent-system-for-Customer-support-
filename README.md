@@ -7,7 +7,7 @@ This repository answers both questions from one dataset, [Banking77](https://git
 - **Data Analysis project:** audits and prepares the data, then explores how people write and where similar wording hides a different problem. Results will be shown in Tableau.
 - **Smart Support Triage:** reads a short support message, suggests a team, and sends urgent or uncertain messages to a person.
 
-> **Status:** sessions S1–S5 and S7–S9 are finished: data audit and preparation, the analysis questions, the Tableau tables, the model experiments, the decision policy, and an app with a Triage Inbox (CSV in and out) and Try a Message. The Tableau workbook and screenshots are in `analysis/tableau/`, reviewed by the owner. Next: S6 (data report) and S10b (the rest of the app). Progress is in [docs/STATUS.md](docs/STATUS.md).
+> **Status:** sessions S1–S5 and S7–S10 are finished: data audit and preparation, the analysis questions, the Tableau tables, the model experiments, the decision policy, and an app with a Triage Inbox (CSV in and out), Try a Message and Model Insights. The Tableau workbook and screenshots are in `analysis/tableau/`, reviewed by the owner. Next: S6 (data report), then S11 (frozen test and release). Progress is in [docs/STATUS.md](docs/STATUS.md).
 
 ## How the parts connect
 
@@ -37,7 +37,7 @@ Python 3.12 on Linux or Windows. The exact commands are in [CLAUDE.md](CLAUDE.md
 1. **Set up:** create a virtual environment, then install `requirements.txt` and this package.
 2. **Test:** `python -m pytest`.
 3. **Train:** `python -m triage.train` writes the model to `models/` (not in Git).
-4. **App:** `python -m streamlit run app/streamlit_app.py`. It opens a Triage Inbox with sample messages that takes your own CSV, and has a second screen, Try a Message.
+4. **App:** `python -m streamlit run app/streamlit_app.py`. It opens a Triage Inbox with sample messages that takes your own CSV, and has two more screens, Try a Message and Model Insights.
 5. **Experiments:** `python -m triage.experiments` rebuilds [results/experiments.csv](results/experiments.csv). Why the model was chosen: [docs/experiments.md](docs/experiments.md).
 6. **Thresholds:** `python -m triage.thresholds` rebuilds the committed thresholds in `results/`; needed only after a change to the rules, team map, model settings or data. How they work: [docs/decision-policy.md](docs/decision-policy.md).
 
